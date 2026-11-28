@@ -124,7 +124,7 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
 
         {/* 01 · HER EKRANDA */}
         <section className="vt-bolum" id="uygulamalar">
-          <div className="vt-etiket">01 · {en ? "Apps" : "Uygulamalar"}</div>
+          <div className="vt-etiket">{en ? "Apps" : "Uygulamalar"}</div>
           <h2>
             {en ? "The same frequency, " : "Her ekranda "}
             <i>{en ? "on every screen." : "aynı frekans."}</i>
@@ -183,7 +183,7 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
 
         {/* 02 · YALNIZ UYGULAMADA */}
         <section className="vt-bolum">
-          <div className="vt-etiket">02 · {en ? "More in the app" : "Uygulamada fazlası var"}</div>
+          <div className="vt-etiket">{en ? "More in the app" : "Uygulamada fazlası var"}</div>
           <h2>
             {en ? "Six things " : "Sitede olmayan "}
             <i>{en ? "the website does not have." : "altı şey."}</i>
@@ -208,7 +208,7 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
         {/* 03 · RADYOLAR İÇİN */}
         <section className="vt-bolum vt-radyolar">
           <div>
-            <div className="vt-etiket">03 · {en ? "For stations" : "Radyolar için"}</div>
+            <div className="vt-etiket">{en ? "For stations" : "Radyolar için"}</div>
             <h2>{en ? "Are you a station?" : "Bir radyo musunuz?"}</h2>
             <p className="vt-giris">
               {en

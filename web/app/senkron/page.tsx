@@ -50,8 +50,8 @@ export default async function Sayfa() {
 
       <ol className="mt-8 grid gap-2">
         {defter.map((a) => (
-          <li key={a.id}>
-            <Link href={`/senkron/${a.id}`} className="press flex items-baseline gap-3 rounded-xl border px-4 py-3" style={{ borderColor: "var(--line-hi)" }}>
+          <li key={a.id} className="min-w-0">
+            <Link href={`/senkron/${a.id}`} className="press flex min-w-0 items-baseline gap-3 rounded-xl border px-4 py-3" style={{ borderColor: "var(--line-hi)" }}>
               <span className="mono w-10 shrink-0 text-sm font-bold" style={{ color: "var(--glow-hi)" }}>×{a.sayi}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{a.artist} — {a.title}</span>

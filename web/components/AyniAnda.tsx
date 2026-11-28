@@ -32,7 +32,7 @@ export default function AyniAnda({ anlar, dil }: { anlar: DunyaAni[]; dil: "tr" 
   return (
     <main className="mx-auto max-w-2xl px-5 py-10" lang={dil}>
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
-        <Link href={dil === "tr" ? "/" : "/en"} className="nav-link">nowby.</Link> · {m.ust}
+        <Link href="/" className="nav-link">nowby.</Link> · {m.ust}
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">{m.baslik}</h1>
       <p className="epigraf mt-3 text-base">{m.giris}</p>

@@ -7,8 +7,8 @@ import { guncelYil } from "./gece-yarisi";
 const ANLAR = [16, 16.5, 18, 19, 20, 21.5, 22, 23, 24, 25, 26, 27, 30, 32, 33, 35]; // İstanbul saati, 31 Ara 00:00'dan
 
 const METIN = {
-  tr: { ust: "nowby. · yılbaşı gecesi", b1: "Gece yarısı", b2: "ne çalıyordu?", alt: "Yüzlerce radyoda, yerel saatle 00:00'da çalan şarkı.", bas: "Sydney", son: "Los Angeles" },
-  en: { ust: "nowby. · new year's eve", b1: "What was playing", b2: "at midnight?", alt: "The song on air at local 00:00, on hundreds of stations.", bas: "Sydney", son: "Los Angeles" },
+  tr: { ust: "nowby. · yılbaşı gecesi", b1: "Gece yarısı", b2: "ne çalıyordu?", alt: "Dünya radyolarında, yerel saatle 00:00'da çalan şarkı.", bas: "Sydney", son: "Los Angeles" },
+  en: { ust: "nowby. · new year's eve", b1: "What was playing", b2: "at midnight?", alt: "The song on air at local 00:00, on stations around the world.", bas: "Sydney", son: "Los Angeles" },
 };
 
 export const KART_BOYUT = { width: 1200, height: 630 };

@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const yil = tarih.slice(0, 4);
   return {
     title: deneme ? `What was playing at midnight? ${tarih} | nowby.` : `What was playing at midnight? The songs that played us into ${yil} | nowby.`,
-    description: `New Year's Eve, one time zone at a time: the song on air at local 00:00 on hundreds of radio stations around the world. From Sydney to Los Angeles, the first minute of ${yil}.`,
+    description: `New Year's Eve, one time zone at a time: the song on air at local 00:00 on radio stations around the world. From Sydney to Los Angeles, the first minute of ${yil}.`,
     alternates: { canonical: "/en/midnight", languages: { tr: "/gece-yarisi", en: "/en/midnight" } },
     robots: deneme ? { index: false } : undefined,
   };

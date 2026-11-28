@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Türkiye Radyo Endeksi — radyolarda gerçekte en çok çalanlar | nowby.",
   description:
-    "Türkiye radyolarının aylık karnesi: yüzlerce istasyonun canlı yayın arşivinden ayın şarkısı, ayın sanatçısı ve toplam çalma sayımı. Açık veri — gazeteciler alıntılayabilir.",
+    "Türkiye radyolarının aylık karnesi: radyoların canlı yayın arşivinden ayın şarkısı, ayın sanatçısı ve toplam çalma sayımı. Açık veri — gazeteciler alıntılayabilir.",
   alternates: { canonical: "/endeks" },
 };
 
@@ -33,7 +33,7 @@ export default async function Sayfa() {
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">Türkiye Radyo Endeksi</h1>
       <p className="epigraf mt-3 text-base">
-        Listeler niyet sayar; endeks gerçeği. Yüzlerce istasyonu 25 saniyede bir dinleyip
+        Listeler niyet sayar; endeks gerçeği. Radyoları 25 saniyede bir dinleyip
         her parça değişimini arşivliyoruz — bu sayfa o arşivin aylık karnesi.
       </p>
 

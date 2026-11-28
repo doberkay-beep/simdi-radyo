@@ -172,7 +172,7 @@ export default function GeceYarisi({
     <main className="gy" lang={dil}>
       <div className="gy-kap">
         <p className="gy-etiket">
-          <Link href={dil === "tr" ? "/" : "/en"} className="nav-link">nowby.</Link> · {deneme ? tarihAdi : `${m.ust} · ${yil - 1} → ${yil}`}
+          <Link href="/" className="nav-link">nowby.</Link> · {deneme ? tarihAdi : `${m.ust} · ${yil - 1} → ${yil}`}
         </p>
         <h1 className="gy-baslik">
           {evre === "sonra" && !deneme ? <Vurgu metin={m.arsivBaslik(yil)} yil={yil} /> : m.baslik}

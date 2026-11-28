@@ -15,7 +15,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const yil = tarih.slice(0, 4);
   return {
     title: deneme ? `Gece yarısı ne çalıyordu? ${tarih} | nowby.` : `Gece yarısı ne çalıyordu? ${yilaEk(+yil)} hangi şarkıyla girdik | nowby.`,
-    description: `Yılbaşı gecesi, saat dilimi saat dilimi: dünyanın yüzlerce radyosunda yerel saatle 00:00'da çalan şarkı. Sydney'den Los Angeles'a, yeni yılın ilk dakikası.`,
+    description: `Yılbaşı gecesi, saat dilimi saat dilimi: dünya radyolarında yerel saatle 00:00'da çalan şarkı. Sydney'den Los Angeles'a, yeni yılın ilk dakikası.`,
     alternates: { canonical: "/gece-yarisi", languages: { tr: "/gece-yarisi", en: "/en/midnight" } },
     robots: deneme ? { index: false } : undefined,
   };

@@ -165,6 +165,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
     <div ref={kokRef} className="relative flex h-screen flex-col overflow-hidden" style={{ background: "#050308" }}>
       {!embed && (
         <header className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 px-6 py-4">
+          <h1 className="sr-only">nowby. canlı harita</h1>
           <Link href="/" className="brand text-xl font-bold tracking-tight" style={{ color: "#f2e6da" }}>
             nowby. <span style={{ color: "#8d6f63" }}>· canlı harita</span>
           </Link>

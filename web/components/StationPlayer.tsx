@@ -5,6 +5,7 @@ import KartModal from "./KartModal";
 import { useDil } from "@/lib/i18n";
 import { kaynagiCalistir, hlsYik } from "@/lib/cal";
 import { dinleyiciKatil, type CanliKanal } from "@/lib/canli";
+import { dinlemeKaydet } from "@/lib/wrapped";
 
 function readableOn(hex: string): string {
   const h = hex.replace("#", "");
@@ -160,6 +161,8 @@ export default function StationPlayer({
         onPlaying={() => {
           retries.current = 0;
           setPhase("playing");
+          // Yayın gerçekten başladı: dinleme sayımına düş (aynı tarayıcıdan tekrarları sunucu eler).
+          dinlemeKaydet(slug);
         }}
         onWaiting={() => setPhase((p) => (p === "idle" ? p : "connecting"))}
         onEnded={reconnect}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { kaynagiCalistir, hlsYik } from "@/lib/cal";
+import { dinlemeKaydet } from "@/lib/wrapped";
 import { temizMetin } from "@/lib/cop";
 import { useDil, turAdi } from "@/lib/i18n";
 import { ULKELER, bayrakUrl, istasyonUlkesi, type UlkeKodu } from "@/lib/ulkeler";
@@ -197,7 +198,11 @@ export default function UygulamaKabugu({ ilkIstasyonlar }: { ilkIstasyonlar: Ist
       setFaz("baglaniyor");
       a.volume = ses;
       kaynagiCalistir(a, slug)
-        .then(() => setFaz("caliyor"))
+        .then(() => {
+          setFaz("caliyor");
+          // Yayın gerçekten başladı: dinleme sayımına düş (aynı tarayıcıdan tekrarları sunucu eler).
+          dinlemeKaydet(slug);
+        })
         .catch(() => setFaz("hata"));
     },
     [ses],

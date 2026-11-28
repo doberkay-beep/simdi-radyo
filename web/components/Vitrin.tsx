@@ -63,7 +63,7 @@ function yilbasiMevsimi(t = new Date()) {
   return ay === 11 || ay === 0 || (ay === 10 && gun >= 15);
 }
 
-export default function Vitrin({ izinliSayi }: { izinliSayi: number }) {
+export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
   const { dil } = useDil();
   const en = dil === "en";
 
@@ -215,10 +215,10 @@ export default function Vitrin({ izinliSayi }: { izinliSayi: number }) {
                 ? "nowby. does not record or relay broadcasts; it sends listeners to the station's own official stream. Only stations that have given written permission appear in the apps."
                 : "nowby. yayınları kaydetmez ve aktarmaz; dinleyiciyi radyonun kendi resmî yayınına götürür. Uygulamalarda yalnız yazılı izin veren radyolar yer alır."}
             </p>
-            {izinliSayi > 0 && (
+            {ulkeSayi > 0 && (
               <div className="vt-sayi">
-                {izinliSayi}
-                <small>{en ? "stations have given written permission and appear in the apps" : "radyo yazılı izin verdi, uygulamalarda yer alıyor"}</small>
+                {ulkeSayi}
+                <small>{en ? "countries have stations in the apps, each by written permission" : "ülkeden radyolar yazılı izin verdi, uygulamalarda yer alıyor"}</small>
               </div>
             )}
           </div>

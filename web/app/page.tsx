@@ -1,10 +1,11 @@
 import Vitrin from "@/components/Vitrin";
 import { aktifIstasyonlar } from "@/lib/now";
+import { istasyonUlkesi } from "@/lib/ulkeler";
 import "./vitrin.css";
 
 // 19 Kas 2026 (Berkay): ana sayfa uygulamaların vitrini oldu. Bütün radyoların canlı listesi
 // gizli /canli adresine taşındı (bağlantı yok, arama motorlarına kapalı).
-// İzinli radyo sayısı elle yazılmaz: uygulamaların gösterdiği listeden (app_izinli) okunur.
+// Ülke sayısı elle yazılmaz: uygulamaların gösterdiği listeden (app_izinli) hesaplanır.
 export const revalidate = 300;
 
 const jsonLd = {
@@ -20,10 +21,12 @@ const jsonLd = {
 
 export default async function Home() {
   const izinli = await aktifIstasyonlar({ uygulama: true, onbellekli: true }).catch(() => []);
+  // 28 Kas 2026 (Berkay): radyo sayısı söylenmez, kaç ülkeden oldukları söylenir ("sayı değil, yer").
+  const ulkeSayi = new Set(izinli.map((s) => istasyonUlkesi(s.slug)).filter((u) => u !== "www")).size;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Vitrin izinliSayi={izinli.length} />
+      <Vitrin ulkeSayi={ulkeSayi} />
     </>
   );
 }

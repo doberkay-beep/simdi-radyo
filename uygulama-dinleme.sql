@@ -8,7 +8,7 @@ create index if not exists dinlemeler_slug_t_idx on public.dinlemeler (slug, t d
 create or replace function public.uygulama_dinleme(p_slug text, p_kaynak text)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if p_kaynak is null or p_kaynak not in ('ios','tvos','macos','watchos') then return; end if;
+  if p_kaynak is null or p_kaynak not in ('ios','tvos','macos','watchos','android') then return; end if;
   if p_slug is null or length(p_slug) not between 2 and 80 then return; end if;
   if not exists (select 1 from stations where slug = p_slug and app_izinli and is_active) then return; end if;
   if (select count(*) from dinlemeler where slug = p_slug and kaynak = p_kaynak and t > now() - interval '10 seconds') >= 50 then return; end if;

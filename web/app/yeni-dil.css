@@ -97,11 +97,18 @@ body { font-size: 18px; }
 .np-taze::after { background: color-mix(in srgb, var(--fg) 7%, transparent) !important; box-shadow: none !important; }
 
 /* Etiketler: künye gibi eğik */
-.mono, [style*="text-transform:uppercase"], [style*="text-transform: uppercase"], .uppercase {
+.mono, [style*="text-transform:uppercase"], [style*="text-transform: uppercase"], .uppercase,
+/* 29 Kas: kuraldan kaçan sınıf etiketleri (vitrin, alt bilgi, menü, bant, manşet) */
+.vt-yakinda, .vt-etiket, .vt-cihaz .durum, .kicker, .menu-grup, .bandsel a,
+.ince-bant .etiket, .simdi-marquee-track > span, .masthead {
   text-transform: none !important;
   letter-spacing: 0 !important;
 }
 .tracking-wide, .tracking-widest, [class*="tracking-["] { letter-spacing: 0 !important; }
+/* Büyük harf kalkınca küçülen etiketler bir boy büyür */
+.vt-etiket { font-size: 14px !important; }
+.vt-cihaz .durum { font-size: 13px !important; }
+.kicker, .menu-grup, .masthead { font-size: 12.5px !important; }
 
 /* Açılış duvarı */
 .canli-duvar {

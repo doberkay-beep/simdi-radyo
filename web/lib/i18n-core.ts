@@ -52,6 +52,27 @@ export async function sozlukYukle(yerel: string): Promise<void> {
 }
 
 export const SOZLUK: Record<string, { tr: string; en: string }> = {
+  // Mağaza kabuğu (/uygulama): 48 dilin karşılıkları lib/diller/*.json içinde (iOS kataloğundan + çeviri).
+  "uyg.dinle": { tr: "Dinle", en: "Listen" },
+  "uyg.radyolar": { tr: "Radyolar", en: "Radio" },
+  "uyg.favoriler": { tr: "Favorilerin", en: "Your Favorites" },
+  "uyg.ara": { tr: "Radyo, şarkı ya da sanatçı ara", en: "Search stations, songs or artists" },
+  "uyg.hepsi": { tr: "Hepsi", en: "All" },
+  "uyg.canli": { tr: "{n} radyoda şu an bir şarkı çalıyor", en: "A song is playing on {n} stations right now" },
+  "uyg.bos": { tr: "Aramana uyan radyo yok.", en: "No station matches your search." },
+  "uyg.favBos": { tr: "Henüz favorin yok. Bir radyonun yıldızına dokun, burada dursun.", en: "No favorites yet. Tap a station's star to keep it here." },
+  "uyg.yukleniyor": { tr: "Radyolar geliyor…", en: "Loading stations…" },
+  "uyg.hata": { tr: "Bağlantı kurulamadı. Birazdan yeniden denenecek.", en: "Couldn't connect. Trying again shortly." },
+  "uyg.durdur": { tr: "Durdur", en: "Stop" },
+  "uyg.cal": { tr: "Çal", en: "Play" },
+  "uyg.baglaniyor": { tr: "bağlanıyor…", en: "connecting…" },
+  "uyg.calamadi": { tr: "bu radyo şu an çalamadı", en: "this station can't play right now" },
+  "uyg.izin": { tr: "Buradaki her radyo, yayınının uygulamada yer alması için yazılı izin verdi.", en: "Every station here has given written permission for its stream to appear in the app." },
+  "uyg.favEkle": { tr: "Favorilere ekle", en: "Add to favorites" },
+  "uyg.favCikar": { tr: "Favorilerden çıkar", en: "Remove from favorites" },
+  "uyg.ses": { tr: "Ses", en: "Volume" },
+  "uyg.cevrimici": { tr: "Çevrimiçi", en: "Online only" },
+
   // gezinme
   "nav.kesif": { tr: "keşif", en: "discover" },
   "nav.kose": { tr: "köşe", en: "essays" },
@@ -261,6 +282,13 @@ const TUR_ADI: Record<string, string> = {
   tsm: "art music",
   metal: "metal",
 };
+
+/** Tür adı ziyaretçinin yerel dilinde (sözlükte "tur.<tür>" varsa), yoksa tr/en. */
+export function turAdiYerel(yerel: string, tur: string | null | undefined): string {
+  if (!tur) return "";
+  if (yerel === "tr" || yerel === "en") return turAdi(yerel, tur);
+  return EK[yerel]?.[`tur.${tur}`] ?? turAdi("en", tur);
+}
 
 export function turAdi(dil: Dil, tur: string | null | undefined): string {
   if (!tur) return "";

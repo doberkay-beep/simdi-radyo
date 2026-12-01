@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ceviri, sozlukYukle, tabanDil, yerelGecerli, yerelSec, type Dil } from "./i18n-core";
 
 // Sunucu+istemci ortak parçalar i18n-core'da; burada yalnızca istemci hook'ları.
-export { ceviri, turAdi, SOZLUK, tabanDil, yerelSec, type Dil } from "./i18n-core";
+export { ceviri, turAdi, turAdiYerel, SOZLUK, tabanDil, yerelSec, type Dil } from "./i18n-core";
 
 const OLAY = "dildegisti";
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { kaynagiCalistir, hlsYik } from "@/lib/cal";
 import { dinlemeKaydet } from "@/lib/wrapped";
 import { temizMetin } from "@/lib/cop";
-import { useDil, turAdi } from "@/lib/i18n";
+import { useDil, turAdiYerel } from "@/lib/i18n";
 import { ULKELER, bayrakUrl, istasyonUlkesi, type UlkeKodu } from "@/lib/ulkeler";
 
 // Mağaza kabuğu (/uygulama): yalnız yazılı izinli radyolar; bütün veri ?uygulama=1 ile gelir.
@@ -31,26 +31,9 @@ const YENILE_MS = 10_000;
 const CANLI_MS = 15_000;
 const ATES = "#ff6a3d"; // Mac'teki Köz teması vurgusu; rengi olmayan radyonun rozeti
 
-const METIN = {
-  tr: {
-    dinle: "Dinle", radyolar: "Radyolar", favoriler: "Favorilerin", hakkinda: "nowby.",
-    ara: "Radyo, şarkı ya da sanatçı ara", hepsi: "Hepsi", canli: (n: number) => `${n} radyoda şu an bir şarkı çalıyor`,
-    bos: "Aramana uyan radyo yok.", favBos: "Henüz favorin yok. Bir radyonun yıldızına dokun, burada dursun.",
-    yukleniyor: "Radyolar geliyor…", hata: "Bağlantı kurulamadı. Birazdan yeniden denenecek.",
-    durdur: "Durdur", cal: "Çal", baglaniyor: "bağlanıyor…", calamadi: "bu radyo şu an çalamadı",
-    izin: "Buradaki her radyo, yayınının uygulamada yer alması için yazılı izin verdi.",
-    favEkle: "Favorilere ekle", favCikar: "Favorilerden çıkar", ses: "Ses", site: "nowby.co", yazar: "Berkay Doğan",
-  },
-  en: {
-    dinle: "Listen", radyolar: "Radio", favoriler: "Your Favorites", hakkinda: "nowby.",
-    ara: "Search stations, songs or artists", hepsi: "All", canli: (n: number) => `A song is playing on ${n} stations right now`,
-    bos: "No station matches your search.", favBos: "No favorites yet. Tap a station's star to keep it here.",
-    yukleniyor: "Loading stations…", hata: "Couldn't connect. Trying again shortly.",
-    durdur: "Stop", cal: "Play", baglaniyor: "connecting…", calamadi: "this station can't play right now",
-    izin: "Every station here has given written permission for its stream to appear in the app.",
-    favEkle: "Add to favorites", favCikar: "Remove from favorites", ses: "Volume", site: "nowby.co", yazar: "Berkay Doğan",
-  },
-} as const;
+// Arayüz metinleri sözlükte ("uyg.*"): tr, en ve 48 yerel dil (lib/diller/*.json). Ülke adları tarayıcının Intl'inden.
+const ANAHTAR = ["dinle", "radyolar", "favoriler", "ara", "hepsi", "bos", "favBos", "yukleniyor", "hata", "durdur", "cal",
+  "baglaniyor", "calamadi", "izin", "favEkle", "favCikar", "ses"] as const;
 
 const kucuk = (s: string) => s.toLocaleLowerCase("tr");
 const renkOf = (s: Istasyon) => (s.accentColor && /^#?[0-9a-f]{6}$/i.test(s.accentColor) ? (s.accentColor.startsWith("#") ? s.accentColor : `#${s.accentColor}`) : ATES);
@@ -80,8 +63,12 @@ function Cubuk() {
 }
 
 export default function UygulamaKabugu({ ilkIstasyonlar }: { ilkIstasyonlar: Istasyon[] }) {
-  const { dil } = useDil();
-  const m = METIN[dil === "en" ? "en" : "tr"];
+  const { dil, yerel, t } = useDil();
+  const m = {
+    ...(Object.fromEntries(ANAHTAR.map((k) => [k, t(`uyg.${k}`)])) as Record<(typeof ANAHTAR)[number], string>),
+    canli: (n: number) => t("uyg.canli").replace("{n}", String(n)),
+    hakkinda: "nowby.", site: "nowby.co", yazar: "Berkay Doğan",
+  };
   const [istasyonlar, setIstasyonlar] = useState<Istasyon[]>(ilkIstasyonlar);
   const [durum, setDurum] = useState<"hazir" | "yukleniyor" | "hata">(ilkIstasyonlar.length ? "hazir" : "yukleniyor");
   const [bolum, setBolum] = useState<"radyolar" | "favoriler">("radyolar");
@@ -274,6 +261,15 @@ export default function UygulamaKabugu({ ilkIstasyonlar }: { ilkIstasyonlar: Ist
 
   const ulkeAdi = (kod: string) => {
     const u = ULKELER[kod as UlkeKodu];
+    if (kod === "www") return t("uyg.cevrimici");
+    if (yerel !== "tr" && yerel !== "en" && /^[a-z]{2}$/i.test(kod)) {
+      try {
+        const ad = new Intl.DisplayNames([yerel], { type: "region" }).of(kod.toUpperCase());
+        if (ad && ad !== kod.toUpperCase()) return ad;
+      } catch {
+        // Intl desteklemiyorsa İngilizceye düş
+      }
+    }
     return u ? u[dil === "en" ? "en" : "tr"] : kod.toUpperCase();
   };
 
@@ -342,7 +338,7 @@ export default function UygulamaKabugu({ ilkIstasyonlar }: { ilkIstasyonlar: Ist
             </button>
             {turler.map((g) => (
               <button key={g} type="button" className="uyg-cip tur" aria-pressed={tur === g} onClick={() => setTur(tur === g ? null : g)}>
-                {turAdi(dil, g)}
+                {turAdiYerel(yerel, g)}
               </button>
             ))}
           </div>
@@ -394,7 +390,7 @@ export default function UygulamaKabugu({ ilkIstasyonlar }: { ilkIstasyonlar: Ist
                     {fav ? "★" : "☆"}
                   </button>
                 </div>
-                <div className="uyg-kart-baslik" data-bos={p ? "0" : "1"}>{p ? p.baslik : s.genre ? turAdi(dil, s.genre) : s.name}</div>
+                <div className="uyg-kart-baslik" data-bos={p ? "0" : "1"}>{p ? p.baslik : s.genre ? turAdiYerel(yerel, s.genre) : s.name}</div>
                 <div className="uyg-kart-alt">{p ? p.sanatci || yer : yer}</div>
               </div>
             );

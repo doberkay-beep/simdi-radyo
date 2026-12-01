@@ -1,4 +1,3 @@
-import { DOLGU_SLUG } from "@/lib/cop";
 import type { MetadataRoute } from "next";
 import { getSupabase } from "@/lib/supabase";
 import { DENEMELER } from "@/lib/denemeler";
@@ -14,21 +13,10 @@ const BASE = "https://nowby.co";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let slugs: string[] = [];
-  let sanatcilar: string[] = [];
   try {
     const supa = getSupabase();
     const { data } = await supa.from("stations").select("slug").eq("is_active", true);
     slugs = (data ?? []).map((r: { slug: string }) => r.slug);
-    // Son 30 günde ≥3 kez çalan sanatçılar → /sanatci sayfaları (SEO).
-    // Hetzner arşivi 2.000 satırın tamamını döndürür; yedekte (Supabase) ilk 1.000 gelir.
-    const { data: kat } = await supa.rpc("seo_katalog");
-    sanatcilar = ((kat ?? []) as { slug: string }[]).map((r) => r.slug).filter((s) => s && !DOLGU_SLUG.test(s));
-    // Eşit sayılı sanatçıların sırası sabit değil; parça sınırında tekrar olabilir.
-    sanatcilar = [...new Set(sanatcilar)];
-    // 13 Kas 2026: Search Console'da ~1.640 sanatçı sayfası "tarandı, dizine eklenmedi".
-    // Az çalan sanatçının sayfası ince kalıyor ve tarama bütçesini radyo sayfalarından çalıyor;
-    // haritaya yalnız en çok çalan 300 sanatçı girer (seo_katalog çalma sayısına göre sıralı).
-    sanatcilar = sanatcilar.slice(0, 300);
   } catch {
     // veritabanı okunamazsa sadece sabit sayfalar
   }
@@ -76,11 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/en/chart`, changeFrequency: "hourly", priority: 0.7 },
     { url: `${BASE}/en/same-time`, changeFrequency: "daily", priority: 0.6 },
     { url: `${BASE}/en/midnight`, changeFrequency: "yearly", priority: 0.5 },
-    ...sanatcilar.map((s) => ({
-      url: `${BASE}/sanatci/${s}`,
-      changeFrequency: "daily" as const,
-      priority: 0.6,
-    })),
+    // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (hepsi noindex); bkz. app/sanatci/[slug]/page.tsx.
     { url: `${BASE}/oyun/kor-dinleme`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/oyun/nereden`, changeFrequency: "monthly", priority: 0.5 },
     ...DENEMELER.map((d) => ({

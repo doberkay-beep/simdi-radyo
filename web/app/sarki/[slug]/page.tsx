@@ -39,6 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${r.o.sanatci} — ${r.o.ad}: hangi radyoda çalıyor? | nowby.`,
     description: `${r.o.sanatci} — ${r.o.ad} son 7 günde Türkiye radyolarında ${r.o.kez7} kez çaldı. Hangi istasyonlarda, en son ne zaman — canlı arşivden gerçek sayım.`,
     alternates: { canonical: `/sarki/${slug}` },
+    // 1 Ara 2026: şarkı sayfaları dizin dışı (ince ve başka sitelerin tekrarı sayılıyordu); bağlantıları izlenir.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -15,8 +15,8 @@ const AYLAR = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };
 const M = {
-  tr: { baslik: "Yılın on iki karesi", foto: "fotoğraf", dinle: "dinle", durdur: "durdur", canli: "canlı", tam: "tam ekran", kapat: "listeye dön", baglanti: "frameby. — ekranında yavaşça akan şehir kareleri" },
-  en: { baslik: "Twelve frames of the year", foto: "photo", dinle: "listen", durdur: "stop", canli: "live", tam: "full screen", kapat: "back to the list", baglanti: "frameby. — city frames drifting slowly across your screen" },
+  tr: { baslik: "Yılın on iki karesi", foto: "fotoğraf", dinle: "dinle", durdur: "durdur", canli: "canlı", tam: "tam ekran", kapat: "listeye dön", baglanti: "frameby. — ekranında yavaşça akan şehir kareleri", hereby: "Şu an Galata'da bir satır açıldı · hereby." },
+  en: { baslik: "Twelve frames of the year", foto: "photo", dinle: "listen", durdur: "stop", canli: "live", tam: "full screen", kapat: "back to the list", baglanti: "frameby. — city frames drifting slowly across your screen", hereby: "A line just opened in Galata · hereby." },
 };
 
 type Calan = { ad: string; artist: string | null; title: string | null } | null;
@@ -99,6 +99,8 @@ export default function YilinKareleri({
       ))}
       <div className={`yk-yil${evre === "yil" ? " acik" : ""}`} aria-hidden={evre !== "yil"}>
         <span>{yil}</span>
+        {/* Gece yarısı üçlüsü (26 Kas): Berkay'ın Galata'ya bıraktığı yeni yıl satırı 00:00'da açılır. */}
+        <a className="yk-hereby" href="https://www.berkaydogan.co/hereby" tabIndex={evre === "yil" ? 0 : -1}>{m.hereby}</a>
       </div>
       <div className="yk-karartma" />
 

@@ -93,6 +93,9 @@
   background: var(--yk-siyah); opacity: 0; transition: opacity 3s ease; pointer-events: none; }
 .yk-yil.acik { opacity: 1; }
 .yk-yil span { font-family: var(--font-display), Georgia, serif; font-size: clamp(110px, 22vw, 260px); line-height: 1; letter-spacing: -0.02em; }
+.yk-hereby { margin-top: clamp(16px, 3vh, 32px); font-size: clamp(15px, 1.6vw, 21px); font-style: italic; color: var(--yk-krem) !important; opacity: 0.75; text-decoration: none; text-align: center; padding: 0 24px; }
+.yk-yil.acik .yk-hereby { pointer-events: auto; }
+.yk-hereby:hover { opacity: 1; }
 
 .yk-ust { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: 18px 22px; z-index: 2; }
 .yk-etiket { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }

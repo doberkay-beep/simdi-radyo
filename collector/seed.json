@@ -615,6 +615,21 @@
   "country": "tr"
  },
  {
+  "slug": "kemence-fm",
+  "name": "Kemençe FM",
+  "city": "Sakarya",
+  "frequency": "96.9",
+  "stream_url": "https://radyo.yayin.com.tr:4140/",
+  "homepage": "https://www.kemencefm.com/",
+  "accent_color": "#2f7f6a",
+  "band": "tr",
+  "genre": "türkü",
+  "metadata_quality": "good",
+  "is_active": true,
+  "sort_order": 500,
+  "country": "tr"
+ },
+ {
   "slug": "slow-fm",
   "name": "Slow FM",
   "city": null,

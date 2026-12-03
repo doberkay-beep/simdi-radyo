@@ -38,6 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/10-kasim`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE}/gece-yarisi`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${BASE}/gece`, changeFrequency: "daily", priority: 0.7 },
+    // Gün batımı radyosu — yayın Berkay onayıyla.
+    { url: `${BASE}/gun-batimi`, changeFrequency: "hourly", priority: 0.6 },
     ...TURLER.map((t) => ({
       url: `${BASE}/tur/${t.slug}`,
       changeFrequency: "daily" as const,
@@ -62,6 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/en/chart`, changeFrequency: "hourly", priority: 0.7 },
     { url: `${BASE}/en/same-time`, changeFrequency: "daily", priority: 0.6 },
     { url: `${BASE}/en/midnight`, changeFrequency: "yearly", priority: 0.5 },
+    // Sunset radio — yayın Berkay onayıyla.
+    { url: `${BASE}/en/sunset`, changeFrequency: "hourly", priority: 0.5 },
     // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (hepsi noindex); bkz. app/sanatci/[slug]/page.tsx.
     ...DENEMELER.map((d) => ({
       url: `${BASE}/kose/${d.slug}`,

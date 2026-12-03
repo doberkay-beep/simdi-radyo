@@ -1,0 +1,32 @@
+/* Gün batımı radyosu (components/GunBatimi.tsx) — gece-yarisi.css'in üstüne ince ek.
+   Aynı vitrin dili: Bodoni başlık, Newsreader metin, tek kızıl (--glow); --accent canlandırılmaz. */
+
+.gb-bant {
+  margin-bottom: 28px; padding: 16px 18px; border-left: 2px solid var(--glow);
+  background: color-mix(in srgb, var(--glow) 6%, transparent);
+}
+.gb-bant p:last-child { font-size: 17px; line-height: 1.5; margin-top: 6px; max-width: 640px; }
+
+.gb-ulke { color: var(--muted); }
+.gb-yok { font-style: italic; }
+.gb-yok::before { content: none; }
+
+.gb-sira { margin-top: 44px; }
+.gb-cizelge { list-style: none; padding: 0; margin-top: 14px; }
+.gb-cizelge-satir {
+  display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline;
+  padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.gb-sonra { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14.5px; }
+.gb-yer { font-family: var(--font-display), Georgia, serif; font-size: 20px; line-height: 1.25; min-width: 0; }
+.gb-yerel { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--muted); }
+.gb-cizelge-satir:first-child .gb-sonra { color: var(--glow); }
+
+@media (max-width: 560px) {
+  .gb-cizelge-satir { grid-template-columns: minmax(0, 1fr) auto; }
+  .gb-sonra { grid-column: 1 / -1; }
+  .gb-yer { font-size: 18px; }
+}
+
+.gb-hepsi { margin-top: 10px; font: inherit; font-size: 14px; font-style: italic; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.gb-hepsi:hover { color: var(--glow); }

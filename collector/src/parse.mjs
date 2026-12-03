@@ -22,6 +22,17 @@ export function parseTitle(rawTitle) {
   return { artist, title, raw_title: raw };
 }
 
+// Başlığı "Parça - Sanatçı" sırasıyla gönderen yayınlar (3 Ara): bölündükten
+// sonra iki taraf yer değiştirir. Yalnız birkaç gün gözle doğrulanmış slug'lar.
+export const TERS_SIRA = new Set(["virgin-radio-italia"]);
+
+// İstasyona göre ayır: ters sıralı yayınlarda sanatçı/parça yer değiştirir.
+export function parseFor(slug, rawTitle) {
+  const p = parseTitle(rawTitle);
+  if (!TERS_SIRA.has(slug) || p.artist === p.title) return p;
+  return { artist: p.title, title: p.artist, raw_title: p.raw_title };
+}
+
 // Anlamsız (reklam/istasyon adı/URL) başlık kalıpları. Yüksek isabet: yalnızca
 // neredeyse kesin çöp olanları ele; gerçek parçayı yanlışlıkla düşürme.
 const JUNK_EXACT = new Set([

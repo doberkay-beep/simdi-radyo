@@ -8,7 +8,7 @@
 import "./env.mjs"; // .env.local'i (varsa) supabase.mjs'den ÖNCE yükle
 import { probeIcy } from "./icy.mjs";
 import { probeHls, hlsBaslikli } from "./hls.mjs";
-import { parseTitle, normalizeTitle } from "./parse.mjs";
+import { parseFor, normalizeTitle } from "./parse.mjs";
 import {
   loadActiveStations,
   loadNowPlaying,
@@ -247,10 +247,10 @@ async function isle(station, res) {
       return;
     }
     // Anlık kopyada tazelik her yoklamada güncellenir (veritabanına yük yok).
-    anlikKoy(station.slug, parseTitle(clean));
+    anlikKoy(station.slug, parseFor(station.slug, clean));
     if (now - (lastWrite.get(station.id) || 0) < FRESH_MS) return;
     try {
-      await upsertNowPlaying(station.id, parseTitle(clean)); // yalnız updated_at tazelenir
+      await upsertNowPlaying(station.id, parseFor(station.slug, clean)); // yalnız updated_at tazelenir
       lastWrite.set(station.id, now);
     } catch (err) {
       log(`! ${station.slug} tazelenemedi:`, err.message);
@@ -258,7 +258,7 @@ async function isle(station, res) {
     return;
   }
 
-  const parsed = parseTitle(clean);
+  const parsed = parseFor(station.slug, clean);
   // Gidip-gelen başlık: yakın zamanda arşivlenmiş parça geri döndüyse arşive
   // yeniden yazma; yalnız "şimdi çalan"ı güncelle.
   anlikKoy(station.slug, parsed);
@@ -351,7 +351,7 @@ async function main() {
           for (const row of ilkSatirlar) {
             const st = istasyon.get(row.station_id);
             const temiz = st && row.raw_title ? normalizeTitle(row.raw_title, st.name) : "";
-            if (temiz) anlikKoy(st.slug, parseTitle(temiz), row.updated_at);
+            if (temiz) anlikKoy(st.slug, parseFor(st.slug, temiz), row.updated_at);
           }
         }
       } catch (err) {

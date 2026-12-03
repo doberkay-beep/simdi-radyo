@@ -2,7 +2,7 @@
 // Çalıştır: npm test   (yani node src/parse.test.mjs)
 
 import assert from "node:assert/strict";
-import { parseTitle, normalizeTitle } from "./parse.mjs";
+import { parseTitle, normalizeTitle, parseFor } from "./parse.mjs";
 
 let failed = 0;
 const check = (name, fn) => {
@@ -124,3 +124,11 @@ check("istasyon markası öneki atılır, marka + slogan çöp", () => {
 
 console.log(failed === 0 ? "\nTüm testler geçti." : `\n${failed} test başarısız.`);
 process.exitCode = failed === 0 ? 0 : 1;
+
+check("ters sıralı yayın: parça - sanatçı yer değiştirir", () => {
+  const r = parseFor("virgin-radio-italia", "I'M A BELIEVER - SMASH MOUTH");
+  assert.equal(r.artist, "SMASH MOUTH"); assert.equal(r.title, "I'M A BELIEVER");
+  assert.equal(r.raw_title, "I'M A BELIEVER - SMASH MOUTH");
+});
+check("ters liste dışı yayın etkilenmez", () => assert.equal(parseFor("virgin-radio", "Simge - Kalpsiz Bir Serseri").artist, "Simge"));
+check("ters yayında bölünemeyen başlık aynı kalır", () => assert.equal(parseFor("virgin-radio-italia", "Virgin Rock").title, "Virgin Rock"));

@@ -7652,8 +7652,8 @@
  {
   "slug": "gozde-fm",
   "name": "Gözde FM",
-  "city": null,
-  "frequency": null,
+  "city": "Yalova",
+  "frequency": "96.9",
   "stream_url": "https://gozdefm.80.yayin.com.tr/stream",
   "homepage": "https://gozdefm.com.tr",
   "accent_color": "#7d6bb0",

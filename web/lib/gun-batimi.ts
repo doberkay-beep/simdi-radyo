@@ -2,6 +2,9 @@ import { aktifIstasyonlar } from "./now";
 import { istasyonDilimi } from "./gece-yarisi";
 import { ULKELER } from "./ulkeler";
 import { gunBatimlari } from "./gunes";
+import { listeParcasi } from "./cop";
+
+const ALAN_ADI = /\b[\w-]+\.(at|ch|com|net|org|fm|it|de|fr|es|nl|uk|co|tr|radio|ca|ie)\b/i;
 
 /* GÜN BATIMI RADYOSU — her an dünyada bir yerde güneş batıyor. O an yerel gün batımını
  * yaşayan (±25 dk) şehirlerin izinli radyoları ve çaldıkları şarkı; altta sıradaki gün batımları.
@@ -128,11 +131,13 @@ export async function gunBatimi(simdi = Date.now(), deneme = false): Promise<GbV
     let y = yerler.get(tz);
     if (!y) yerler.set(tz, (y = { ulke: s.country, radyolar: [] }));
     const np = s.nowPlaying;
+    // Yayın dolgusu ("FM4 Soundpark | fm4.orf.at", reklam kuşakları) şarkı gibi görünmesin.
+    const dolgu = np && (!listeParcasi(np) || ALAN_ADI.test(`${np.artist ?? ""} ${np.title ?? np.rawTitle ?? ""}`));
     y.radyolar.push({
       slug: s.slug,
       ad: s.name,
-      artist: np?.artist ?? null,
-      title: np?.title ?? np?.rawTitle ?? null,
+      artist: dolgu ? null : np?.artist ?? null,
+      title: dolgu ? null : np?.title ?? np?.rawTitle ?? null,
     });
   }
 

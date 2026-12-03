@@ -14,11 +14,11 @@ const METIN = {
     giris:
       "Her an dünyada bir yerde güneş batıyor. Şu an gün batımını yaşayan şehirlerin radyoları ve tam bu dakika çaldıkları şarkı.",
     ozelEtiket: "21 Aralık · yılın en uzun gecesi",
-    // Saat bilerek yazılmadı: müzenin açılış saati metni Berkay'ın onayında.
     ozelOnce:
-      "Kuzey yarımkürede yılın en uzun gecesi. Bu akşam İstanbul'da güneş batarken hereby'nin Açık Hava Edebiyat Müzesi açılıyor.",
+      "Kuzey yarımkürede yılın en uzun gecesi, bir de Berkay Doğan'ın doğum günü. Bu akşam 17:39'da İstanbul'da güneş batarken hereby'nin Açık Hava Edebiyat Müzesi açılıyor.",
     ozelSonra:
-      "Kuzey yarımkürede yılın en uzun gecesi. Bu akşam İstanbul'da güneş batarken hereby'nin Açık Hava Edebiyat Müzesi açıldı.",
+      "Kuzey yarımkürede yılın en uzun gecesi, bir de Berkay Doğan'ın doğum günü. Bu akşam 17:39'da İstanbul'da güneş batarken hereby'nin Açık Hava Edebiyat Müzesi açıldı.",
+    muzeBag: "Müzeye git →",
     simdiBaslik: "Şu an güneşin battığı yerler",
     batiyor: (dk: number) => (dk > 0 ? `güneş ${dk} dk sonra batıyor` : dk < 0 ? `güneş ${-dk} dk önce battı` : "güneş şimdi batıyor"),
     yerel: "yerel gün batımı",
@@ -43,9 +43,10 @@ const METIN = {
       "At every moment the sun is setting somewhere in the world. The radio stations of the cities watching the sunset right now, and the song each is playing this very minute.",
     ozelEtiket: "21 December · the longest night of the year",
     ozelOnce:
-      "The longest night of the year in the northern hemisphere. Tonight, as the sun sets over Istanbul, hereby's Open-Air Literature Museum opens.",
+      "The longest night of the year in the northern hemisphere, and Berkay Doğan's birthday. Tonight at 17:39, as the sun sets over Istanbul, hereby's Open-Air Literature Museum opens.",
     ozelSonra:
-      "The longest night of the year in the northern hemisphere. Tonight, as the sun set over Istanbul, hereby's Open-Air Literature Museum opened.",
+      "The longest night of the year in the northern hemisphere, and Berkay Doğan's birthday. Tonight at 17:39, as the sun set over Istanbul, hereby's Open-Air Literature Museum opened.",
+    muzeBag: "Visit the museum →",
     simdiBaslik: "Where the sun is setting now",
     batiyor: (dk: number) => (dk > 0 ? `sun sets in ${dk} min` : dk < 0 ? `sun set ${-dk} min ago` : "the sun is setting now"),
     yerel: "local sunset",
@@ -77,7 +78,7 @@ function ulkeAdi(u: string, dil: Dil): string {
 const bayrak = (u: string) => (u === "www" ? "" : bayrakEmoji(u as UlkeKodu));
 
 function yerelSaat(iso: string, tz: string) {
-  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date(iso));
+  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date(Math.round(Date.parse(iso) / 60000) * 60000)); // en yakın dakika (İstanbul 17:38:47 → 17:39)
 }
 
 const KISA = 10; // kalabalık şehirlerde ilk on radyo, gerisi düğmeyle
@@ -131,6 +132,7 @@ export default function GunBatimi({ ilk, dil }: { ilk: GbVeri; dil: Dil }) {
           <aside className="gb-bant" aria-label={m.ozelEtiket}>
             <p className="gy-etiket">{m.ozelEtiket}</p>
             <p>{simdi < Date.parse(ozel.istanbulBatis) ? m.ozelOnce : m.ozelSonra}</p>
+            <p><a href="https://www.berkaydogan.co/hereby/muze" className="nav-link">{m.muzeBag}</a></p>
           </aside>
         )}
 

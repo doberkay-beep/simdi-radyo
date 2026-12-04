@@ -1,6 +1,5 @@
 -- En Uzun Gece · nowby uygulaması (1.1+), sürüm gerektirmez: uygulama_icerik satırları.
--- CANLIYA UYGULANMADI. Önce gun-batimi dalı yayına girmeli (uç /api/gun-batimi `satirlar` alanı);
--- sonra Berkay'ın onayıyla Supabase (nowby, uiouzizblrkojmsqvbjk) SQL'inde çalıştırılır.
+-- Berkay 'Yayına al' (4 Ara): dal yayına girdikten sonra Supabase (nowby, uiouzizblrkojmsqvbjk) SQL'inde çalıştırıldı.
 -- Metinler sitedeki onaylı gün batımı metinlerinden (components/GunBatimi.tsx).
 
 -- 1) Özel ekran: şu an güneşin battığı şehirlerin radyoları (dokununca çalar). Bitişi yok: gün batımı her gün var.
@@ -37,9 +36,9 @@ insert into uygulama_icerik (id, tur, baslangic, bitis, yayinda, sira, veri) val
     "kapatilabilir": true
   }'::jsonb);
 
--- 3) KARAR BERKAY'DA: menüde kalıcı madde (21 Ara'dan sonra da gün batımı radyosu).
--- insert into uygulama_icerik (id, tur, baslangic, bitis, yayinda, sira, veri) values (
---   'gun-batimi-menu', 'menu', '2026-12-20T21:00:00Z', null, true, 0,
---   '{"baslik": {"tr": "Gün batımı radyosu", "en": "Sunset radio"},
---     "alt": {"tr": "Şu an güneşin battığı şehirlerin radyoları", "en": "Stations where the sun is setting now"},
---     "hedef": "nowby://ekran/gun-batimi", "simge": "sunset"}'::jsonb);
+-- 3) Menüde kalıcı madde (Berkay onayı, 4 Ara): 21 Ara'dan sonra da gün batımı radyosu.
+insert into uygulama_icerik (id, tur, baslangic, bitis, yayinda, sira, veri) values (
+  'gun-batimi-menu', 'menu', '2026-12-20T21:00:00Z', null, true, 0,
+  '{"baslik": {"tr": "Gün batımı radyosu", "en": "Sunset radio"},
+    "alt": {"tr": "Şu an güneşin battığı şehirlerin radyoları", "en": "Stations where the sun is setting now"},
+    "hedef": "nowby://ekran/gun-batimi", "simge": "sunset"}'::jsonb);

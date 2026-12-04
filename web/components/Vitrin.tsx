@@ -166,17 +166,14 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/carplay/carplay-favoriler.jpg" alt={en ? "nowby. on CarPlay: favorites" : "nowby. CarPlay'de: favoriler"} width={1400} height={845} loading="lazy" />
           </div>
-          <p className="vt-not" style={{ textAlign: "left" }}>
-            {en ? "In Apple review; it arrives with the iPhone update once approved." : "Apple incelemesinde; onaylanınca iPhone güncellemesiyle gelir."}
-          </p>
         </section>
 
         {/* 02 · YALNIZ UYGULAMADA */}
         <section className="vt-bolum">
           <div className="vt-etiket">{en ? "More in the app" : "Uygulamada fazlası var"}</div>
           <h2>
-            {en ? "Six things " : "Sitede olmayan "}
-            <i>{en ? "the website does not have." : "altı şey."}</i>
+            {en ? "What the website " : "Sitede olmayan "}
+            <i>{en ? "does not have." : "şeyler."}</i>
           </h2>
           <p className="vt-giris">
             {en

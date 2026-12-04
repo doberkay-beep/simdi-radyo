@@ -15,7 +15,7 @@ const jsonLd = {
   alternateName: "nowby.co",
   url: "https://nowby.co",
   inLanguage: "tr-TR",
-  description: "Radyolarda şu an çalan parçalar, canlı. iPhone, iPad, Mac, Apple TV ve Apple Watch için nowby. uygulaması.",
+  description: "Radyolarda şu an çalan şarkılar, canlı. iPhone, iPad, Mac, Apple TV ve Apple Watch için nowby. uygulaması.",
   creator: { "@type": "Person", name: "Berkay Doğan", url: "https://berkaydogan.co" },
 };
 

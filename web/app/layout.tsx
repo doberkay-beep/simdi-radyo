@@ -31,7 +31,7 @@ export const metadata = {
   manifest: "/manifest.webmanifest",
   title: "nowby. — radyoda şu an ne çalıyor",
   description:
-    "Türkiye'deki (ve seçili yabancı) radyolarda şu an çalan parçalar, canlı. What's playing right now on Turkish radio.",
+    "Türkiye'deki (ve seçili yabancı) radyolarda şu an çalan şarkılar, canlı. What's playing right now on Turkish radio.",
   keywords: ["radyo", "canlı radyo", "şu an çalan", "Turkish radio", "now playing", "live radio"],
   alternates: {
     canonical: "/",
@@ -48,7 +48,7 @@ export const metadata = {
   openGraph: {
     title: "nowby. — radyoda şu an ne çalıyor",
     description:
-      "Türkiye'deki radyolarda şu an çalan parçalar, canlı. Now playing on Turkish & world radio.",
+      "Türkiye'deki radyolarda şu an çalan şarkılar, canlı. Now playing on Turkish & world radio.",
     type: "website",
     locale: "tr_TR",
     alternateLocale: ["en_US"],

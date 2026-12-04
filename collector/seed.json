@@ -8503,5 +8503,20 @@
   "sort_order": 7060,
   "genre": "alternatif",
   "country": "ca"
+ },
+ {
+  "slug": "kalx",
+  "name": "KALX 90.7 FM",
+  "city": "Berkeley",
+  "frequency": "90.7",
+  "stream_url": "https://stream.kalx.berkeley.edu:8443/kalx-320.aac",
+  "homepage": "https://kalx.berkeley.edu/",
+  "accent_color": "#1f4e8c",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7070,
+  "genre": "alternatif",
+  "country": "us"
  }
 ]

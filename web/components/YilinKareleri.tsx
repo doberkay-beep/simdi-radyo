@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { kaynagiCalistir, hlsYik } from "@/lib/cal";
+import { APP_STORE } from "@/lib/magaza";
 import { KARE_DK, YIL_SAHNESI_DK, type Kare } from "@/lib/yilin-kareleri";
 
 /* YILIN ON İKİ KARESİ — gece yarısı ekranında, izleyicinin yerel saatiyle 23:12'den itibaren
  * 2026'nın on iki ayı birer kare olarak akar; 00:00'da yalnız yeni yıl ve arkada canlı radyo kalır.
  * frameby galeri dili "C": kare tam ekran, altta hafif karartma, köşede yer adı büyük Bodoni,
- * altında ay/saat; cam hapta canlı radyo + şarkı. Ses her zaman canlı yayın, kayıt yok. */
+ * altında ay/saat; cam hapta canlı radyo + şarkı.
+ * 4 Ara 2026: web'de ses çalınmaz; hap uygulamaya götürür ("uygulamada dinle"). */
 
 type Dil = "tr" | "en";
 const AYLAR = {
@@ -15,8 +16,8 @@ const AYLAR = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };
 const M = {
-  tr: { baslik: "Yılın on iki karesi", foto: "fotoğraf", dinle: "dinle", durdur: "durdur", canli: "canlı", tam: "tam ekran", kapat: "listeye dön", baglanti: "frameby. — ekranında yavaşça akan şehir kareleri", hereby: "Şu an Galata'da bir satır açıldı · hereby." },
-  en: { baslik: "Twelve frames of the year", foto: "photo", dinle: "listen", durdur: "stop", canli: "live", tam: "full screen", kapat: "back to the list", baglanti: "frameby. — city frames drifting slowly across your screen", hereby: "A line just opened in Galata · hereby." },
+  tr: { baslik: "Yılın on iki karesi", foto: "fotoğraf", dinle: "uygulamada dinle", canli: "canlı", tam: "tam ekran", kapat: "listeye dön", baglanti: "frameby. — ekranında yavaşça akan şehir kareleri", hereby: "Şu an Galata'da bir satır açıldı · hereby." },
+  en: { baslik: "Twelve frames of the year", foto: "photo", dinle: "listen in the app", canli: "live", tam: "full screen", kapat: "back to the list", baglanti: "frameby. — city frames drifting slowly across your screen", hereby: "A line just opened in Galata · hereby." },
 };
 
 type Calan = { ad: string; artist: string | null; title: string | null } | null;
@@ -38,10 +39,7 @@ export default function YilinKareleri({
   // 00:00'da: son karenin (Aralık) radyosu çalmaya devam eder.
   const radyo = (kare ?? kareler[11])?.radyo;
   const sahneRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [caliyor, setCaliyor] = useState<"yok" | "baglaniyor" | "caliyor">("yok");
   const [calan, setCalan] = useState<Calan>(null);
-  const caliyorRadyo = useRef<string | null>(null);
 
   // Hapta şu an çalan (Hetzner anlık dosyası üzerinden /api/now, CDN 3 sn) — 20 sn'de bir.
   useEffect(() => {
@@ -59,25 +57,6 @@ export default function YilinKareleri({
     const t = setInterval(sor, 20_000);
     return () => { iptal = true; clearInterval(t); };
   }, [radyo]);
-
-  // Kare değişince radyo da değişir: dinleyen varsa yeni karenin radyosuna geçilir.
-  useEffect(() => {
-    const a = audioRef.current;
-    if (!a || !radyo || caliyorRadyo.current === null || caliyorRadyo.current === radyo) return;
-    caliyorRadyo.current = radyo;
-    setCaliyor("baglaniyor");
-    hlsYik(a);
-    kaynagiCalistir(a, radyo).catch(() => setCaliyor("yok"));
-  }, [radyo]);
-
-  function dinle() {
-    const a = audioRef.current;
-    if (!a || !radyo) return;
-    if (caliyor !== "yok") { a.pause(); hlsYik(a); caliyorRadyo.current = null; setCaliyor("yok"); return; }
-    caliyorRadyo.current = radyo;
-    setCaliyor("baglaniyor");
-    kaynagiCalistir(a, radyo).catch(() => setCaliyor("yok"));
-  }
 
   function tamEkran() {
     const s = sahneRef.current;
@@ -123,19 +102,14 @@ export default function YilinKareleri({
         </div>
       )}
 
-      <button className={`yk-hap ${caliyor}`} onClick={dinle} aria-label={caliyor === "yok" ? m.dinle : m.durdur}>
+      <a className="yk-hap yok" href={APP_STORE} target="_blank" rel="noopener" aria-label={m.dinle}>
         <span className="yk-nokta" aria-hidden="true" />
         <span className="yk-hap-metin">
           <b>{calan?.ad ?? radyo}</b>
           {calan?.title && <span>{calan.title}{calan.artist ? ` — ${calan.artist}` : ""}</span>}
         </span>
-        <span className="yk-hap-dugme">{caliyor === "yok" ? m.dinle : caliyor === "baglaniyor" ? "…" : m.durdur}</span>
-      </button>
-      <audio
-        ref={audioRef}
-        onPlaying={() => setCaliyor("caliyor")}
-        onError={() => setCaliyor("yok")}
-      />
+        <span className="yk-hap-dugme">{m.dinle}</span>
+      </a>
       <a className={`yk-frameby${evre === "yil" ? " sessiz" : ""}`} href="https://www.berkaydogan.co/frameby">{m.baglanti}</a>
     </section>
   );

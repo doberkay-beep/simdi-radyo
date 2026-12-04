@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { unstable_cache } from "next/cache";
 import { getSupabase } from "@/lib/supabase";
 import StationPlayer from "@/components/StationPlayer";
+import { APP_STORE } from "@/lib/magaza";
 import CanliParca from "@/components/CanliParca";
 import Notlar from "@/components/Notlar";
 import { YanlisSarki } from "@/components/GeriBildirim";
@@ -17,7 +18,8 @@ import { ceviri, turAdi } from "@/lib/i18n-core";
 import { turSlug } from "@/lib/turler";
 import { parcaSlug } from "@/lib/parca";
 
-// Her istasyona kendi SEO sayfası ("X Radyo canlı dinle") + gerçek çalan oynatıcı.
+// Her istasyona kendi SEO sayfası ("X Radyo canlı dinle"). 4 Ara 2026: sayfada ses çalınmaz,
+// "Uygulamada dinle" düğmesi uygulamalara götürür (StationPlayer).
 export const revalidate = 3600; // 1 saat — istasyon_ozet ağır (7 Eki, 21 Eki 2026)
 
 const DEFAULT_ACCENT = "#6b7280";
@@ -463,19 +465,19 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           <p>
             {dil === "en" ? (
               <>
-                Listen to <strong style={{ color: "var(--fg)" }}>{s.name}</strong> live on{" "}
-                <Link href={`/?ist=${slug}`} className="underline" style={{ color: "var(--fg)" }}>
-                  nowby.co
-                </Link>{" "}
-                and see what&apos;s playing right now.
+                Listen to <strong style={{ color: "var(--fg)" }}>{s.name}</strong> live in the{" "}
+                <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+                  nowby. app
+                </a>{" "}
+                and see what&apos;s playing right now here.
               </>
             ) : (
               <>
                 <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınını{" "}
-                <Link href={`/?ist=${slug}`} className="underline" style={{ color: "var(--fg)" }}>
-                  nowby.co
-                </Link>{" "}
-                üzerinden canlı dinleyebilir, o an çalan parçayı görebilirsin.
+                <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+                  nowby. uygulamasında
+                </a>{" "}
+                canlı dinleyebilir, o an çalan parçayı burada görebilirsin.
               </>
             )}
             {s.homepage ? (

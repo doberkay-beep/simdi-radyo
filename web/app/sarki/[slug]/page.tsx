@@ -89,7 +89,7 @@ export default async function Sayfa({ params }: { params: Promise<{ slug: string
               {o.suan.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && " · "}
-                  <Link href={`/?ist=${s.slug}`} className="underline">{s.name}</Link>
+                  <Link href={`/radyo/${s.slug}`} className="underline">{s.name}</Link>
                 </span>
               ))}{" "}
               — dokun, dinle.

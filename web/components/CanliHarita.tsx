@@ -7,11 +7,13 @@ import { simdiDinle } from "@/lib/canli";
 import { temizMetin } from "@/lib/cop";
 import { avEkle } from "@/lib/avlar";
 import Ikon from "./Ikon";
+import UygulamadaDinle from "./UygulamadaDinle";
 import { DUNYA_YOLLARI } from "@/lib/dunya-yollari";
 
 /* CANLI HARİTA — imparatorluğun vitrini: gerçek dünya, ülke sınırları, her
    istasyon bir ışık. Şarkı değişen nokta parlar ve akış şeridine düşer;
-   noktaya ya da şerit satırına DOKUN → radyo BURADA çalar (sayfadan çıkmadan).
+   noktaya ya da şerit satırına DOKUN → radyo seçilir (adı, radyo sayfası bağlantısı).
+   4 Ara 2026: web'de ses çalınmaz; dinlemek uygulamada ("Uygulamada dinle").
    Tam ekran/TV-arkası/embed dostu (?embed=1). */
 
 const W = 1440;
@@ -47,7 +49,6 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
   const [favlar, setFavlar] = useState<Set<string>>(new Set());
   const [yakalandi, setYakalandi] = useState(0);
   const kokRef = useRef<HTMLDivElement | null>(null);
-  const sesRef = useRef<HTMLAudioElement | null>(null);
   const noktaRef = useRef<Map<number, Nokta>>(new Map());
 
   useEffect(() => {
@@ -68,7 +69,6 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
     const id = setInterval(hesapla, 60000);
     return () => {
       clearInterval(id);
-      sesRef.current?.pause();
       window.removeEventListener("kasa-geri-yuklendi", favYukle);
     };
   }, []);
@@ -119,17 +119,12 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
     return ayril;
   }, []);
 
-  /* Haritadan ayrılmadan çal — nokta ya da şerit satırı dokunuşuyla. */
+  /* Nokta ya da şerit satırı dokunuşuyla radyoyu seç (ses yok; dinlemek uygulamada). */
   function cal(slug: string, name: string, ulke: UlkeKodu) {
-    const a = sesRef.current;
-    if (!a) return;
     if (calan?.slug === slug) {
-      a.pause();
       setCalan(null);
       return;
     }
-    a.src = `/api/stream/${slug}?r=${Date.now()}`;
-    a.play().catch(() => {});
     setCalan({ slug, name, ulke });
   }
 
@@ -172,13 +167,13 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
           <span className="mono flex items-center gap-4 text-[11px] uppercase tracking-[0.18em]" style={{ color: "#b0938a" }}>
             {calan && (
               <span className="flex items-center gap-2">
-                <button
-                  onClick={() => cal(calan.slug, calan.name, calan.ulke)}
-                  className="press flex items-center gap-2 rounded-full px-3.5 py-1.5 normal-case tracking-normal"
-                  style={{ background: "#e5382c", color: "#fff", fontWeight: 700 }}
+                <Link
+                  href={`/radyo/${calan.slug}`}
+                  className="press flex items-center gap-2 rounded-full border px-3.5 py-1.5 normal-case tracking-normal"
+                  style={{ borderColor: "#43201a", color: "#f2e6da", fontWeight: 700 }}
                 >
-                  ⏸ {bayrakEmoji(calan.ulke)} {calan.name}
-                </button>
+                  {bayrakEmoji(calan.ulke)} {calan.name} →
+                </Link>
                 <button
                   onClick={() => favToggle(calan.slug)}
                   aria-label="favorilere ekle"
@@ -197,6 +192,9 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                 >
                   {yakalandi ? "✓" : <Ikon ad="yakala" />}
                 </button>
+                <span className="normal-case tracking-normal">
+                  <UygulamadaDinle kisa />
+                </span>
               </span>
             )}
             <span>{noktalar.length} istasyon · {ulkeSayisi} ülke</span>
@@ -236,7 +234,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
         <rect x={((geceX + W / 2) % W) - W} y={0} width={W} height={H} fill="url(#gece)" />
         <rect x={(geceX + W / 2) % W} y={0} width={W} height={H} fill="url(#gece)" />
 
-        {/* İstasyon ışıkları — dokun, BURADA çalsın */}
+        {/* İstasyon ışıkları — dokun, radyo seçilsin */}
         {noktalar.map((n) => {
           const renk = "#e5382c";
           const canliMi = !!(n.nowPlaying && (n.nowPlaying.artist || n.nowPlaying.title));
@@ -252,16 +250,16 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
               )}
               <circle cx={n.x} cy={n.y} r={taze ? 5 : buCaliyor ? 4.5 : canliMi ? 3 : 1.8} fill={renk} opacity={canliMi ? 0.95 : 0.45}
                 style={{ transition: "r 300ms ease, opacity 300ms ease" }} />
-              <title>{`${bayrakEmoji(n.ulke)} ${n.name}${canliMi ? ` — ${[n.nowPlaying!.artist, n.nowPlaying!.title].filter(Boolean).join(" — ")}` : ""} · dokun, çalsın`}</title>
+              <title>{`${bayrakEmoji(n.ulke)} ${n.name}${canliMi ? ` — ${[n.nowPlaying!.artist, n.nowPlaying!.title].filter(Boolean).join(" — ")}` : ""} · dokun, seç`}</title>
             </g>
           );
         })}
       </svg>
 
-      {/* Akış şeridi — satıra dokun, o radyo BURADA çalsın */}
+      {/* Akış şeridi — satıra dokun, o radyo seçilsin */}
       <div className="relative z-10 px-6 pb-5" style={{ minHeight: 120 }}>
         <p className="mono mb-2 text-[10px] uppercase tracking-[0.25em]" style={{ color: "#7a5c52" }}>
-          şu an değişti — dokun, çalsın
+          şu an değişti — dokun, seç
         </p>
         <ul className="flex flex-col gap-1">
           {akis.length === 0 && (
@@ -276,7 +274,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                   className="press max-w-full truncate text-left hover:underline"
                   style={{ color: buCaliyor ? "#ff9b76" : "#e8d3c8" }}
                 >
-                  {buCaliyor ? "⏸" : "▶"} {bayrakEmoji(a.ulke)}{" "}
+                  {buCaliyor ? "●" : "○"} {bayrakEmoji(a.ulke)}{" "}
                   <span style={{ color: buCaliyor ? "#ff9b76" : "#f2e6da" }}>{a.metin}</span>
                 </button>
               </li>
@@ -285,7 +283,6 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
         </ul>
       </div>
 
-      <audio ref={sesRef} onPause={() => {}} />
     </div>
   );
 }

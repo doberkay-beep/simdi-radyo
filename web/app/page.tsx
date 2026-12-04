@@ -4,7 +4,7 @@ import { istasyonUlkesi } from "@/lib/ulkeler";
 import "./vitrin.css";
 
 // 19 Kas 2026 (Berkay): ana sayfa uygulamaların vitrini oldu. Bütün radyoların canlı listesi
-// gizli /canli adresine taşındı (bağlantı yok, arama motorlarına kapalı).
+// gizli /canli adresine taşındı; 4 Ara 2026: /canli kalktı, /uygulama'ya yönlenir (web'de ses çalınmaz).
 // Ülke sayısı elle yazılmaz: uygulamaların gösterdiği listeden (app_izinli) hesaplanır.
 export const revalidate = 300;
 

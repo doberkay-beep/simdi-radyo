@@ -2,7 +2,8 @@
 
 // Ana sayfa vitrini — 19 Kas 2026 (Berkay onayı). nowby. artık beş Apple platformunda;
 // 20 Kas: Windows Microsoft Store'da; Android yolda. Bütün radyoların canlı listesi gizli /canli adresinde çalışır.
-// Web çalar (/uygulama) ve uygulamalar yalnız yazılı izinli radyoları gösterir.
+// Uygulamalar yalnız yazılı izinli radyoları gösterir.
+// 4 Ara 2026: web'de radyo çalınmaz (web çalar bölümü ve "Web'de dinle" kalktı); dinlemek uygulamada.
 // Ünlem yok; Android kapalı testte olduğu için bağlantı verilmez.
 
 import Link from "next/link";
@@ -41,8 +42,6 @@ const CIHAZLAR: Cihaz[] = [
     ikon: ikon(<><rect x="8" y="9" width="16" height="17" rx="2" /><path d="M11 9a5 5 0 0 1 10 0M12 4l2 3M20 4l-2 3" /></>) },
   { ad: "CarPlay", tr: "Arabada: şimdi çalanlar ve favorilerin; dokun, dinle.", en: "In the car: what's playing now and your favorites; tap and listen.", durum: "var", trD: "App Store'da", enD: "On the App Store", href: APP_STORE,
     ikon: ikon(<><path d="M5 20l2.5-7.5A3 3 0 0 1 10.3 10.5h11.4a3 3 0 0 1 2.8 2l2.5 7.5" /><rect x="3" y="20" width="26" height="6" rx="2" /><circle cx="9" cy="23" r="1.2" /><circle cx="23" cy="23" r="1.2" /></>) },
-  { ad: "Web", tr: "Şu an buradasın. Hiçbir şey kurmadan dinle.", en: "You are here. Listen without installing anything.", durum: "var", trD: "Aşağıda, açık", enD: "Below, open", href: "#dinle", burada: true,
-    ikon: ikon(<><circle cx="16" cy="16" r="12" /><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24" /></>) },
 ];
 
 const OZELLIKLER = [
@@ -100,8 +99,8 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
             <a className="vt-dugme dolu" href={APP_STORE}>
               {en ? "Download on the App Store" : "App Store'dan indir"}
             </a>
-            <a className="vt-dugme bos" href="#dinle">
-              {en ? "Listen on the web" : "Web'de dinle"}
+            <a className="vt-dugme bos" href={MS_STORE}>
+              {en ? "Get it on the Microsoft Store" : "Microsoft Store'dan indir"}
             </a>
           </div>
           {yilbasiMevsimi() && (
@@ -111,15 +110,6 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
               <i>{en ? "What was playing at midnight?" : "Gece yarısı ne çalıyordu?"}</i> →
             </Link>
           )}
-        </section>
-
-        {/* WEB ÇALAR — /uygulama kabuğu, yalnız izinli radyolar */}
-        <section className="vt-bolum vt-calar" id="dinle">
-          <div className="vt-etiket">{en ? "Live · on the web" : "Canlı · web'de"}</div>
-          <iframe src="/uygulama" title={en ? "nowby. web player" : "nowby. web çalar"} loading="lazy" allow="autoplay" />
-          <p className="vt-not">
-            <a href="/uygulama">{en ? "Open full screen →" : "Tam ekran aç →"}</a>
-          </p>
         </section>
 
         {/* 01 · HER EKRANDA */}

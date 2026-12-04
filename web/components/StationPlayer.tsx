@@ -3,19 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import KartModal from "./KartModal";
 import { useDil } from "@/lib/i18n";
-import { kaynagiCalistir, hlsYik } from "@/lib/cal";
+import UygulamadaDinle from "./UygulamadaDinle";
 import { dinleyiciKatil, type CanliKanal } from "@/lib/canli";
-import { dinlemeKaydet } from "@/lib/wrapped";
 
-function readableOn(hex: string): string {
-  const h = hex.replace("#", "");
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#0a0a0b" : "#ffffff";
-}
-
-// İstasyon sayfasında gerçek çalan mini oynatıcı (kendi <audio>'su).
+// İstasyon sayfasının düğme satırı. 4 Ara 2026: web'de ses çalınmaz; "Canlı Dinle" yerine
+// "Uygulamada dinle" (App Store / Microsoft Store). Kalp, kart ve paylaş aynen kalır.
 export default function StationPlayer({
   slug,
   name,
@@ -26,19 +18,15 @@ export default function StationPlayer({
   accent: string;
 }) {
   const { t } = useDil();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [phase, setPhase] = useState<"idle" | "connecting" | "playing" | "error">("idle");
   const [copied, setCopied] = useState(false);
   const [kartAcik, setKartAcik] = useState(false);
   const [kalp, setKalp] = useState<number | null>(null);
   const kalpBekle = useRef(0);
-  const retries = useRef(0);
-  const [dinleyici, setDinleyici] = useState(0);
   const kanalRef = useRef<CanliKanal | null>(null);
 
-  // İstasyon sayfasında da canlı varlık: "şu an X kişi seninle dinliyor".
+  // Canlı kanal: kalpler aynı sayfadaki herkese gider.
   useEffect(() => {
-    const kanal = dinleyiciKatil(slug, { sayi: setDinleyici });
+    const kanal = dinleyiciKatil(slug, {});
     kanalRef.current = kanal;
     return () => {
       kanal.ayril();
@@ -73,41 +61,6 @@ export default function StationPlayer({
       .catch(() => {});
   }
 
-  useEffect(() => {
-    const a = audioRef.current;
-    return () => {
-      a?.pause();
-    };
-  }, []);
-
-  function toggle() {
-    const a = audioRef.current;
-    if (!a) return;
-    if (phase === "playing" || phase === "connecting") {
-      a.pause();
-      hlsYik(a);
-      setPhase("idle");
-      return;
-    }
-    retries.current = 0;
-    setPhase("connecting");
-    kaynagiCalistir(a, slug).catch(() => setPhase("error"));
-  }
-
-  function reconnect() {
-    const a = audioRef.current;
-    if (!a || phase === "idle") return;
-    if (retries.current >= 6) {
-      setPhase("error");
-      return;
-    }
-    retries.current += 1;
-    setPhase("connecting");
-    setTimeout(() => {
-      kaynagiCalistir(a, slug).catch(() => {});
-    }, 800);
-  }
-
   async function share() {
     const url = `https://nowby.co/radyo/${slug}`;
     try {
@@ -122,26 +75,9 @@ export default function StationPlayer({
     }
   }
 
-  const on = phase === "playing" || phase === "connecting";
-
   return (
-    <div className="mt-6 flex items-center gap-3">
-      <button
-        onClick={toggle}
-        className="press inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold"
-        style={{ background: accent, color: readableOn(accent) }}
-      >
-        {on ? t("player.durdur") : t("player.dinle")}
-      </button>
-      <span className="text-sm" style={{ color: "var(--muted)" }}>
-        {phase === "connecting"
-          ? t("player.baglaniyor")
-          : phase === "error"
-            ? t("player.ulasilamadi")
-            : dinleyici > 1
-              ? `${t("player.birlikte").replace("{n}", String(dinleyici))}`
-              : ""}
-      </span>
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <UygulamadaDinle accent={accent} />
       <button
         onClick={kalpAt}
         aria-label={t("player.kalpGonder")}
@@ -156,18 +92,6 @@ export default function StationPlayer({
       <button onClick={share} className="chip">
         {copied ? t("player.kopyalandi") : t("player.paylas")}
       </button>
-      <audio
-        ref={audioRef}
-        onPlaying={() => {
-          retries.current = 0;
-          setPhase("playing");
-          // Yayın gerçekten başladı: dinleme sayımına düş (aynı tarayıcıdan tekrarları sunucu eler).
-          dinlemeKaydet(slug);
-        }}
-        onWaiting={() => setPhase((p) => (p === "idle" ? p : "connecting"))}
-        onEnded={reconnect}
-        onError={reconnect}
-      />
       {kartAcik && (
         <KartModal slug={slug} name={name ?? "nowby."} accent={accent} onClose={() => setKartAcik(false)} />
       )}

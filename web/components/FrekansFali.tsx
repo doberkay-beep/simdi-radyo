@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { APP_STORE } from "@/lib/magaza";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { SOZLER, type Soz } from "@/lib/fal-korpus";
@@ -57,9 +58,7 @@ export default function FrekansFali() {
   const [ruh, setRuh] = useState<Ruh | null>(null);
   const [soz, setSoz] = useState<Soz | null>(null);
   const [istasyon, setIstasyon] = useState<Station | null>(null);
-  const [caliyor, setCaliyor] = useState(false);
   const [indi, setIndi] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const kartRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -78,7 +77,6 @@ export default function FrekansFali() {
         setStations(list);
       })
       .catch(() => {});
-    return () => audioRef.current?.pause();
   }, []);
 
   function falCek(r: Ruh) {
@@ -90,22 +88,6 @@ export default function FrekansFali() {
     setSoz(rastgele(uygunSozler));
     setIstasyon(uygunIst.length ? rastgele(uygunIst) : rastgele(stations));
     setIndi(false);
-    audioRef.current?.pause();
-    setCaliyor(false);
-  }
-
-  function dinle() {
-    if (!istasyon) return;
-    const a = audioRef.current;
-    if (!a) return;
-    if (caliyor) {
-      a.pause();
-      setCaliyor(false);
-    } else {
-      a.src = `/api/stream/${istasyon.slug}?r=${Date.now()}`;
-      a.play().catch(() => {});
-      setCaliyor(true);
-    }
   }
 
   /* Kartı çiz + indir (1080×1920, IG story boyutu). */
@@ -248,7 +230,7 @@ export default function FrekansFali() {
                 sana düşen frekans
               </p>
               <p className="mt-1.5 text-lg font-bold">
-                {istasyon.name}
+                <Link href={`/radyo/${istasyon.slug}`} className="underline">{istasyon.name}</Link>
                 {istasyon.genre && (
                   <span className="ml-2 text-sm font-normal" style={{ color: "var(--muted)" }}>
                     · {istasyon.genre}
@@ -257,12 +239,10 @@ export default function FrekansFali() {
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                onClick={dinle}
-                className="press hap-dolu"
-              >
-                {caliyor ? "⏸ durdur" : "▶ dinle"}
-              </button>
+              {/* 4 Ara 2026: web'de ses çalınmaz; dinlemek uygulamada. */}
+              <a href={APP_STORE} target="_blank" rel="noopener" className="press hap-dolu">
+                uygulamada dinle
+              </a>
               <button onClick={() => kartIndir(true)} className="press hap-marka">
                 {indi ? "kart indi ✓" : "kartını al"}
               </button>
@@ -276,7 +256,6 @@ export default function FrekansFali() {
           </div>
         )}
 
-        <audio ref={audioRef} onPause={() => setCaliyor(false)} onPlay={() => setCaliyor(true)} />
         <canvas ref={kartRef} className="hidden" aria-hidden />
       </div>
     </div>

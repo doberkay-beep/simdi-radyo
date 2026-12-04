@@ -56,8 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })),
     { url: `${BASE}/kose`, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${BASE}/oyun`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/oyun/gunun-frekansi`, changeFrequency: "daily", priority: 0.6 },
     { url: `${BASE}/fal`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/harita`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/liste`, changeFrequency: "hourly", priority: 0.8 },
@@ -65,8 +63,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/en/same-time`, changeFrequency: "daily", priority: 0.6 },
     { url: `${BASE}/en/midnight`, changeFrequency: "yearly", priority: 0.5 },
     // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (hepsi noindex); bkz. app/sanatci/[slug]/page.tsx.
-    { url: `${BASE}/oyun/kor-dinleme`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/oyun/nereden`, changeFrequency: "monthly", priority: 0.5 },
     ...DENEMELER.map((d) => ({
       url: `${BASE}/kose/${d.slug}`,
       changeFrequency: "monthly" as const,

@@ -41,9 +41,6 @@ export default function AltBilgi() {
           <Link href="/hakkinda#film" className="underline">
             {en ? "the film" : "film"}
           </Link>
-          <Link href="/oyun" className="underline">
-            {en ? "games" : "oyunlar"}
-          </Link>
           <Link href="/fal" className="underline">
             {en ? "fortune" : "fal"}
           </Link>

@@ -8518,5 +8518,20 @@
   "sort_order": 7070,
   "genre": "alternatif",
   "country": "us"
+ },
+ {
+  "slug": "durak-turk-radyo",
+  "name": "Durak Türk Radyo",
+  "city": null,
+  "frequency": null,
+  "stream_url": "https://live.sinirsizhost.com.tr/8046/stream",
+  "homepage": "https://durakturktv.com/radyo",
+  "accent_color": "#a0442c",
+  "band": "tr",
+  "metadata_quality": "none",
+  "is_active": true,
+  "sort_order": 7080,
+  "genre": "türkçe pop",
+  "country": "tr"
  }
 ]

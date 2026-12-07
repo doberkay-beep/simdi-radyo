@@ -8578,5 +8578,20 @@
   "sort_order": 7110,
   "genre": "alternatif",
   "country": "lt"
+ },
+ {
+  "slug": "violetaradio",
+  "name": "Violeta Radio",
+  "city": "Mexico City",
+  "frequency": null,
+  "stream_url": "https://flujos.mazorca.org/violetaradio.mp3",
+  "homepage": "https://violetaradio.org",
+  "accent_color": "#7b3fa8",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7120,
+  "genre": "alternatif",
+  "country": "mx"
  }
 ]

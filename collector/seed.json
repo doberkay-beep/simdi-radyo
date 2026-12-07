@@ -8533,5 +8533,20 @@
   "sort_order": 7080,
   "genre": "türkçe pop",
   "country": "tr"
+ },
+ {
+  "slug": "wrbb",
+  "name": "WRBB 104.9 FM",
+  "city": "Boston",
+  "frequency": "104.9",
+  "stream_url": "https://audio-edge-qse4n.yyz.g.radiomast.io/dafd1179-5404-4939-9c1c-a014c6964254",
+  "homepage": "https://wrbbradio.org/",
+  "accent_color": "#b8312f",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7090,
+  "genre": "alternatif",
+  "country": "us"
  }
 ]

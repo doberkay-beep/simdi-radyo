@@ -8548,5 +8548,35 @@
   "sort_order": 7090,
   "genre": "alternatif",
   "country": "us"
+ },
+ {
+  "slug": "paranoise",
+  "name": "Paranoise Radio",
+  "city": "Selanik",
+  "frequency": null,
+  "stream_url": "https://paranoisewebcast.radioca.st/stream",
+  "homepage": "https://www.paranoiseradio.com/",
+  "accent_color": "#6b3fa0",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7100,
+  "genre": "elektronik",
+  "country": "gr"
+ },
+ {
+  "slug": "estakada99",
+  "name": "estakada99",
+  "city": "Vilnius",
+  "frequency": null,
+  "stream_url": "https://live.e99.live/main",
+  "homepage": "https://e99.live/",
+  "accent_color": "#2f7d5b",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7110,
+  "genre": "alternatif",
+  "country": "lt"
  }
 ]

@@ -12,10 +12,15 @@ export default function StationPlayer({
   slug,
   name,
   accent,
+  izinli = true,
+  resmiSite = null,
 }: {
   slug: string;
   name?: string;
   accent: string;
+  /** 8 Ara 2026: radyo uygulamada yoksa "Uygulamada dinle" gösterilmez; varsa resmî siteye götürülür. */
+  izinli?: boolean;
+  resmiSite?: string | null;
 }) {
   const { t } = useDil();
   const [copied, setCopied] = useState(false);
@@ -77,7 +82,19 @@ export default function StationPlayer({
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
-      <UygulamadaDinle accent={accent} />
+      {izinli ? (
+        <UygulamadaDinle accent={accent} />
+      ) : resmiSite ? (
+        <a
+          href={resmiSite}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="press inline-flex items-center rounded-full border px-6 py-3 text-base font-semibold"
+          style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+        >
+          {t("player.resmiSitedeDinle")}
+        </a>
+      ) : null}
       <button
         onClick={kalpAt}
         aria-label={t("player.kalpGonder")}

@@ -49,3 +49,9 @@ export function parcaAdi(t: string | null | undefined): string {
 
 // Sanatçı adresi yayın dolgusu mu ("jingle", "10-00-reklam")?
 export const DOLGU_SLUG = /(^|-)(jingle|reklam)(-|$)/;
+
+// 8 Ara 2026: sanatçı sayfaları 1 Ara'dan beri dizin dışı. İnsanların Google'da gerçekten arayıp
+// tıkladığı sanatçılar bu kuraldan muaf: dizinde kalır, site haritasına girer.
+// Kanıt: Search Console (necaliyor.co, Kasım 2026) — /sanatci/indila en çok tıklanan sayfa (7).
+// Yeni ad eklemek için önce Search Console'da o sayfanın tıklama aldığını gör.
+export const ARANAN_SANATCILAR: readonly string[] = ["indila"];

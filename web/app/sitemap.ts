@@ -5,6 +5,7 @@ import { TURLER } from "@/lib/turler";
 import { doluUlkeler, ulkeSlug, ulkeSlugEn } from "@/lib/ulkeler";
 import { endeksAylari } from "@/lib/endeks";
 import { haftalar } from "@/lib/rapor";
+import { ARANAN_SANATCILAR } from "@/lib/cop";
 
 // Aktif istasyonları da haritaya koy → Google her radyonun sayfasını indeksler.
 export const revalidate = 3600;
@@ -66,7 +67,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/en/midnight`, changeFrequency: "yearly", priority: 0.5 },
     // Sunset radio — yayın Berkay onayıyla.
     { url: `${BASE}/en/sunset`, changeFrequency: "hourly", priority: 0.5 },
-    // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (hepsi noindex); bkz. app/sanatci/[slug]/page.tsx.
+    // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (noindex); 8 Ara: yalnız aranan sanatçılar geri girer.
+    ...ARANAN_SANATCILAR.map((slug) => ({
+      url: `${BASE}/sanatci/${slug}`,
+      changeFrequency: "daily" as const,
+      priority: 0.5,
+    })),
     ...DENEMELER.map((d) => ({
       url: `${BASE}/kose/${d.slug}`,
       changeFrequency: "monthly" as const,

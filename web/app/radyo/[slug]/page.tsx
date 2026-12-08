@@ -202,21 +202,43 @@ export async function generateMetadata({
   const np = s.meta_gizli ? null : await getNowPlayingC(slug);
   const track = trackText(np);
   const bits = [s.frequency, s.city].filter(Boolean).join(" · ");
+  // 8 Ara 2026: yalnız uygulamada olan (app_izinli) radyolar "Canlı Dinle" der. Diğerleri web'de de
+  // uygulamada da çalmaz; onların başlığı insanların aradığı öteki biçimi taşır: "frekans", "şu an çalan şarkı".
+  // Kanıt (Google otomatik tamamlama, 8 Ara): "kafa radyo canlı dinle", "kafa radyo frekans",
+  // "habertürk radyo frekans", "radyo 7 şu an çalan şarkı", "radyoda şu an ne çalıyor".
+  const izinli = s.app_izinli === true;
+  const yer = bits ? ` (${bits})` : "";
   const desc = en
-    ? track
-      ? `${s.name}${bits ? ` (${bits})` : ""} now playing: ${track}. Listen live.`
-      : `Listen to ${s.name}${bits ? ` (${bits})` : ""} live — see what's playing right now.`
-    : track
-      ? `${s.name}${bits ? ` (${bits})` : ""} şu an: ${track}. Canlı dinle.`
-      : `${s.name}${bits ? ` (${bits})` : ""} canlı dinle — şu an ne çaldığını gör.`;
+    ? izinli
+      ? track
+        ? `${s.name}${yer} now playing: ${track}. Listen live in the nowby. app, free and ad-free.`
+        : `Listen to ${s.name}${yer} live in the nowby. app — see what's playing right now.`
+      : track
+        ? `${s.name}${yer} now playing: ${track}. Frequency, recent plays and most played artists.`
+        : `${s.name}${yer}: what's playing now, frequency, recent plays and most played artists.`
+    : izinli
+      ? track
+        ? `${s.name}${yer} şu an: ${track}. nowby. uygulamasında reklamsız canlı dinle.`
+        : `${s.name}${yer} nowby. uygulamasında canlı dinle, şu an çalan şarkıyı gör.`
+      : track
+        ? `${s.name}${yer} şu an: ${track}. Frekans, son çalan şarkılar ve en çok çalan sanatçılar.`
+        : `${s.name}${yer}: şu an çalan şarkı, frekans, son çalanlar ve en çok çalan sanatçılar.`;
   return {
     title: en
-      ? `${s.name} Live — What's Playing Now | nowby.`
-      : `${s.name} Canlı Dinle — Şu An Ne Çalıyor | nowby.`,
+      ? izinli
+        ? `${s.name} Live — What's Playing Now | nowby.`
+        : s.frequency
+          ? `${s.name} — What's Playing Now, Frequency | nowby.`
+          : `${s.name} — What's Playing Now, Recent Plays | nowby.`
+      : izinli
+        ? `${s.name} Canlı Dinle — Şu An Çalan Şarkı | nowby.`
+        : s.frequency
+          ? `${s.name} Frekans ve Şu An Çalan Şarkı | nowby.`
+          : `${s.name} Şu An Çalan Şarkı ve Son Çalanlar | nowby.`,
     description: desc,
     alternates: { canonical: `/radyo/${slug}` },
     openGraph: {
-      title: en ? `${s.name} — listen live` : `${s.name} — canlı dinle`,
+      title: izinli ? (en ? `${s.name} — listen live` : `${s.name} — canlı dinle`) : (en ? `${s.name} — what's playing now` : `${s.name} — şu an çalan`),
       description: desc,
       type: "music.radio_station",
       images: [{ url: `/api/kart/${slug}`, width: 1200, height: 630, alt: `${s.name} — şimdi çalıyor` }],
@@ -327,7 +349,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           <div className="radyo-calan">
             <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} />
           </div>
-          <StationPlayer slug={slug} name={s.name} accent="#e5382c" />
+          <StationPlayer slug={slug} name={s.name} accent="#e5382c" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} />
           <div className="radyo-yanlis"><YanlisSarki slug={slug} /></div>
         </section>
 
@@ -463,21 +485,31 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
 
         <div className="read mt-8 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
           <p>
-            {dil === "en" ? (
+            {s.app_izinli === true ? (
+              dil === "en" ? (
+                <>
+                  Listen to <strong style={{ color: "var(--fg)" }}>{s.name}</strong> live in the{" "}
+                  <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+                    nowby. app
+                  </a>{" "}
+                  and see what&apos;s playing right now here.
+                </>
+              ) : (
+                <>
+                  <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınını{" "}
+                  <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+                    nowby. uygulamasında
+                  </a>{" "}
+                  canlı dinleyebilir, o an çalan parçayı burada görebilirsin.
+                </>
+              )
+            ) : dil === "en" ? (
               <>
-                Listen to <strong style={{ color: "var(--fg)" }}>{s.name}</strong> live in the{" "}
-                <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
-                  nowby. app
-                </a>{" "}
-                and see what&apos;s playing right now here.
+                See what <strong style={{ color: "var(--fg)" }}>{s.name}</strong> is playing right now. This station isn&apos;t in the nowby. app yet{s.homepage ? "; you can listen on its official site." : "."}
               </>
             ) : (
               <>
-                <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınını{" "}
-                <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
-                  nowby. uygulamasında
-                </a>{" "}
-                canlı dinleyebilir, o an çalan parçayı burada görebilirsin.
+                <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınında o an çalan parçayı burada görebilirsin. Bu radyo henüz nowby. uygulamasında yok{s.homepage ? "; yayını resmî sitesinden dinleyebilirsin." : "."}
               </>
             )}
             {s.homepage ? (

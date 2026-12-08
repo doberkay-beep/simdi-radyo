@@ -153,6 +153,7 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   "radyo.resmiSite": { tr: "Resmî site:", en: "Official site:" },
   // oynatıcı
   "player.dinle": { tr: "▶ Canlı Dinle", en: "▶ Listen Live" },
+  "player.resmiSitedeDinle": { tr: "Resmî sitesinde dinle", en: "Listen on the official site" },
   "player.durdur": { tr: "❚❚ Durdur", en: "❚❚ Stop" },
   "player.baglaniyor": { tr: "bağlanıyor…", en: "connecting…" },
   "player.ulasilamadi": { tr: "yayına ulaşılamadı", en: "stream unavailable" },

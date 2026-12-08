@@ -1,4 +1,4 @@
-import { DOLGU_SLUG } from "@/lib/cop";
+import { ARANAN_SANATCILAR, DOLGU_SLUG } from "@/lib/cop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -88,7 +88,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${o.ad} şarkıları radyoda — ${haftaVar ? `bu hafta ${o.kez7}` : `${o.kez30}`} kez | nowby.`,
     description: `${enCok ? `Radyoda en çok çalan ${o.ad} şarkısı "${enCok.title}" (${enCok.kez} kez). ` : ""}Son 7 günde Türkiye radyolarında ${o.kez7} kez çaldı (${otuzGunEtiketi()} ${o.kez30} kez, ${o.istasyonSay} istasyon)${o.istasyonlar.length ? `; en çok ${o.istasyonlar.slice(0, 3).map((s) => s.name).join(", ")}` : ""}. Canlı sayım.`,
     alternates: { canonical: `/sanatci/${slug}` },
-    robots: { index: false, follow: true },
+    // Aranan sanatçılar (ARANAN_SANATCILAR) dizinde kalır; geri kalanı dizin dışı.
+    robots: ARANAN_SANATCILAR.includes(slug) ? { index: true, follow: true } : { index: false, follow: true },
     // Link paylaşılınca önizleme = sanatçının radyo rozeti.
     openGraph: {
       title: `${o.ad} — Türkiye radyolarında ${o.kez7 || o.kez30} kez`,

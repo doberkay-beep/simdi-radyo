@@ -8593,5 +8593,20 @@
   "sort_order": 7120,
   "genre": "alternatif",
   "country": "mx"
+ },
+ {
+  "slug": "plantland-radio",
+  "name": "Plantland Radio",
+  "city": "Kopenhag",
+  "frequency": null,
+  "stream_url": "https://radio.plantlandradio.com/listen/plantland_radio/radio.mp3",
+  "homepage": "https://plantlandradio.com/",
+  "accent_color": "#3f8a4f",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7130,
+  "genre": "elektronik",
+  "country": "dk"
  }
 ]

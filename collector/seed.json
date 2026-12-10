@@ -8608,5 +8608,20 @@
   "sort_order": 7130,
   "genre": "elektronik",
   "country": "dk"
+ },
+ {
+  "slug": "moodhoney",
+  "name": "Moodhoney Radio",
+  "city": "Québec",
+  "frequency": null,
+  "stream_url": "https://radio.moodhoney.com/listen/moodhoney_radio/radio.mp3",
+  "homepage": "https://moodhoney.com/",
+  "accent_color": "#c98a2b",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7140,
+  "genre": "alternatif",
+  "country": "ca"
  }
 ]

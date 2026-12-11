@@ -3250,7 +3250,7 @@
   "band": "int",
   "genre": "pop",
   "metadata_quality": "none",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 588,
   "country": "fi"
  },

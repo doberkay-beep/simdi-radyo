@@ -8653,5 +8653,20 @@
   "is_active": true,
   "sort_order": 7081,
   "country": "tr"
+ },
+ {
+  "slug": "radio-akadera",
+  "name": "Radio Akadera",
+  "city": "Białystok",
+  "frequency": null,
+  "stream_url": "https://stream4.nadaje.com:11847/;",
+  "homepage": "https://akadera.bialystok.pl/",
+  "accent_color": "#3a6b8c",
+  "band": "int",
+  "genre": "alternatif",
+  "metadata_quality": "none",
+  "is_active": true,
+  "sort_order": 7160,
+  "country": "pl"
  }
 ]

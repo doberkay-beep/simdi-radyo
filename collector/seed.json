@@ -8638,5 +8638,20 @@
   "sort_order": 7150,
   "genre": "nostalji",
   "country": "ca"
+ },
+ {
+  "slug": "radyo-ilef",
+  "name": "Radyo İLEF",
+  "city": "Ankara",
+  "frequency": null,
+  "stream_url": "https://radyoilef.ankara.edu.tr/live",
+  "homepage": "https://radyoilef.ankara.edu.tr/",
+  "accent_color": "#2c5f8a",
+  "band": "tr",
+  "genre": "alternatif",
+  "metadata_quality": "good",
+  "is_active": true,
+  "sort_order": 7081,
+  "country": "tr"
  }
 ]

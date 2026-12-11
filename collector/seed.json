@@ -8623,5 +8623,20 @@
   "sort_order": 7140,
   "genre": "alternatif",
   "country": "ca"
+ },
+ {
+  "slug": "retro-souvenirs",
+  "name": "Rétro Souvenirs Radio",
+  "city": "Québec",
+  "frequency": null,
+  "stream_url": "https://listen.radioking.com/radio/108/stream/890",
+  "homepage": "https://www.retrosouvenirs.com/",
+  "accent_color": "#b5763a",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7150,
+  "genre": "nostalji",
+  "country": "ca"
  }
 ]

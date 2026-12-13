@@ -100,11 +100,17 @@ type Parca = { ad: string; artist: string | null; title: string | null; sonra: b
 
 // Yayın dolgusu: "offline - contact x@y", "sei sintonizzato su…", "{+info: …}" ekleri.
 const DOLGU = /@|^\s*offline\b|sintonizzato|you('| a)re listening|şu an dinlediğiniz/i;
-const ek = (t: string | null) => (t ? t.replace(/\s*\{\+?info:[^}]*\}/gi, "").trim() || null : null);
+// 13 Ara: dosya uzantısı ("…星座.mp3") ve "Unknown" yer tutucusu şarkı adı değildir.
+const ek = (t: string | null) => {
+  if (!t) return null;
+  const s = t.replace(/\s*\{\+?info:[^}]*\}/gi, "").replace(/\.(mp3|m4a|aac|ogg|flac|wav)$/i, "").trim();
+  return s && !/^(unknown|unknown artist|bilinmiyor|n\/a|-+)$/i.test(s) ? s : null;
+};
 
 function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (!r) return null;
   if (DOLGU.test(`${r.artist ?? ""} ${r.title ?? ""} ${r.raw_title ?? ""}`)) return null;
+  if (/^\s*[\w-]+\.(de|fr|it|es|nl|pl|fm|eu|uk|com|net)\s*$/i.test(r.title ?? "")) return null; // başlık yalnız site adı: reklam ("rewe.de")
   let artist = ek(temizMetin(r.artist));
   let title = ek(temizMetin(r.title));
   if (!title && !artist) {

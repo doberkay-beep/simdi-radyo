@@ -15,7 +15,7 @@ const METIN = {
     ust: "yılbaşı gecesi",
     baslik: "Gece yarısı ne çalıyordu?",
     giris: (n: number) =>
-      `Dünya, saat dilimi saat dilimi yeni yıla girerken ${n} radyoda yerel saatle 00:00'da çalan şarkı. Biri sayarken, biri öpüşürken, biri yolda; radyo her yerde açıktı.`,
+      `Dünya, saat dilimi saat dilimi yeni yıla girerken radyolarda yerel saatle 00:00'da çalan şarkı. Biri sayarken, biri öpüşürken, biri yolda; radyo her yerde açıktı.`,
     arsivBaslik: (y: number) => `${yilaEk(y)} hangi şarkıyla girdik`,
     denemeBaslik: (t: string) => `${t} gecesi, yerel 00:00`,
     ilk: "İlk gece yarısına",
@@ -41,7 +41,7 @@ const METIN = {
     ust: "new year's eve",
     baslik: "What was playing at midnight?",
     giris: (n: number) =>
-      `As the world crossed into the new year, one time zone after another: the song on air at local 00:00 on ${n} radio stations. Someone counting down, someone kissing, someone on the road; the radio was on everywhere.`,
+      `As the world crossed into the new year, one time zone after another: the song on air at local 00:00 on radio stations around the world. Someone counting down, someone kissing, someone on the road; the radio was on everywhere.`,
     arsivBaslik: (y: number) => `The songs that played us into ${y}`,
     denemeBaslik: (t: string) => `The night of ${t}, local 00:00`,
     ilk: "First midnight in",
@@ -208,9 +208,6 @@ export default function GeceYarisi({
               )}
             </>
           )}
-          {evre === "sonra" && (
-            <p className="gy-ozet">{m.ozet(toplam.radyo, toplam.ulke)}</p>
-          )}
         </section>
 
         <ol className="gy-gruplar">
@@ -245,7 +242,6 @@ function Grup({ g, dil, simdi, simdiki }: { g: GyGrup; dil: Dil; simdi: number; 
           </p>
           <p className="gy-kucuk">
             {m.istanbul} {istanbulSaati(g.an, dil)}
-            {g.durum === "hazir" && <> · {m.radyo(g.istasyon, g.satirlar.length)}</>}
           </p>
         </div>
       </header>

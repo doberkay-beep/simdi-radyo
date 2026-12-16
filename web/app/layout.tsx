@@ -3,6 +3,7 @@ import { Newsreader, Bodoni_Moda } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import RegisterSW from "@/components/RegisterSW";
 import AltBilgi from "@/components/AltBilgi";
+import SiteUst from "@/components/SiteUst";
 import KasaBekcisi from "@/components/KasaBekcisi";
 import "./globals.css";
 import "./yeni-dil.css";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <SiteUst />
         {children}
         <AltBilgi />
         {/* Zemine neredeyse görünmez doku — derinlik hissi. */}

@@ -35,14 +35,10 @@ export default function AtlasPageEn() {
     <div className="spread min-h-screen" lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
-        <header className="mb-6 flex items-center justify-between">
-          <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-            ← nowby
-          </Link>
+        <header className="mb-6 flex items-center justify-end">
           <span className="flex items-center gap-3">
             <Link href="/en/chart" className="text-xs underline" style={{ color: "var(--muted)" }}>Chart</Link>
             <Link href="/ulke" className="text-xs underline" style={{ color: "var(--muted)" }}>TR</Link>
-            <Link href="/" className="brand text-sm font-bold tracking-tight">nowby.</Link>
           </span>
         </header>
 

@@ -30,8 +30,8 @@ const METIN = {
     dipnot:
       "Gün batımı, her radyonun saat dilimindeki şehre göre hesaplanır (Türkiye'de İstanbul, Almanya'da Berlin gibi). Gün batımından 25 dakika önce ile 25 dakika sonrası arasındaki şehirler listede. Yalnız yayın izni veren radyolar; şarkıyı göstermek istemeyen radyolarda şarkı yazmaz.",
     deneme: "Deneme saati: şarkılar şu anki yayından.",
-    canli: "Bütün radyolar, şu an →",
-    canliHref: "/",
+    canli: "Şu an radyolarda →",
+    canliHref: "/nabiz",
     hepsi: "Hepsini göster",
     obur: "English",
     oburHref: "/en/sunset",
@@ -58,8 +58,8 @@ const METIN = {
     dipnot:
       "Sunset is calculated for the city of each station's time zone (Istanbul for Turkey, Berlin for Germany, and so on). Cities between 25 minutes before and 25 minutes after sunset are listed. Only stations that gave permission; stations that prefer not to show their songs appear without one.",
     deneme: "Test clock: songs are from the current broadcast.",
-    canli: "All stations, right now →",
-    canliHref: "/",
+    canli: "On the radio right now →",
+    canliHref: "/nabiz",
     hepsi: "Show all",
     obur: "Türkçe",
     oburHref: "/gun-batimi",

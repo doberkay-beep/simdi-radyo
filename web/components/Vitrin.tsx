@@ -7,6 +7,7 @@
 // Ünlem yok; 16 Ara 2026: Android Google Play'de, bağlantı verilir.
 
 import Link from "next/link";
+import { BolumMenusu } from "@/components/SiteUst";
 import { useDil } from "@/lib/i18n";
 import DilToggle from "@/components/DilToggle";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -74,17 +75,14 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
           <Link href="/" className="vt-logo" aria-label="nowby.">
             nowby<b>.</b>
           </Link>
-          <nav className="vt-nav" aria-label={en ? "sections" : "bölümler"}>
-            <Link href="/liste">{en ? "Chart" : "Liste"}</Link>
-            <Link href="/nabiz">{en ? "Pulse" : "Nabız"}</Link>
-            <Link href="/kesif">{en ? "Discover" : "Keşif"}</Link>
-            <Link href="/ulke">{en ? "World" : "Dünya"}</Link>
-            <Link href="/kose">{en ? "Essays" : "Köşe"}</Link>
-            <span className="vt-ayar">
-              <DilToggle />
-              <ThemeToggle />
-            </span>
-          </nav>
+          <BolumMenusu
+            ekler={
+              <span className="vt-ayar">
+                <DilToggle />
+                <ThemeToggle />
+              </span>
+            }
+          />
         </header>
 
         {/* AÇILIŞ */}

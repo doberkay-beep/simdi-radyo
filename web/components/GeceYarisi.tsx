@@ -34,8 +34,8 @@ const METIN = {
     ozet: (r: number, u: number) => `${r} radyo · ${u} ülke`,
     dipnot:
       "Her radyonun saati kendi ülkesinin (birden çok saat dilimli ülkelerde şehrinin) saatidir. 00:00'da çalan şarkı; o an yayın bilgisi yoksa 00:00–00:03 arası başlayan ilk şarkı. Şarkıyı göstermek istemeyen radyolar listede yok.",
-    canli: "Bütün radyolar, şu an →",
-    canliHref: "/",
+    canli: "Şu an radyolarda →",
+    canliHref: "/nabiz",
   },
   en: {
     ust: "new year's eve",
@@ -60,8 +60,8 @@ const METIN = {
     ozet: (r: number, u: number) => `${r} stations · ${u} countries`,
     dipnot:
       "Each station keeps its own country's time (its city's, in countries with several time zones). The song on air at 00:00; if there was no song info at that moment, the first song that started between 00:00 and 00:03. Stations that prefer not to show their songs are left out.",
-    canli: "All stations, right now →",
-    canliHref: "/",
+    canli: "On the radio right now →",
+    canliHref: "/nabiz",
   },
 };
 

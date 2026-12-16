@@ -142,9 +142,6 @@ export default function Kesif() {
           <span className="flex items-center gap-3">
             <DilToggle />
             <ThemeToggle />
-            <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-              {t("nav.simdi")}
-            </Link>
           </span>
         </header>
 

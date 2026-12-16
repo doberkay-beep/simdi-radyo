@@ -24,7 +24,7 @@ const TOPLAM = Object.values(SAYI).reduce((t, n) => t + n, 0);
 type Dil = "tr" | "en";
 const METIN = {
   tr: {
-    baslik: "nowby. Listesi", geri: "← nowby", dunya: "Dünya",
+    baslik: "nowby. Listesi", dunya: "Dünya",
     alt: (yer: string | null) => `${yer ? `${yer} radyolarında` : "Dünyanın radyolarında"} gerçekte ne çalıyor — canlı sayım, itiraz kabul etmez.`,
     gun: "son 24 saat", hafta: "bu hafta", yukleniyor: "sayım sürüyor…", hata: "liste ısınıyor — birazdan yeniden dene.",
     bosTr: "henüz veri yok.", bos: "bu ülkede henüz yeterince çalma yok — biraz sonra yine bak.",
@@ -35,7 +35,7 @@ const METIN = {
     diger: { href: "/en/chart", ad: "EN" },
   },
   en: {
-    baslik: "nowby. CHART", geri: "← nowby", dunya: "World",
+    baslik: "nowby. CHART", dunya: "World",
     alt: (yer: string | null) => `What's really playing on ${yer ? `the radio in ${yer}` : "the world's radio"} — counted live, no arguments.`,
     gun: "last 24 hours", hafta: "this week", yukleniyor: "counting…", hata: "the chart is warming up — try again in a moment.",
     bosTr: "no data yet.", bos: "not enough plays in this country yet — check back soon.",
@@ -118,9 +118,6 @@ export default function Liste({ dil = "tr" }: { dil?: Dil }) {
           <span className="flex items-center gap-3">
             <ThemeToggle />
             <Link href={m.diger.href} className="text-xs underline" style={{ color: "var(--muted)" }}>{m.diger.ad}</Link>
-            <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-              {m.geri}
-            </Link>
           </span>
         </header>
 

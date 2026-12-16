@@ -60,9 +60,6 @@ export default async function RozetPage() {
           <span className="flex items-center gap-3">
             <DilToggle />
             <ThemeToggle />
-            <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-              ← nowby
-            </Link>
           </span>
         </header>
 

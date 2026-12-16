@@ -34,9 +34,6 @@ export default async function Hakkinda() {
           <span className="flex items-center gap-3">
             <DilToggle />
             <ThemeToggle />
-            <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-              {en ? "← nowby" : "← nowby"}
-            </Link>
           </span>
         </header>
 

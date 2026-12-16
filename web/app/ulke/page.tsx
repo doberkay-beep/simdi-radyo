@@ -37,16 +37,9 @@ export default async function AtlasPage() {
     <div className="spread min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
-        <header className="mb-6 flex items-center justify-between">
-          <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-            {en ? "← nowby" : "← nowby"}
-          </Link>
-          <Link href="/" className="brand text-sm font-bold tracking-tight">nowby.</Link>
-        </header>
 
         {/* Bant seçici — Dünya aktif */}
         <nav className="bandsel mb-6" aria-label="bant">
-          <Link href="/" data-on="0">FM<span className="sub">{en ? "turkey" : "türkiye"}</span></Link>
           <Link href="/ulke" data-on="1" aria-current="page">{en ? "World" : "Dünya"}<span className="sub">atlas</span></Link>
           <Link href="/nabiz" data-on="0">{en ? "Pulse" : "Nabız"}<span className="sub">{en ? "live" : "canlı"}</span></Link>
         </nav>

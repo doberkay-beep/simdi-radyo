@@ -188,9 +188,6 @@ export default function Archive() {
             <span className="flex items-center gap-3">
               <DilToggle />
               <ThemeToggle />
-              <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-                {t("nav.simdi")}
-              </Link>
             </span>
           </div>
 

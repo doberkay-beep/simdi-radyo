@@ -943,3 +943,32 @@ body {
 :root:not([data-tone]) .menu-kalem:hover { border-color: color-mix(in srgb, var(--fg) 30%, var(--line-hi)); }
 :root:not([data-tone]) .menu-kalem:active { background: color-mix(in srgb, var(--glow) 10%, transparent); }
 :root:not([data-tone]) .menu-kalem.on { color: #fff6f2; background: var(--glow); border-color: var(--glow); }
+
+/* ── Ortak site menüsü (16 Ara 2026): SiteUst + vitrin + alt bilgi tek kaynaktan (lib/menu.ts). */
+.sm-ust { border-bottom: 1px solid var(--line); }
+.sm-kap { max-width: 64rem; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sm-logo { font-family: var(--font-display); font-size: 22px; font-weight: 500; text-decoration: none; color: var(--fg); }
+.sm-logo b { color: var(--glow); font-weight: 500; }
+.sm-nav { display: flex; align-items: center; gap: 20px; font-size: 15px; color: var(--muted); }
+.sm-nav a { text-decoration: none; }
+.sm-nav a:hover, .sm-nav a[aria-current="page"] { color: var(--fg); }
+.sm-bolum[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--glow); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.sm-daha { position: relative; }
+.sm-daha > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); font-size: 14px; user-select: none; }
+.sm-daha > summary::-webkit-details-marker { display: none; }
+.sm-daha > summary:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.sm-ok { font-size: 11px; transition: transform .15s ease; }
+.sm-daha[open] .sm-ok { transform: rotate(180deg); }
+.sm-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: min(560px, calc(100vw - 32px)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line-hi, var(--line)); border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.sm-grup-ad { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.sm-grup ul { display: grid; gap: 7px; }
+.sm-grup a { color: var(--fg); font-size: 15px; }
+.sm-grup a:hover { text-decoration: underline; text-decoration-color: var(--glow); text-underline-offset: 4px; }
+.sm-grup a[aria-current="page"] { color: var(--glow); }
+@media (max-width: 900px) {
+  .sm-bolum { display: none; }
+}
+@media (max-width: 560px) {
+  .sm-panel { position: fixed; left: 16px; right: 16px; top: 64px; width: auto; max-height: calc(100dvh - 80px); overflow-y: auto; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sm-ok { transition: none; } }

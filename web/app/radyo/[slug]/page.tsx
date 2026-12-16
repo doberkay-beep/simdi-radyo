@@ -317,13 +317,9 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
     <div className="min-h-screen" style={{ background: "var(--bg)" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
-        <header className="ust-cubuk radyo-ust flex items-center justify-between">
-          <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-            {T("nav.tumRadyolar")}
-          </Link>
+        <header className="ust-cubuk radyo-ust flex items-center justify-end">
           <span className="flex items-center gap-3">
             <DilToggle />
-            <span className="brand text-sm font-bold tracking-tight">nowby.</span>
           </span>
         </header>
 
@@ -396,7 +392,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                     style={{ borderColor: "var(--line)" }}
                   >
                     {r.linkli ? (
-                      <Link prefetch={false} href={`/parca/${r.pslug}`} className="min-w-0 flex-1 truncate underline" style={{ color: "var(--fg)" }}>
+                      <Link prefetch={false} href={`/arsiv?q=${encodeURIComponent(r.pslug.replace(/-/g, " "))}`} className="min-w-0 flex-1 truncate underline" style={{ color: "var(--fg)" }}>
                         {ad}
                       </Link>
                     ) : (

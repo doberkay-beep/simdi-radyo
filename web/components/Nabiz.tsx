@@ -127,15 +127,11 @@ export default function Nabiz() {
           <span className="flex items-center gap-3">
             <DilToggle />
             <ThemeToggle />
-            <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-              {t("nav.simdi")}
-            </Link>
           </span>
         </header>
 
         {/* Bant seçici — Nabız aktif */}
         <nav className="bandsel mb-6" aria-label="bant">
-          <Link href="/" data-on="0">FM<span className="sub">{t("home.turkiye")}</span></Link>
           <Link href="/ulke" data-on="0">{t("home.dunya")}<span className="sub">{t("home.atlas")}</span></Link>
           <Link href="/nabiz" data-on="1" aria-current="page">{t("nav.nabiz")}<span className="sub">{t("nav.canli")}</span></Link>
         </nav>
@@ -344,7 +340,7 @@ export default function Nabiz() {
                       {i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <Link prefetch={false} href={`/parca/${parcaSlug(s.title)}`} className="block truncate text-[15px] hover:underline">
+                      <Link prefetch={false} href={`/arsiv?q=${encodeURIComponent(parcaSlug(s.title).replace(/-/g, " "))}`} className="block truncate text-[15px] hover:underline">
                         <span className="font-semibold">{s.artist ?? s.title}</span>
                         {s.artist && s.artist !== s.title && (
                           <span style={{ color: "var(--muted)" }}> — {s.title}</span>

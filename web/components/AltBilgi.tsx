@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useDil } from "@/lib/i18n";
+import { TUM_MENU, ogeAdi, ogeYolu } from "@/lib/menu";
+import { useMenuDili } from "@/components/SiteUst";
 
 // Site-geneli künye — her sayfanın altında. nowby'nin bir yazar projesi
 // olduğunu söyler ve berkaydogan.co'ya (aynı kişi → funnel + entity) bağlar.
@@ -10,8 +11,7 @@ import { useDil } from "@/lib/i18n";
 // Gömme (/embed) sayfalarında gösterilmez — rozet iframe'i temiz kalsın.
 export default function AltBilgi() {
   const yol = usePathname();
-  const { dil } = useDil();
-  const en = dil === "en";
+  const en = useMenuDili();
   // Mağaza kabuğunda (/uygulama) da yok: oradan site sayfalarına bağlantı verilmez.
   if (yol?.startsWith("/embed") || yol?.startsWith("/uygulama")) return null;
 
@@ -33,30 +33,23 @@ export default function AltBilgi() {
             Berkay Doğan
           </a>
         </p>
-        {/* Mini site haritası — üst menünün katlamasında kaybolanlar burada göz önünde */}
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
-          <Link href="/hakkinda" className="underline">
-            {en ? "about" : "hakkında"}
-          </Link>
-          <Link href="/hakkinda#film" className="underline">
-            {en ? "the film" : "film"}
-          </Link>
-          <Link href="/fal" className="underline">
-            {en ? "fortune" : "fal"}
-          </Link>
-          <Link href="/liste" className="underline">
-            {en ? "the chart" : "liste"}
-          </Link>
-          <Link href="/arsiv" className="underline">
-            {en ? "archive" : "arşiv"}
-          </Link>
-          <Link href="/kose" className="underline">
-            {en ? "essays" : "köşe"}
-          </Link>
-          <Link href="/rozet" className="underline">
-            {en ? "badge" : "rozet"}
-          </Link>
-        </p>
+        {/* Site haritası — üst menüyle aynı kaynak (lib/menu.ts), aynı adlar, aynı gruplar. */}
+        <nav aria-label={en ? "Site map" : "Site haritası"} className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          {TUM_MENU.map((g) => (
+            <div key={g.tr}>
+              <p className="mb-1.5 text-[11px] uppercase tracking-[0.12em]">{en ? g.enAd : g.tr}</p>
+              <ul className="space-y-1">
+                {g.ogeler.map((o) => (
+                  <li key={o.yol}>
+                    <Link href={ogeYolu(o, en)} className="hover:underline" style={{ color: "var(--fg)" }}>
+                      {ogeAdi(o, en)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <p className="mt-2" style={{ color: "var(--muted)" }}>
           {en ? "Words first, then frequencies." : "Önce kelimeler, sonra frekanslar."}
         </p>

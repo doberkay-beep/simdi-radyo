@@ -74,12 +74,6 @@ export default async function TurPage({ params }: { params: Promise<{ slug: stri
     <div className="spread min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
-        <header className="mb-6 flex items-center justify-between">
-          <Link href="/" className="text-sm underline" style={{ color: "var(--muted)" }}>
-            ← nowby
-          </Link>
-          <span className="brand text-sm font-bold tracking-tight">nowby.</span>
-        </header>
 
         <h1 className="dial text-5xl uppercase tracking-[0.02em]" style={{ fontWeight: 500 }}>{t.baslik}</h1>
         <p className="epigraf mt-2 text-[15px]">{t.ozet}</p>

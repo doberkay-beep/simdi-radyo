@@ -132,3 +132,6 @@ check("ters sıralı yayın: parça - sanatçı yer değiştirir", () => {
 });
 check("ters liste dışı yayın etkilenmez", () => assert.equal(parseFor("virgin-radio", "Simge - Kalpsiz Bir Serseri").artist, "Simge"));
 check("ters yayında bölünemeyen başlık aynı kalır", () => assert.equal(parseFor("virgin-radio-italia", "Virgin Rock").title, "Virgin Rock"));
+check("istasyon tanıtım kuşağı (imaging) çöp", () => assert.equal(normalizeTitle("RadioTEDU-Imaging - RadioTEDU Pop", "RadioTEDU Energy"), ""));
+check("station ID çöp", () => assert.equal(normalizeTitle("Station ID - KEXP", "KEXP"), ""));
+check("Imagine Dragons imaging sayılmaz", () => assert.equal(normalizeTitle("Imagine Dragons - Believer", "Virgin Radio"), "Imagine Dragons - Believer"));

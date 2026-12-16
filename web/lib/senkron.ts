@@ -1,4 +1,5 @@
 import { getSupabase } from "./supabase";
+import { gercekParca } from "./cop";
 
 // Senkron Anları — sunucu tarafı okuma yardımcıları (sayfalar + kart).
 export type SenkronKayit = {
@@ -19,15 +20,16 @@ export async function senkronAl(id: number): Promise<SenkronKayit | null> {
   return (data as SenkronKayit | null) ?? null;
 }
 
+// Gösterimde yayın dolgusu (tanıtım kuşağı vb.) elenir; kayıtlara dokunulmaz.
 export async function senkronDefteri(adet = 40): Promise<SenkronKayit[]> {
-  const { data } = await getSupabase().from("senkron_anlari").select(ALANLAR).order("son", { ascending: false }).limit(adet);
-  return (data as SenkronKayit[] | null) ?? [];
+  const { data } = await getSupabase().from("senkron_anlari").select(ALANLAR).order("son", { ascending: false }).limit(adet + 20);
+  return ((data as SenkronKayit[] | null) ?? []).filter(gercekParca).slice(0, adet);
 }
 
 export async function senkronRekoru(): Promise<SenkronKayit | null> {
   const { data } = await getSupabase().from("senkron_anlari").select(ALANLAR)
-    .order("sayi", { ascending: false }).order("son", { ascending: true }).limit(1);
-  return (data?.[0] as SenkronKayit | undefined) ?? null;
+    .order("sayi", { ascending: false }).order("son", { ascending: true }).limit(10);
+  return ((data as SenkronKayit[] | null) ?? []).find(gercekParca) ?? null;
 }
 
 // "4 dk içinde" gibi yayılma süresi.

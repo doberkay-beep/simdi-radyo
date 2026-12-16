@@ -253,9 +253,9 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   "durum.yukleniyor": { tr: "Yükleniyor…", en: "Loading…" },
   "arsiv.sozcuk": { tr: "arşiv", en: "archive" },
   "arsiv.aramaBos": { tr: "Arşivde bu aramaya kayıt yok (henüz).", en: "No archive records for this search (yet)." },
-  "nabiz.olculuyor": { tr: "nabız ölçülüyor…", en: "measuring the pulse…" },
-  "nabiz.okunamadi": { tr: "Nabız okunamadı. Birazdan tekrar dener.", en: "Couldn't read the pulse. Retrying shortly." },
-  "nabiz.topluyor": { tr: "Nabız topluyor… birazdan burada bir kalp atacak.", en: "Gathering the pulse… a heartbeat will appear here soon." },
+  "nabiz.olculuyor": { tr: "şu an çalanlar geliyor…", en: "loading what's on now…" },
+  "nabiz.okunamadi": { tr: "Şu an çalanlar okunamadı. Birazdan tekrar dener.", en: "Couldn't load what's on now. Retrying shortly." },
+  "nabiz.topluyor": { tr: "Şu an çalanlar toplanıyor… birazdan burada.", en: "Gathering what's on now… it'll appear here shortly." },
   "player.kalpGonder": { tr: "kalp gönder", en: "send a heart" },
 };
 

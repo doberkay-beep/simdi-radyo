@@ -8803,5 +8803,20 @@
   "is_active": true,
   "sort_order": 7099,
   "country": "tr"
+ },
+ {
+  "slug": "elixir-fm",
+  "name": "Elixir.fm",
+  "city": "Nairobi",
+  "frequency": null,
+  "stream_url": "https://das-edge108-live365-dal05.cdnstream.com/a89962",
+  "homepage": "https://elixir.fm/",
+  "accent_color": "#2f7a4f",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "sort_order": 7170,
+  "genre": "elektronik",
+  "country": "ke"
  }
 ]

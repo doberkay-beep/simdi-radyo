@@ -4,22 +4,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDil } from "@/lib/i18n";
-import { ANA_MENU, TUM_MENU, ogeAdi, ogeEtkin, ogeYolu } from "@/lib/menu";
+import { ANA_MENU, TUM_MENU, grupAdi, ogeAdi, ogeEtkin, ogeYolu } from "@/lib/menu";
+import { ceviri } from "@/lib/i18n";
 
 // Her iç sayfanın üstündeki ortak menü (16 Ara 2026). Ana sayfa vitrini kendi başlığında
 // <BolumMenusu /> kullanır; gömme (/embed), mağaza kabuğu (/uygulama) ve tam ekran harita bunu göstermez.
 // Dil kuralı: adres /en ile başlıyorsa İngilizce, değilse ziyaretçinin seçtiği dil.
 
+/** Menünün dili: adres /en ile başlıyorsa İngilizce, değilse ziyaretçinin seçtiği yerel dil (tr, en ya da 48 dilden biri). */
 export function useMenuDili() {
   const yol = usePathname();
-  const { dil } = useDil();
-  return yol === "/en" || yol?.startsWith("/en/") ? true : dil === "en";
+  const { yerel } = useDil();
+  return yol === "/en" || yol?.startsWith("/en/") ? "en" : yerel;
 }
 
 /** Beş bölüm + "Menü" açılır listesi. Telefonda beş bölüm gizlenir, Menü kalır. */
 export function BolumMenusu({ ekler }: { ekler?: React.ReactNode }) {
   const yol = usePathname();
-  const en = useMenuDili();
+  const yerel = useMenuDili();
+  const t = (k: string) => ceviri(yerel, k);
   const ac = useRef<HTMLDetailsElement>(null);
 
   // Bir bağlantıya basınca ya da sayfa değişince menü kapansın.
@@ -49,31 +52,31 @@ export function BolumMenusu({ ekler }: { ekler?: React.ReactNode }) {
   }, []);
 
   return (
-    <nav className="sm-nav" aria-label={en ? "Sections" : "Bölümler"}>
+    <nav className="sm-nav" aria-label={t("menu.bolumler")}>
       {ANA_MENU.map((o) => (
         <Link
           key={o.yol}
-          href={ogeYolu(o, en)}
+          href={ogeYolu(o, yerel)}
           className="sm-bolum"
           aria-current={ogeEtkin(o, yol) ? "page" : undefined}
         >
-          {en ? o.enAd : o.tr}
+          {ogeAdi({ ...o, yalnizTr: false }, yerel)}
         </Link>
       ))}
       <details className="sm-daha" ref={ac}>
-        <summary aria-label={en ? "All sections" : "Bütün bölümler"}>
-          {en ? "Menu" : "Menü"}
+        <summary aria-label={t("menu.tumu")}>
+          {t("menu.menu")}
           <span aria-hidden="true" className="sm-ok">▾</span>
         </summary>
         <div className="sm-panel">
           {TUM_MENU.map((g) => (
             <div key={g.tr} className="sm-grup">
-              <p className="sm-grup-ad">{en ? g.enAd : g.tr}</p>
+              <p className="sm-grup-ad">{grupAdi(g, yerel)}</p>
               <ul>
                 {g.ogeler.map((o) => (
                   <li key={o.yol}>
-                    <Link href={ogeYolu(o, en)} aria-current={ogeEtkin(o, yol) ? "page" : undefined}>
-                      {ogeAdi(o, en)}
+                    <Link href={ogeYolu(o, yerel)} aria-current={ogeEtkin(o, yol) ? "page" : undefined}>
+                      {ogeAdi(o, yerel)}
                     </Link>
                   </li>
                 ))}
@@ -91,7 +94,7 @@ const GIZLI = ["/embed", "/uygulama", "/harita"];
 
 export default function SiteUst() {
   const yol = usePathname();
-  const en = useMenuDili();
+  const yerel = useMenuDili();
   const [uygulamaIci, setUygulamaIci] = useState(false);
 
   // iPhone/Mac uygulaması bazı site sayfalarını kendi içinde açıyor (WKWebView). Orada
@@ -107,7 +110,7 @@ export default function SiteUst() {
   return (
     <div className="sm-ust">
       <div className="sm-kap">
-        <Link href="/" className="sm-logo" aria-label={en ? "nowby. home" : "nowby. ana sayfa"}>
+        <Link href="/" className="sm-logo" aria-label="nowby.">
           nowby<b>.</b>
         </Link>
         <BolumMenusu />

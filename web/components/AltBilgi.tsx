@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { TUM_MENU, ogeAdi, ogeYolu } from "@/lib/menu";
+import { TUM_MENU, grupAdi, ogeAdi, ogeYolu } from "@/lib/menu";
+import { ceviri } from "@/lib/i18n";
 import { useMenuDili } from "@/components/SiteUst";
 
 // Site-geneli künye — her sayfanın altında. nowby'nin bir yazar projesi
@@ -11,7 +12,8 @@ import { useMenuDili } from "@/components/SiteUst";
 // Gömme (/embed) sayfalarında gösterilmez — rozet iframe'i temiz kalsın.
 export default function AltBilgi() {
   const yol = usePathname();
-  const en = useMenuDili();
+  const yerel = useMenuDili();
+  const en = yerel !== "tr";
   // Mağaza kabuğunda (/uygulama) da yok: oradan site sayfalarına bağlantı verilmez.
   if (yol?.startsWith("/embed") || yol?.startsWith("/uygulama")) return null;
 
@@ -34,15 +36,15 @@ export default function AltBilgi() {
           </a>
         </p>
         {/* Site haritası — üst menüyle aynı kaynak (lib/menu.ts), aynı adlar, aynı gruplar. */}
-        <nav aria-label={en ? "Site map" : "Site haritası"} className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+        <nav aria-label={ceviri(yerel, "menu.sitehar")} className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
           {TUM_MENU.map((g) => (
             <div key={g.tr}>
-              <p className="mb-1.5 text-[11px] uppercase tracking-[0.12em]">{en ? g.enAd : g.tr}</p>
+              <p className="mb-1.5 text-[11px] uppercase tracking-[0.12em]">{grupAdi(g, yerel)}</p>
               <ul className="space-y-1">
                 {g.ogeler.map((o) => (
                   <li key={o.yol}>
-                    <Link href={ogeYolu(o, en)} className="hover:underline" style={{ color: "var(--fg)" }}>
-                      {ogeAdi(o, en)}
+                    <Link href={ogeYolu(o, yerel)} className="hover:underline" style={{ color: "var(--fg)" }}>
+                      {ogeAdi(o, yerel)}
                     </Link>
                   </li>
                 ))}

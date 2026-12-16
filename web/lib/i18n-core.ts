@@ -52,6 +52,31 @@ export async function sozlukYukle(yerel: string): Promise<void> {
 }
 
 export const SOZLUK: Record<string, { tr: string; en: string }> = {
+  // Site menüsü (lib/menu.ts); 48 dil lib/diller/*.json içinde menu.*
+  "menu.dinle": { tr: "Dinle", en: "Listen" },
+  "menu.rakamlar": { tr: "Rakamlar", en: "Numbers" },
+  "menu.oku": { tr: "Oku", en: "Read" },
+  "menu.liste": { tr: "Liste", en: "Chart" },
+  "menu.suan": { tr: "Şu an", en: "Now" },
+  "menu.kesif": { tr: "Keşif", en: "Discover" },
+  "menu.fal": { tr: "Bugün ne dinlesem?", en: "What should I listen to?" },
+  "menu.dunya": { tr: "Dünya", en: "World" },
+  "menu.arsiv": { tr: "Arşiv", en: "Archive" },
+  "menu.harita": { tr: "Canlı harita", en: "Live map" },
+  "menu.gunbatimi": { tr: "Gün batımı", en: "Sunset" },
+  "menu.aylik": { tr: "Aylık rapor", en: "Monthly report" },
+  "menu.haftalik": { tr: "Haftalık rapor", en: "Weekly report" },
+  "menu.gece3": { tr: "Gece 3 listesi", en: "3 a.m. chart" },
+  "menu.rekorlar": { tr: "Rekorlar", en: "Records" },
+  "menu.tesadufler": { tr: "Tesadüfler", en: "Coincidences" },
+  "menu.yazilar": { tr: "Yazılar", en: "Essays" },
+  "menu.hakkinda": { tr: "Hakkında", en: "About" },
+  "menu.film": { tr: "Film", en: "The film" },
+  "menu.sitene": { tr: "Sitene ekle", en: "Add to your site" },
+  "menu.menu": { tr: "Menü", en: "Menu" },
+  "menu.bolumler": { tr: "Bölümler", en: "Sections" },
+  "menu.tumu": { tr: "Bütün bölümler", en: "All sections" },
+  "menu.sitehar": { tr: "Site haritası", en: "Site map" },
   // Mağaza kabuğu (/uygulama): 48 dilin karşılıkları lib/diller/*.json içinde (iOS kataloğundan + çeviri).
   "uyg.dinle": { tr: "Dinle", en: "Listen" },
   "uyg.radyolar": { tr: "Radyolar", en: "Radio" },

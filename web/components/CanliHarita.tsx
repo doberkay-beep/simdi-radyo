@@ -185,8 +185,8 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                 </button>
                 <button
                   onClick={yakala}
-                  aria-label="şarkıyı yakala"
-                  title="şarkıyı yakala — müzik defterine at"
+                  aria-label="şarkıyı kaydet"
+                  title="şarkıyı kaydet"
                   className="press flex items-center gap-1 rounded-full border px-2.5 py-1.5 normal-case tracking-normal"
                   style={{ borderColor: "#43201a", color: "#e9b9a4" }}
                 >

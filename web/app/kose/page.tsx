@@ -6,7 +6,7 @@ import Muhur from "@/components/Muhur";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Köşe — denemeler | nowby.",
+  title: "Yazılar — radyo üzerine denemeler | nowby.",
   description: "Radyo, dinlemek ve 'şimdi' üzerine kısa denemeler. Bir şairin köşesi.",
   alternates: { canonical: "/kose" },
 };
@@ -28,7 +28,7 @@ export default function Page() {
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-8 flex items-start justify-between">
           <div>
-            <h1 className="brand text-4xl font-bold tracking-tight">Köşe</h1>
+            <h1 className="brand text-4xl font-bold tracking-tight">Yazılar</h1>
             <p className="epigraf mt-2 text-[15px]">radyo, dinlemek ve &quot;şimdi&quot; üzerine.</p>
           </div>
           <span className="flex items-center gap-3">

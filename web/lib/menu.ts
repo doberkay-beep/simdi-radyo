@@ -1,7 +1,8 @@
 // Sitenin TEK menü tanımı (16 Ara 2026, Berkay: "menüler tutarsız"). Üst çubuk (SiteUst),
 // ana sayfa vitrini ve alt bilgi (AltBilgi) hep buradan okur; bir ad değişecekse yalnız burada değişir.
 // en: İngilizce karşılığı olan sayfanın adresi. Yoksa Türkçe sayfaya gidilir ve İngilizcede "(TR)" notu düşülür.
-// Adlar şimdilik uygulamadakilerle aynı; yeni adlar arama kanıtıyla ayrı bir adımda gelecek.
+// Adlar 16 Ara 2026 Berkay onayıyla sadeleşti (Nabız→Şu an, Köşe→Yazılar, Frekans Falı→Bugün ne dinlesem?, Rozet→Sitene ekle,
+// Endeks/Rapor→Aylık/Haftalık rapor). Adresler (/nabiz, /kose, /fal, /rozet…) bilerek aynı kaldı: eski bağlantılar kırılmasın.
 
 export type MenuOge = {
   tr: string;
@@ -14,10 +15,10 @@ export type MenuOge = {
 export type MenuGrup = { tr: string; enAd: string; ogeler: MenuOge[] };
 
 const LISTE: MenuOge = { tr: "Liste", enAd: "Chart", yol: "/liste", en: "/en/chart" };
-const NABIZ: MenuOge = { tr: "Nabız", enAd: "Pulse", yol: "/nabiz" };
+const NABIZ: MenuOge = { tr: "Şu an", enAd: "Now", yol: "/nabiz" };
 const KESIF: MenuOge = { tr: "Keşif", enAd: "Discover", yol: "/kesif" };
 const DUNYA: MenuOge = { tr: "Dünya", enAd: "World", yol: "/ulke", en: "/en/countries" };
-const KOSE: MenuOge = { tr: "Köşe", enAd: "Essays", yol: "/kose", yalnizTr: true };
+const KOSE: MenuOge = { tr: "Yazılar", enAd: "Essays", yol: "/kose", yalnizTr: true };
 
 /** Üst çubukta her zaman görünen beş bölüm (ana sayfadaki sırayla). */
 export const ANA_MENU: MenuOge[] = [LISTE, NABIZ, KESIF, DUNYA, KOSE];
@@ -31,6 +32,7 @@ export const TUM_MENU: MenuGrup[] = [
       LISTE,
       NABIZ,
       KESIF,
+      { tr: "Bugün ne dinlesem?", enAd: "What should I listen to?", yol: "/fal", yalnizTr: true },
       DUNYA,
       { tr: "Arşiv", enAd: "Archive", yol: "/arsiv" },
       { tr: "Canlı harita", enAd: "Live map", yol: "/harita", yalnizTr: true },
@@ -41,9 +43,9 @@ export const TUM_MENU: MenuGrup[] = [
     tr: "Rakamlar",
     enAd: "Numbers",
     ogeler: [
-      { tr: "Radyo Endeksi", enAd: "Radio Index", yol: "/endeks", yalnizTr: true },
-      { tr: "Haftalık Rapor", enAd: "Weekly Report", yol: "/rapor", yalnizTr: true },
-      { tr: "Gece 3 Listesi", enAd: "3 a.m. Chart", yol: "/gece", yalnizTr: true },
+      { tr: "Aylık rapor", enAd: "Monthly report", yol: "/endeks", yalnizTr: true },
+      { tr: "Haftalık rapor", enAd: "Weekly report", yol: "/rapor", yalnizTr: true },
+      { tr: "Gece 3 listesi", enAd: "3 a.m. chart", yol: "/gece", yalnizTr: true },
       { tr: "Rekorlar", enAd: "Records", yol: "/rekorlar", yalnizTr: true },
       { tr: "Senkron Defteri", enAd: "Sync Log", yol: "/senkron", yalnizTr: true },
       { tr: "Aynı Anda", enAd: "Same Time", yol: "/ayni-anda", en: "/en/same-time" },
@@ -54,7 +56,6 @@ export const TUM_MENU: MenuGrup[] = [
     enAd: "Read",
     ogeler: [
       KOSE,
-      { tr: "Frekans Falı", enAd: "Frequency Fortune", yol: "/fal", yalnizTr: true },
     ],
   },
   {
@@ -63,7 +64,7 @@ export const TUM_MENU: MenuGrup[] = [
     ogeler: [
       { tr: "Hakkında", enAd: "About", yol: "/hakkinda" },
       { tr: "Film", enAd: "The film", yol: "/hakkinda#film" },
-      { tr: "Rozet", enAd: "Badge", yol: "/rozet", yalnizTr: true },
+      { tr: "Sitene ekle", enAd: "Add to your site", yol: "/rozet", yalnizTr: true },
     ],
   },
 ];

@@ -44,7 +44,7 @@ export function siteManifesti(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "Keşif", short_name: "Keşif", url: "/kesif", description: "Ruh haline göre radyo keşfet", icons: [{ src: "/pwa/ikon-192.png", sizes: "192x192", type: "image/png" }] },
-      { name: "Radyo Nabzı", short_name: "Nabız", url: "/nabiz", description: "Şu an en çok ne çalıyor", icons: [{ src: "/pwa/ikon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Şu an radyoda", short_name: "Şu an", url: "/nabiz", description: "Şu an en çok ne çalıyor", icons: [{ src: "/pwa/ikon-192.png", sizes: "192x192", type: "image/png" }] },
       { name: "Arşiv", short_name: "Arşiv", url: "/arsiv", description: "Çalınanların kalıcı arşivi", icons: [{ src: "/pwa/ikon-192.png", sizes: "192x192", type: "image/png" }] },
     ],
   };

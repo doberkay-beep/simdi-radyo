@@ -41,7 +41,7 @@ export default async function AtlasPage() {
         {/* Bant seçici — Dünya aktif */}
         <nav className="bandsel mb-6" aria-label="bant">
           <Link href="/ulke" data-on="1" aria-current="page">{en ? "World" : "Dünya"}<span className="sub">atlas</span></Link>
-          <Link href="/nabiz" data-on="0">{en ? "Pulse" : "Nabız"}<span className="sub">{en ? "live" : "canlı"}</span></Link>
+          <Link href="/nabiz" data-on="0">{en ? "Now" : "Şu an"}<span className="sub">{en ? "live" : "canlı"}</span></Link>
         </nav>
 
         <h1 className="dial text-5xl uppercase tracking-[0.02em]" style={{ fontWeight: 500 }}>

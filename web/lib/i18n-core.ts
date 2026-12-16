@@ -76,7 +76,7 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   // gezinme
   "nav.kesif": { tr: "keşif", en: "discover" },
   "nav.kose": { tr: "köşe", en: "essays" },
-  "nav.nabiz": { tr: "nabız", en: "pulse" },
+  "nav.nabiz": { tr: "şu an", en: "now" },
   "nav.oyun": { tr: "oyunlar", en: "games" },
   "nav.arsiv": { tr: "arşiv →", en: "archive →" },
   "nav.gelistirici": { tr: "hakkında", en: "about" },
@@ -94,8 +94,8 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   "home.dunya": { tr: "dünya", en: "world" },
   "home.simdiCalanlar": { tr: "şu an çalanlar", en: "playing now" },
   // nabız
-  "nabiz.baslik1": { tr: "Radyo", en: "Radio" },
-  "nabiz.baslik2": { tr: "Nabzı", en: "Pulse" },
+  "nabiz.baslik1": { tr: "Şu an", en: "Now" },
+  "nabiz.baslik2": { tr: "radyoda", en: "on the radio" },
   "nabiz.alt": { tr: "Türk radyosunun kalp atışı — canlı.", en: "The heartbeat of Turkish radio — live." },
   "nabiz.ruhHali": { tr: "şu an Türkiye'nin ruh hali", en: "Turkey's mood right now" },
   "nabiz.eszamanli": { tr: "şu an birden fazla istasyonda", en: "on multiple stations right now" },
@@ -171,7 +171,7 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   // şarkı yakala / müzik defteri
   "nav.avlarim": { tr: "müzik defterim", en: "my music journal" },
   "av.baslik": { tr: "Müzik Defterim", en: "Music Journal" },
-  "av.yakala": { tr: "şarkıyı yakala", en: "catch this song" },
+  "av.yakala": { tr: "kaydet", en: "save" },
   "av.yakalandi": { tr: "yakalandı", en: "caught" },
   "av.bos": { tr: "Defter henüz boş. Hoşuna giden bir parça çalarken av düğmesine bas — buraya düşer.", en: "The journal is empty. When a song you like is playing, tap catch — it lands here." },
   "av.izle": { tr: "sanatçıyı izle", en: "watch artist" },

@@ -189,7 +189,7 @@ export default function FrekansFali() {
       <div className="mx-auto max-w-xl px-5 pb-24 pt-10">
         <header className="mb-8 flex items-start justify-between">
           <div>
-            <h1 className="brand text-4xl font-bold tracking-tight">Frekans Falı</h1>
+            <h1 className="brand text-4xl font-bold tracking-tight">Bugün ne dinlesem?</h1>
             <p className="epigraf mt-2 text-[15px]">söyle: bu gece nasılsın? sana bir dize, bir de frekans düşsün.</p>
           </div>
           <span className="flex items-center gap-3">

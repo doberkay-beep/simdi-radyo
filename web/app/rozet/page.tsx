@@ -55,7 +55,7 @@ export default async function RozetPage() {
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-10 flex items-end justify-between">
           <h1 className="brand text-4xl font-bold tracking-tight">
-            nowby. <span style={{ color: "var(--muted)" }}>· rozet</span>
+            nowby. <span style={{ color: "var(--muted)" }}>· sitene ekle</span>
           </h1>
           <span className="flex items-center gap-3">
             <DilToggle />

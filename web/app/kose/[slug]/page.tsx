@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-10 flex items-center justify-between">
           <Link href="/kose" className="text-sm underline" style={{ color: "var(--muted)" }}>
-            ← köşe
+            ← yazılar
           </Link>
           <ThemeToggle />
         </header>

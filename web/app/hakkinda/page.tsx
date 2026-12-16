@@ -127,6 +127,27 @@ export default async function Hakkinda() {
           </div>
         </section>
 
+        {/* Radyoların kendi sitelerinde nowby — yalnız doğrulanmış olanlar (Real Hardstyle: about sayfası, Radio Portals, 15 Ara) */}
+        <section id="radyolar" className="mt-12 border-t pt-8" style={{ borderColor: "var(--line)" }}>
+          <h2 className="brand text-2xl font-bold tracking-tight">
+            {en ? "On stations' own sites" : "Radyoların kendi sitelerinde"}
+          </h2>
+          <p className="mt-3 text-[17px] leading-relaxed" style={{ color: "var(--fg)" }}>
+            {en
+              ? "Real Hardstyle Radio lists nowby among the radio portals on its About page."
+              : "Real Hardstyle Radio, kendi sitesinin Hakkında sayfasında nowby'ı radyo portalları arasında gösteriyor."}{" "}
+            <a
+              href="https://realhardstyle.com/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+              style={{ color: "var(--muted)" }}
+            >
+              realhardstyle.com/about
+            </a>
+          </p>
+        </section>
+
         {/* Topluluk: istasyon öner */}
         <div className="mt-12 border-t pt-6" style={{ borderColor: "var(--line)" }}>
           <IstasyonOner />

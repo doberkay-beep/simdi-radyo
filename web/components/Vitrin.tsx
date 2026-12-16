@@ -4,7 +4,7 @@
 // 20 Kas: Windows Microsoft Store'da; Android yolda. Bütün radyoların canlı listesi gizli /canli adresinde çalışır.
 // Uygulamalar yalnız yazılı izinli radyoları gösterir.
 // 4 Ara 2026: web'de radyo çalınmaz (web çalar bölümü ve "Web'de dinle" kalktı); dinlemek uygulamada.
-// Ünlem yok; Android kapalı testte olduğu için bağlantı verilmez.
+// Ünlem yok; 16 Ara 2026: Android Google Play'de, bağlantı verilir.
 
 import Link from "next/link";
 import { useDil } from "@/lib/i18n";
@@ -13,6 +13,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const APP_STORE = "https://apps.apple.com/app/id6825787056";
 const MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
+const PLAY_STORE = "https://play.google.com/store/apps/details?id=co.nowby.app";
 const IZIN_MAIL = "mailto:hello@berkaydogan.co?subject=nowby.%20izin";
 const KALDIR_MAIL = "mailto:hello@berkaydogan.co?subject=nowby.%20kald%C4%B1rma%20iste%C4%9Fi";
 
@@ -38,7 +39,7 @@ const CIHAZLAR: Cihaz[] = [
     ikon: ikon(<><rect x="9" y="8" width="14" height="16" rx="4" /><path d="M12 8l1-5h6l1 5M12 24l1 5h6l1-5" /></>) },
   { ad: "Windows", tr: "Microsoft Store'dan, bilgisayarına kurulan nowby.", en: "nowby. for your PC, from the Microsoft Store.", durum: "var", trD: "Microsoft Store'da", enD: "On the Microsoft Store", href: MS_STORE,
     ikon: ikon(<path d="M4 7l10-1.5v10H4zM16 5.2L28 3.5v12H16zM4 17.5h10v9.8L4 26zM16 17.5h12v11L16 26.8z" />) },
-  { ad: "Android", tr: "Google Play'de testte; yakında herkese açık.", en: "In testing on Google Play; open to everyone soon.", durum: "yakin", trD: "Testte", enD: "In testing",
+  { ad: "Android", tr: "Telefon, tablet ve Android TV için.", en: "For phones, tablets and Android TV.", durum: "var", trD: "Google Play'de", enD: "On Google Play", href: PLAY_STORE,
     ikon: ikon(<><rect x="8" y="9" width="16" height="17" rx="2" /><path d="M11 9a5 5 0 0 1 10 0M12 4l2 3M20 4l-2 3" /></>) },
   { ad: "CarPlay", tr: "Arabada: şimdi çalanlar ve favorilerin; dokun, dinle.", en: "In the car: what's playing now and your favorites; tap and listen.", durum: "var", trD: "App Store'da", enD: "On the App Store", href: APP_STORE,
     ikon: ikon(<><path d="M5 20l2.5-7.5A3 3 0 0 1 10.3 10.5h11.4a3 3 0 0 1 2.8 2l2.5 7.5" /><rect x="3" y="20" width="26" height="6" rx="2" /><circle cx="9" cy="23" r="1.2" /><circle cx="23" cy="23" r="1.2" /></>) },
@@ -91,16 +92,18 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
           <h1>{en ? "What is playing on the radio right now?" : "Radyoda şu an ne çalıyor?"}</h1>
           <p className="vt-giris">
             {en
-              ? "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows; free, no ads, no account."
-              : "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch ve Windows'ta; ücretsiz, reklamsız, hesapsız."}
+              ? "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Windows and Android; free, no ads, no account."
+              : "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch, Windows ve Android'de; ücretsiz, reklamsız, hesapsız."}
           </p>
-          <p className="vt-yakinda">{en ? "Coming soon to Android." : "Yakında Android'de de."}</p>
           <div className="vt-dugmeler">
             <a className="vt-dugme dolu" href={APP_STORE}>
               {en ? "Download on the App Store" : "App Store'dan indir"}
             </a>
             <a className="vt-dugme bos" href={MS_STORE}>
               {en ? "Get it on the Microsoft Store" : "Microsoft Store'dan indir"}
+            </a>
+            <a className="vt-dugme bos" href={PLAY_STORE}>
+              {en ? "Get it on Google Play" : "Google Play'den indir"}
             </a>
           </div>
           {yilbasiMevsimi() && (

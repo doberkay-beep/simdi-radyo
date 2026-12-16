@@ -60,7 +60,7 @@ export default function AltBilgi() {
         <p className="mt-2" style={{ color: "var(--muted)" }}>
           {en ? "Words first, then frequencies." : "Önce kelimeler, sonra frekanslar."}
         </p>
-        {/* Uygulama — 17 Kas 2026 (Berkay): App Store bağlantısı her sayfanın altında. Android henüz kapalı testte, bağlanmaz. */}
+        {/* Uygulama — 17 Kas 2026 (Berkay): App Store bağlantısı her sayfanın altında. 16 Ara: Android de Google Play'de. */}
         <p className="mt-3">
           <a
             href="https://apps.apple.com/app/id6825787056"
@@ -82,7 +82,18 @@ export default function AltBilgi() {
           >
             {en ? "For Windows, on the Microsoft Store" : "Windows için Microsoft Store'da"}
           </a>
-          {en ? ". Coming soon to Android." : ". Yakında Android'de de."}
+          {en ? ". " : ". "}
+          {/* 16 Ara 2026: Android Google Play'de (co.nowby.app). */}
+          <a
+            href="https://play.google.com/store/apps/details?id=co.nowby.app"
+            target="_blank"
+            rel="noopener"
+            className="underline"
+            style={{ color: "var(--fg)" }}
+          >
+            {en ? "For Android, on Google Play" : "Android için Google Play'de"}
+          </a>
+          .
         </p>
         {/* Hak sahipleri için — 27 Eki (Berkay onayladı): aktarma yok, istenen radyo aynı gün çıkar */}
         <p className="mt-4 text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>

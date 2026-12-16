@@ -30,7 +30,7 @@ export default async function Sayfa({ params }: { params: Promise<{ id: string }
   return (
     <main className="mx-auto max-w-2xl px-5 py-10">
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
-        <Link href="/senkron" className="nav-link">Senkron Defteri</Link> · #{an.id}
+        <Link href="/tesadufler#turkiye" className="nav-link">Tesadüfler</Link> · #{an.id}
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">
         {an.sayi} radyo, aynı anda

@@ -47,8 +47,7 @@ export const TUM_MENU: MenuGrup[] = [
       { tr: "Haftalık rapor", enAd: "Weekly report", yol: "/rapor", yalnizTr: true },
       { tr: "Gece 3 listesi", enAd: "3 a.m. chart", yol: "/gece", yalnizTr: true },
       { tr: "Rekorlar", enAd: "Records", yol: "/rekorlar", yalnizTr: true },
-      { tr: "Senkron Defteri", enAd: "Sync Log", yol: "/senkron", yalnizTr: true },
-      { tr: "Aynı Anda", enAd: "Same Time", yol: "/ayni-anda", en: "/en/same-time" },
+      { tr: "Tesadüfler", enAd: "Coincidences", yol: "/tesadufler", en: "/en/same-time" },
     ],
   },
   {

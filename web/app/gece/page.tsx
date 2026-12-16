@@ -56,7 +56,7 @@ export default async function Sayfa() {
 
       <p className="mono mt-8 text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--muted)" }}>
         <Link href="/liste" className="nav-link">gündüz listesi →</Link>{" "}
-        <Link href="/senkron" className="nav-link">senkron defteri →</Link>
+        <Link href="/tesadufler" className="nav-link">tesadüfler →</Link>
       </p>
     </main>
   );

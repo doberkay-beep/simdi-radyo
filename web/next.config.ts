@@ -23,7 +23,12 @@ const nextConfig: NextConfig = {
       destination: "/uygulama",
       permanent: true,
     }));
-    return [...eskiAd, ...calarsiz];
+    // 16 Ara 2026: Aynı Anda + Senkron Defteri → Tesadüfler (tek sayfa, iki bölüm).
+    const tesadufler = [
+      { source: "/ayni-anda", destination: "/tesadufler#dunya", permanent: true },
+      { source: "/senkron", destination: "/tesadufler#turkiye", permanent: true },
+    ];
+    return [...eskiAd, ...calarsiz, ...tesadufler];
   },
 };
 

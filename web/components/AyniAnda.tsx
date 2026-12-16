@@ -11,24 +11,23 @@ const METIN = {
     kural: (n: number) => `kural: aynı şarkı · 5 dakika içinde · en az 3 ülke, 2 kıta · hitler ve aynı yayın ağı sayılmaz · son 30 günde ${n} an`,
     saatNotu: "Saatler her radyonun kendi ülkesinde.",
     bos: "Henüz kayıt yok. Nadir olmasının güzelliği bu.",
-    senkron: "Türkiye'nin radyoları arasındaki anlar: Senkron Defteri →",
-    senkronHref: "/senkron",
+    senkron: "",
+    senkronHref: "/tesadufler",
   },
   en: {
     ust: "the world's coincidences",
-    baslik: "Same Time",
+    baslik: "Coincidences",
     giris: "Radio stations can't hear each other. A broadcaster in Copenhagen doesn't know the one in Santiago. But sometimes, on different continents, the same song plays within the same few minutes. No one agreed on it; not a chart, not an algorithm. Those moments are recorded here.",
     kural: (n: number) => `rule: same song · within 5 minutes · at least 3 countries, 2 continents · hits and shared networks don't count · ${n} in the last 30 days`,
     saatNotu: "Times are local to each station's country.",
     bos: "Nothing recorded yet. That's the beauty of rare.",
-    senkron: "Moments between Türkiye's stations: Sync Moments →",
-    senkronHref: "/senkron",
+    senkron: "Moments between Türkiye's stations (in Turkish) →",
+    senkronHref: "/tesadufler#turkiye",
   },
 };
 
 export default function AyniAnda({ anlar, dil }: { anlar: DunyaAni[]; dil: "tr" | "en" }) {
   const m = METIN[dil];
-  const ay = anlar.filter((a) => Date.parse(a.zaman) > Date.now() - 30 * 864e5).length;
   return (
     <main className="mx-auto max-w-2xl px-5 py-10" lang={dil}>
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
@@ -36,6 +35,18 @@ export default function AyniAnda({ anlar, dil }: { anlar: DunyaAni[]; dil: "tr" 
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">{m.baslik}</h1>
       <p className="epigraf mt-3 text-base">{m.giris}</p>
+      <DunyaListesi anlar={anlar} dil={dil} />
+      {m.senkron && <p className="mt-8 text-sm"><Link href={m.senkronHref} className="nav-link">{m.senkron}</Link></p>}
+    </main>
+  );
+}
+
+/** Kıtalar arası tesadüfler listesi: hem /tesadufler (TR) hem /en/same-time (EN) kullanır. */
+export function DunyaListesi({ anlar, dil }: { anlar: DunyaAni[]; dil: "tr" | "en" }) {
+  const m = METIN[dil];
+  const ay = anlar.filter((a) => Date.parse(a.zaman) > Date.now() - 30 * 864e5).length;
+  return (
+    <>
       <p className="mono mt-3 text-[11px] uppercase tracking-[0.16em]" style={{ color: "var(--muted)" }}>{m.kural(ay)}</p>
       <AyniAndaAbone dil={dil} />
 
@@ -59,7 +70,6 @@ export default function AyniAnda({ anlar, dil }: { anlar: DunyaAni[]; dil: "tr" 
         {anlar.length === 0 && <p className="epigraf text-base">{m.bos}</p>}
       </ol>
       {anlar.length > 0 && <p className="mt-4 text-xs" style={{ color: "var(--muted)" }}>{m.saatNotu}</p>}
-      <p className="mt-8 text-sm"><Link href={m.senkronHref} className="nav-link">{m.senkron}</Link></p>
-    </main>
+    </>
   );
 }

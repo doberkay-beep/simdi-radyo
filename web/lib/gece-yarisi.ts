@@ -101,9 +101,29 @@ type Parca = { ad: string; artist: string | null; title: string | null; sonra: b
 // Yayın dolgusu: "offline - contact x@y", "sei sintonizzato su…", "{+info: …}" ekleri.
 const DOLGU = /@|^\s*offline\b|sintonizzato|you('| a)re listening|şu an dinlediğiniz/i;
 // 13 Ara: dosya uzantısı ("…星座.mp3") ve "Unknown" yer tutucusu şarkı adı değildir.
+// 17 Ara: yayın bilgisindeki HTML varlıkları ("&#304;", "&amp;", "G&ouml;k&ccedil;eada") ve
+// UTF-8'i Latin-1 diye okunmuş adlar ("MargrÃ©t") düzeltilir.
+const VARLIK: Record<string, string> = {
+  amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " ",
+  ouml: "ö", Ouml: "Ö", uuml: "ü", Uuml: "Ü", ccedil: "ç", Ccedil: "Ç", auml: "ä", Auml: "Ä",
+  eacute: "é", Eacute: "É", egrave: "è", agrave: "à", aacute: "á", iacute: "í", oacute: "ó",
+  uacute: "ú", ntilde: "ñ", Ntilde: "Ñ", szlig: "ß", aring: "å", Aring: "Å", oslash: "ø", Oslash: "Ø",
+};
+const varlikCoz = (s: string) =>
+  s
+    .replace(/&#(\d{2,6});/g, (m, n) => (+n > 0 && +n < 0x110000 ? String.fromCodePoint(+n) : m))
+    .replace(/&#x([0-9a-f]{2,6});/gi, (m, h) => (parseInt(h, 16) < 0x110000 ? String.fromCodePoint(parseInt(h, 16)) : m))
+    .replace(/&([a-z]{2,8});/gi, (m, a) => VARLIK[a] ?? m);
+const bozukUtf8 = (s: string) => {
+  if (!/[ÃÂ][\u0080-\u00bf]/.test(s)) return s;
+  const d = Buffer.from(s, "latin1").toString("utf8");
+  return d.includes("\ufffd") ? s : d;
+};
+// Yayın yazılımının eklediği kısa kimlikler: "3 Stars & A Sun [4ij8]", "Jet Lag §3003707".
+const KIMLIK_EKI = /\s*\[(?=[^\]]*\d)[0-9a-z]{4}\]|\s*§\d{3,}/gi;
 const ek = (t: string | null) => {
   if (!t) return null;
-  const s = t.replace(/\s*\{\+?info:[^}]*\}/gi, "").replace(/\.(mp3|m4a|aac|ogg|flac|wav)$/i, "").trim();
+  const s = bozukUtf8(varlikCoz(t)).replace(/\s*\{\+?info:[^}]*\}/gi, "").replace(/\.(mp3|m4a|aac|ogg|flac|wav)$/i, "").replace(KIMLIK_EKI, "").trim();
   return s && !/^(unknown|unknown artist|bilinmiyor|n\/a|-+)$/i.test(s) ? s : null;
 };
 
@@ -111,6 +131,10 @@ function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (!r) return null;
   if (DOLGU.test(`${r.artist ?? ""} ${r.title ?? ""} ${r.raw_title ?? ""}`)) return null;
   if (/^\s*[\w-]+\.(de|fr|it|es|nl|pl|fm|eu|uk|com|net)\s*$/i.test(r.title ?? "")) return null; // başlık yalnız site adı: reklam ("rewe.de")
+  // 17 Ara: reklam/yayın etiketi: "…netto.de", "commercial-in", "anunciate…", "DLF | MP3 128k", "101311144.3111…-part1"
+  const hepsi = `${r.artist ?? ""} ${r.title ?? ""}`;
+  if (/\.\.\.\s*[\w-]+\.(de|fr|it|es|nl|pl|com|net)\b|^\s*commercial|\banunci|\b(mp3|aac)\s*\d{2,3}k\b/i.test(hepsi)) return null;
+  if (/^\s*\d{6,}[\d.]*(-part\d+)?\s*$/i.test(r.title ?? "")) return null;
   let artist = ek(temizMetin(r.artist));
   let title = ek(temizMetin(r.title));
   if (!title && !artist) {
@@ -121,6 +145,7 @@ function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (artist && title && artist.toLowerCase() === title.toLowerCase()) artist = null; // "Özledim - Özledim"
   // Radyonun kendi adını basan yayın bilgisi şarkı değildir.
   const ad = r.name.toLowerCase();
+  if (artist && artist.toLowerCase() === ad) artist = null; // "Breathing — Radyo Gökçeada"
   if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad))) return null;
   return { ad: r.name, artist, title: title ? parcaAdi(title) : null, sonra };
 }
@@ -155,7 +180,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v3"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v4"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

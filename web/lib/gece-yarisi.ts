@@ -132,7 +132,7 @@ function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (DOLGU.test(`${r.artist ?? ""} ${r.title ?? ""} ${r.raw_title ?? ""}`)) return null;
   if (/^\s*[\w-]+\.(de|fr|it|es|nl|pl|fm|eu|uk|com|net)\s*$/i.test(r.title ?? "")) return null; // başlık yalnız site adı: reklam ("rewe.de")
   // 17 Ara: reklam/yayın etiketi: "…netto.de", "commercial-in", "anunciate…", "DLF | MP3 128k", "101311144.3111…-part1"
-  const hepsi = `${r.artist ?? ""} ${r.title ?? ""}`;
+  const hepsi = `${r.artist ?? ""} ${r.title ?? ""} ${r.artist ?? ""}`; // iki sıra: "…netto.de" sanatçı alanında da olabilir
   if (/\.\.\.\s*[\w-]+\.(de|fr|it|es|nl|pl|com|net)\b|^\s*commercial|\banunci|\b(mp3|aac)\s*\d{2,3}k\b/i.test(hepsi)) return null;
   if (/^\s*\d{6,}[\d.]*(-part\d+)?\s*$/i.test(r.title ?? "")) return null;
   let artist = ek(temizMetin(r.artist));
@@ -146,7 +146,7 @@ function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   // Radyonun kendi adını basan yayın bilgisi şarkı değildir.
   const ad = r.name.toLowerCase();
   if (artist && artist.toLowerCase() === ad) artist = null; // "Breathing — Radyo Gökçeada"
-  if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad))) return null;
+  if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad) || (title.length >= 6 && ad.startsWith(title.toLowerCase())))) return null; // "Deutschlandfunk" — "Deutschlandfunk | DLF | MP3 128k"
   return { ad: r.name, artist, title: title ? parcaAdi(title) : null, sonra };
 }
 
@@ -180,7 +180,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v4"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v5"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

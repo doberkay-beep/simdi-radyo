@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = turBul(slug);
   if (!t) return { title: "Tür bulunamadı — nowby." };
   return {
-    title: `${t.baslik} — canlı dinle, şu an ne çalıyor | nowby.`,
+    title: `${t.baslik} — şu an ne çalıyor | nowby.`, // 17 Ara 2026: web ses çalmaz
     description: t.ozet,
     alternates: { canonical: `/tur/${slug}` },
     openGraph: { title: `${t.baslik} — canlı`, description: t.ozet, type: "website" },

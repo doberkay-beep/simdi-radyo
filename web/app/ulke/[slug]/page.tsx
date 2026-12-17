@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const u = ULKELER[kod];
   const baslik = ulkeBaslik(kod, "tr");
   return {
-    title: `${baslik} — canlı dinle, şu an ne çalıyor | nowby.`,
-    description: `${baslik}: seçme istasyonlar, tek tıkla canlı yayın ve şu an çalan parçalar. ${u.en} radio stations, live.`,
+    title: `${baslik} — şu an ne çalıyor | nowby.`, // 17 Ara 2026: web ses çalmaz
+    description: `${baslik}: seçme istasyonlarda şu an çalan şarkılar. Dinlemek için nowby. uygulaması.`,
     alternates: {
       canonical: `/ulke/${slug}`,
       languages: {

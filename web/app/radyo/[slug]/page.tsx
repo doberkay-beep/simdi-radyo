@@ -199,8 +199,6 @@ export async function generateMetadata({
   const dil = await dilSunucu();
   const en = dil === "en";
   if (!s) return { title: en ? "Station not found — nowby." : "İstasyon bulunamadı — nowby." };
-  const np = s.meta_gizli ? null : await getNowPlayingC(slug);
-  const track = trackText(np);
   const bits = [s.frequency, s.city].filter(Boolean).join(" · ");
   // 8 Ara 2026: yalnız uygulamada olan (app_izinli) radyolar "Canlı Dinle" der. Diğerleri web'de de
   // uygulamada da çalmaz; onların başlığı insanların aradığı öteki biçimi taşır: "frekans", "şu an çalan şarkı".
@@ -208,21 +206,16 @@ export async function generateMetadata({
   // "habertürk radyo frekans", "radyo 7 şu an çalan şarkı", "radyoda şu an ne çalıyor".
   const izinli = s.app_izinli === true;
   const yer = bits ? ` (${bits})` : "";
+  // 17 Ara 2026: arama açıklamasında anlık şarkı adı yok. Yayın akışından gelen ham başlıklar
+  // ("…-lyrics (BULMP3.NET)" gibi) arama sonucuna düşüyordu; Google zaten eski hâlini gösterir.
+  // Şarkı sayfanın kendisinde canlı kalır.
   const desc = en
     ? izinli
-      ? track
-        ? `${s.name}${yer} now playing: ${track}. Listen live in the nowby. app, free and ad-free.`
-        : `Listen to ${s.name}${yer} live in the nowby. app — see what's playing right now.`
-      : track
-        ? `${s.name}${yer} now playing: ${track}. Frequency, recent plays and most played artists.`
-        : `${s.name}${yer}: what's playing now, frequency, recent plays and most played artists.`
+      ? `Listen to ${s.name}${yer} live in the nowby. app — see what's playing right now.`
+      : `${s.name}${yer}: what's playing now, frequency, recent plays and most played artists.`
     : izinli
-      ? track
-        ? `${s.name}${yer} şu an: ${track}. nowby. uygulamasında reklamsız canlı dinle.`
-        : `${s.name}${yer} nowby. uygulamasında canlı dinle, şu an çalan şarkıyı gör.`
-      : track
-        ? `${s.name}${yer} şu an: ${track}. Frekans, son çalan şarkılar ve en çok çalan sanatçılar.`
-        : `${s.name}${yer}: şu an çalan şarkı, frekans, son çalanlar ve en çok çalan sanatçılar.`;
+      ? `${s.name}${yer} nowby. uygulamasında canlı dinle, şu an çalan şarkıyı gör.`
+      : `${s.name}${yer}: şu an çalan şarkı, frekans, son çalanlar ve en çok çalan sanatçılar.`;
   return {
     title: en
       ? izinli

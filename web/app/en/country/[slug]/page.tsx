@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const u = ULKELER[kod];
   const baslik = ulkeBaslik(kod, "en");
   return {
-    title: `${baslik} — listen live, now playing | nowby.`,
-    description: `${baslik}: hand-picked stations, one-tap live streams and what's playing right now in ${u.en}.`,
+    title: `${baslik} — now playing | nowby.`, // 17 Ara 2026: the web does not play audio
+    description: `${baslik}: what's playing right now on hand-picked stations in ${u.en}. Listen in the nowby. app.`,
     alternates: {
       canonical: `/en/country/${slug}`,
       languages: {

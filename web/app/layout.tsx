@@ -30,9 +30,10 @@ export const metadata = {
   metadataBase: new URL("https://nowby.co"),
   // Kök manifest; /uygulama kendi manifestiyle ezer (app/uygulama/layout.tsx).
   manifest: "/manifest.webmanifest",
-  title: "nowby. — radyoda şu an ne çalıyor",
+  title: "nowby. — radyoda şu an çalan şarkılar",
+  // 17 Ara 2026: "seçili yabancı" eskidi; web ses çalmaz, dinlemek uygulamada.
   description:
-    "Türkiye'deki (ve seçili yabancı) radyolarda şu an çalan şarkılar, canlı. What's playing right now on Turkish radio.",
+    "Radyolarda şu an çalan şarkılar, canlı. Dinlemek için nowby. uygulaması: iPhone, iPad, Mac, Apple TV, Android ve Windows.",
   keywords: ["radyo", "canlı radyo", "şu an çalan", "Turkish radio", "now playing", "live radio"],
   alternates: {
     canonical: "/",
@@ -47,9 +48,9 @@ export const metadata = {
     statusBarStyle: "black-translucent" as const,
   },
   openGraph: {
-    title: "nowby. — radyoda şu an ne çalıyor",
+    title: "nowby. — radyoda şu an çalan şarkılar",
     description:
-      "Türkiye'deki radyolarda şu an çalan şarkılar, canlı. Now playing on Turkish & world radio.",
+      "Radyolarda şu an çalan şarkılar, canlı. Dinlemek için nowby. uygulaması.",
     type: "website",
     locale: "tr_TR",
     alternateLocale: ["en_US"],

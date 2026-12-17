@@ -203,6 +203,8 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
                 ? "nowby. does not record or relay broadcasts; it sends listeners to the station's own official stream. Only stations that have given written permission appear in the apps."
                 : "nowby. yayınları kaydetmez ve aktarmaz; dinleyiciyi radyonun kendi resmî yayınına götürür. Uygulamalarda yalnız yazılı izin veren radyolar yer alır."}
             </p>
+            {/* 18 Ara 2026: yalnız İngilizce yüzde; Berkay 17 Ara kararı (ORF + Latvijas Radio, "partner" denmez). */}
+            {en && <p className="vt-giris">Public broadcasters too: with permission from ORF and Latvijas Radio.</p>}
             {ulkeSayi > 0 && (
               <div className="vt-sayi">
                 {ulkeSayi}

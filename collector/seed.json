@@ -8818,5 +8818,35 @@
   "sort_order": 7170,
   "genre": "elektronik",
   "country": "ke"
+ },
+ {
+  "slug": "pieci",
+  "name": "Pieci",
+  "stream_url": "https://muste.latvijasradio.lv/pieci/smil:k2.smil/playlist.m3u8",
+  "homepage": "https://pieci.lv/",
+  "accent_color": "#e4572e",
+  "sort_order": 7180,
+  "genre": "pop",
+  "frequency": null,
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "country": "lv",
+  "city": "Rīga"
+ },
+ {
+  "slug": "radio-naba",
+  "name": "Radio NABA",
+  "stream_url": "https://muste.latvijasradio.lv/shoutcast/mp4:naba.stream/playlist.m3u8",
+  "homepage": "https://www.naba.lv/",
+  "accent_color": "#3a7d44",
+  "sort_order": 7190,
+  "genre": "alternatif",
+  "frequency": null,
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "country": "lv",
+  "city": "Rīga"
  }
 ]

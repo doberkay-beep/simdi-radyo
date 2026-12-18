@@ -2500,7 +2500,7 @@
   "band": "int",
   "genre": "pop",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 538,
   "country": "nl"
  },
@@ -8848,5 +8848,35 @@
   "is_active": true,
   "country": "lv",
   "city": "Rīga"
+ },
+ {
+  "slug": "radio-100-7",
+  "name": "radio 100,7",
+  "stream_url": "https://stream.100komma7.lu/100komma7/live/mp3/128/stream.mp3?ar-distributor=f0b7",
+  "accent_color": "#1f4e79",
+  "sort_order": 7200,
+  "genre": null,
+  "city": "Luxembourg",
+  "frequency": null,
+  "homepage": "https://www.100komma7.lu/",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "country": "lu"
+ },
+ {
+  "slug": "opus-100-7",
+  "name": "opus 100,7",
+  "stream_url": "https://stream.opus.radio/100komma7/opus/mp3/320/stream.mp3?ar-distributor=f0b7",
+  "accent_color": "#7a2e3a",
+  "sort_order": 7210,
+  "genre": "klasik",
+  "city": "Luxembourg",
+  "frequency": null,
+  "homepage": "https://www.100komma7.lu/",
+  "band": "int",
+  "metadata_quality": "unknown",
+  "is_active": true,
+  "country": "lu"
  }
 ]

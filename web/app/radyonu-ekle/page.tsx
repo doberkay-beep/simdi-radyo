@@ -67,9 +67,9 @@ export default async function RadyonuEkle() {
 
         <p className="mt-10 text-sm" style={{ color: "var(--muted)" }}>
           {en
-            ? "The email address you give is used only to reply to this application. Details: "
-            : "Verdiğiniz e-posta yalnız bu başvuruya cevap vermek için kullanılır. Ayrıntı: "}
-          <a href="https://www.berkaydogan.co/nowby/gizlilik/" className="underline">{en ? "privacy" : "gizlilik"}</a>
+            ? "What you send is used only to review this application, reply to you and keep a record of the permission. Details: "
+            : "Gönderdiğiniz bilgiler yalnız başvuruyu incelemek, size cevap vermek ve iznin kaydını tutmak için kullanılır. Ayrıntı: "}
+          <a href={en ? "https://www.berkaydogan.co/en/nowby/privacy" : "https://www.berkaydogan.co/nowby/gizlilik/"} className="underline">{en ? "privacy" : "gizlilik"}</a>
         </p>
       </div>
     </div>

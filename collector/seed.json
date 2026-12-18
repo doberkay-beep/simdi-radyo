@@ -7869,7 +7869,7 @@
   "accent_color": "#3f7f8c",
   "band": "int",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 7017,
   "genre": "klasik",
   "country": "gb"
@@ -7884,7 +7884,7 @@
   "accent_color": "#5a8f4e",
   "band": "int",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 7018,
   "genre": "klasik",
   "country": "gb"
@@ -7899,7 +7899,7 @@
   "accent_color": "#b5893a",
   "band": "int",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 7019,
   "genre": "klasik",
   "country": "gb"

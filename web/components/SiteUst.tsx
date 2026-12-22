@@ -104,7 +104,8 @@ export default function SiteUst() {
     setUygulamaIci(/iPhone|iPad|Macintosh/.test(ua) && !/Safari\//.test(ua));
   }, []);
 
-  if (!yol || yol === "/" || GIZLI.some((g) => yol === g || yol.startsWith(g + "/"))) return null;
+  // Vercel ana sayfayı arka planda yenilerken adres "/index" gelebiliyor; o zaman menü iki kez çıkıyordu (22 Ara 2026).
+  if (!yol || yol === "/" || yol === "/index" || GIZLI.some((g) => yol === g || yol.startsWith(g + "/"))) return null;
   if (uygulamaIci) return null;
 
   return (

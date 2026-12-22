@@ -18,6 +18,17 @@ const seed = JSON.parse(await readFile(join(here, "../collector/seed.json"), "ut
 // Pasif (katalogdan çıkarılmış) istasyonlar yoklanmaz; her raporda "ölü" diye geri gelmesinler.
 const stations = (Array.isArray(seed) ? seed : seed.stations).filter((s) => s.is_active !== false);
 
+// "none/metaint-yok" = sunucu 200 ile yayın veriyor, yalnız şarkı başlığı göndermiyor. Ölü değil, sessiz.
+const calisiyor = (res) => res.status === "ok" || (res.status === "none" && res.reason === "metaint-yok");
+
+async function yokla(s, hls) {
+  try {
+    return hls ? await probeHls(s.stream_url) : await probeIcy(s.stream_url, { timeout: TIMEOUT });
+  } catch (e) {
+    return { status: "dead", reason: e?.message || "hata" };
+  }
+}
+
 async function probeHls(url) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), TIMEOUT);
@@ -42,17 +53,17 @@ for (let i = 0; i < stations.length; i += BATCH) {
   const out = await Promise.all(
     batch.map(async (s) => {
       const hls = /\.m3u8(\?|$)/i.test(s.stream_url);
-      let res;
-      try {
-        res = hls ? await probeHls(s.stream_url) : await probeIcy(s.stream_url, { timeout: TIMEOUT });
-      } catch (e) {
-        res = { status: "dead", reason: e?.message || "hata" };
+      let res = await yokla(s, hls);
+      if (!calisiyor(res)) {
+        // Anlık kopma ölü sayılmasın: 5 sn sonra bir kez daha.
+        await new Promise((r) => setTimeout(r, 5000));
+        res = await yokla(s, hls);
       }
       return { s, res, hls };
     }),
   );
   for (const { s, res, hls } of out) {
-    const ok = res.status === "ok";
+    const ok = calisiyor(res);
     const canli = ok && res.title ? "✓ canlı" : ok ? (hls ? "✓ hls" : "○ sessiz") : `✗ ${res.status}`;
     results.push({ slug: s.slug, name: s.name, ok, hls, hasTitle: ok && !!res.title, canli, url: s.stream_url, mq: s.metadata_quality || null, reason: res.reason || null });
     console.log(`  ${canli.padEnd(10)} ${s.slug}`);

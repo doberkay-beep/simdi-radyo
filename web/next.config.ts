@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  // Yazı dosyaları değişmez: bir yıl önbellek. Dosya değişirse adı da değişmeli.
+  async headers() {
+    return [{ source: "/yazi/:dosya*.woff2", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   // Eski ad: necaliyor.co (ŞİMDİ) → nowby.co. Her yol karşılığına kalıcı yönlenir (308).
   async redirects() {
     const eskiAd = ["necaliyor.co", "www.necaliyor.co"].map((host) => ({

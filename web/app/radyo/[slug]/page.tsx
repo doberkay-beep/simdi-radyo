@@ -1,3 +1,4 @@
+import { epostali, karneSuz } from "@/lib/cop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,7 +86,7 @@ async function getSimilar(slug: string, genre: string | null): Promise<Benzer[]>
 async function getKarne(slug: string): Promise<{ kez7: number; farkliSarki: number; sarki: { artist: string; title: string } | null } | null> {
   try {
     const { data } = await getSupabase().rpc("istasyon_ozet", { p_slug: slug });
-    return (data as { kez7: number; farkliSarki: number; sarki: { artist: string; title: string } | null } | null) ?? null;
+    return karneSuz((data as { kez7: number; farkliSarki: number; sarki: { artist: string; title: string } | null } | null) ?? null);
   } catch {
     return null;
   }
@@ -134,7 +135,8 @@ async function getRecentPlays(slug: string): Promise<SonCalan[]> {
       .eq("station_id", (st as { id: number }).id)
       .order("started_at", { ascending: false })
       .limit(60);
-    const ham = (data ?? []) as { artist: string | null; title: string | null; raw_title: string | null; started_at: string }[];
+    const ham = ((data ?? []) as { artist: string | null; title: string | null; raw_title: string | null; started_at: string }[])
+      .filter((p) => !epostali(p.artist, p.title, p.raw_title));
     // parca slug'a göre pencere içi sayım — 2+ ise /parca sayfası kesin var.
     const say = new Map<string, number>();
     for (const p of ham) {
@@ -249,7 +251,7 @@ const getNowPlayingC = unstable_cache(getNowPlaying, ["radyo-calan"], { revalida
 const getSimilarC = unstable_cache(getSimilar, ["radyo-benzer"], { revalidate: 21600 });
 const getTopArtistsC = unstable_cache(getTopArtists, ["radyo-sanatci"], { revalidate: 3600 });
 const getRecentPlaysC = unstable_cache(getRecentPlays, ["radyo-son"], { revalidate: 300 });
-const getKarneC = unstable_cache(getKarne, ["radyo-karne"], { revalidate: 3600 });
+const getKarneC = unstable_cache(getKarne, ["radyo-karne-2"], { revalidate: 3600 });
 
 export default async function StationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

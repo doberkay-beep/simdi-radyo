@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getSupabase } from "@/lib/supabase";
+import { karneSuz } from "@/lib/cop";
 import { BOYUT, boyutAl, RENK, kes, fontlar, KART_ONBELLEK, zemin, STORY_DOLGU } from "@/lib/kart-ortak";
 
 // 📻 İSTASYON ROZETİ — radyonun haftalık karnesi: kaç farklı şarkı, en sevdiği
@@ -17,7 +18,7 @@ type Ozet = {
 export async function GET(req: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
   const { data } = await getSupabase().rpc("istasyon_ozet", { p_slug: slug });
-  const o = data as Ozet | null;
+  const o = karneSuz(data as Ozet | null);
   if (!o || !o.kez7) return new Response("istasyon ya da haftalık veri yok", { status: 404 });
 
   const b = boyutAl(req);

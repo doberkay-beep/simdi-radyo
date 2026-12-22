@@ -1,5 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 import { json } from "@/lib/json";
+import { epostali } from "@/lib/cop";
 import { izinliKume, uygulamaIstegi } from "@/lib/uygulama";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export async function GET(request: Request) {
   const sarkiMap = new Map<string, { artist: string; title: string; aslug: string | null; kez: number; sonGun: string | null }>();
   const okunur = (a: string) => a !== a.toLocaleUpperCase("tr"); // karışık harfli yazım daha okunur
   for (const s of (sarkiY.data ?? []) as KatalogSarki[]) {
-    if (!s.title) continue;
+    if (!s.title || epostali(s.artist, s.title)) continue;
     const k = sade(`${s.artist ?? ""}|${s.title}`);
     const v = sarkiMap.get(k);
     if (!v) sarkiMap.set(k, { artist: s.artist ?? "", title: s.title, aslug: s.aslug, kez: s.kez, sonGun: s.son_gun });
@@ -61,11 +62,12 @@ export async function GET(request: Request) {
     .select("station_id, artist, title, raw_title, started_at")
     .gte("started_at", sinir);
   if (izinliIdler) playsSorgu = playsSorgu.in("station_id", izinliIdler);
-  const { data: plays } = await playsSorgu
+  const { data: hamPlays } = await playsSorgu
     .or(`title.ilike.${like},artist.ilike.${like}`)
     .order("started_at", { ascending: false })
     .limit(30);
 
+  const plays = (hamPlays ?? []).filter((p) => !epostali(p.artist, p.title, p.raw_title));
   const ids = [...new Set((plays ?? []).map((p) => p.station_id))];
   const istMap = new Map<number, { slug: string; name: string; accentColor: string | null }>();
   if (ids.length) {

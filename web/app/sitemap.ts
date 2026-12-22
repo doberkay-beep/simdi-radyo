@@ -66,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/en/same-time`, changeFrequency: "daily", priority: 0.6 },
     { url: `${BASE}/en/midnight`, changeFrequency: "yearly", priority: 0.5 },
     // Sunset radio — yayın Berkay onayıyla.
+    { url: `${BASE}/en/2026`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${BASE}/en/sunset`, changeFrequency: "hourly", priority: 0.5 },
     // 1 Ara 2026: sanatçı sayfaları haritadan çıktı (noindex); 8 Ara: yalnız aranan sanatçılar geri girer.
     ...ARANAN_SANATCILAR.map((slug) => ({

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import veri from "@/lib/yil-2026.json";
+import { Ilk10, Kisa } from "./parcalar";
 import s from "./yil.module.css";
 
 // YIL SONU LİSTESİ — donmuş veri: lib/yil-2026.json, çalma arşivinden yil-2026-betik/uret.py ile üretilir.
 // Sıralama ölçüsü çalma sayısı değil, radyo × gün (döngüdeki tek kanal listeyi bozmasın).
 // Kesintisiz kayıt 1 Ekim 2026'da başladı; metin "yılın tamamı" demez. Toplam radyo sayısı yazılmaz.
-type Parca = { sanatci: string; sarki: string };
-
 const SON = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${veri.son}T12:00:00Z`));
 const BASLIK = "Radyolarda En Çok Çalan Şarkılar 2026 | nowby.";
 const ACIKLAMA =
@@ -16,41 +15,9 @@ const ACIKLAMA =
 export const metadata: Metadata = {
   title: BASLIK,
   description: ACIKLAMA,
-  alternates: { canonical: "/2026" },
+  alternates: { canonical: "/2026", languages: { tr: "/2026", en: "/en/2026" } },
   openGraph: { title: BASLIK, description: ACIKLAMA, type: "article", locale: "tr_TR", url: "/2026" },
 };
-
-function Ilk10({ id, baslik, liste }: { id: string; baslik: string; liste: Parca[] }) {
-  return (
-    <section aria-labelledby={id}>
-      <h2 id={id} className={s.h2}>{baslik}</h2>
-      <ol className={s.liste}>
-        {liste.map((p, i) => (
-          <li key={p.sanatci + p.sarki} className={i === 0 ? s.birinci : undefined}>
-            <span className={s.sira} aria-hidden>{i + 1}</span>
-            <span>
-              <span className={s.sarki}>{p.sarki}</span>
-              <span className={s.sanatci}>{p.sanatci}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function Kisa({ liste }: { liste: Parca[] }) {
-  return (
-    <ul className={s.kisa}>
-      {liste.map((p) => (
-        <li key={p.sanatci + p.sarki}>
-          <span className={s.sarki}>{p.sarki}</span>
-          <span className={s.sanatci}>{p.sanatci}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function Yil2026() {
   return (
@@ -102,7 +69,7 @@ export default function Yil2026() {
       <section className={s.bolum}>
         <h2 className={s.h2}>Yolda, eve doğru</h2>
         <p className={s.metin}>
-          29 Kasım’da yıl sonu şarkıları bir günde iki katı radyoya çıktı. Aralık’ın ikinci haftasında dünya radyolarının birincisi
+          29 Kasım’da yıl sonu şarkıları bir günde iki katı radyoya çıktı. Aralık’ın ikinci haftasında, izlediğimiz dünya radyolarında birinci
           Chris Rea oldu: “Driving Home for Christmas”.
         </p>
         <p className={s.metin}>
@@ -124,6 +91,7 @@ export default function Yil2026() {
           <Link href="/liste">Bugünün listesi</Link>
           <Link href="/endeks">Aylık rapor</Link>
           <Link href="/gece">Gece 3 listesi</Link>
+          <Link href="/en/2026" lang="en" hrefLang="en">English</Link>
         </p>
       </section>
     </main>

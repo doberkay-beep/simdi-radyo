@@ -165,3 +165,6 @@ body:has(.bogaz-gok) :is(a, button).press.rounded-md { border-radius: 999px !imp
 body:has(.bogaz-gok) :is(.tur-bar, .tur-bar + div span[style*="background"]) { filter: grayscale(1) sepia(1) hue-rotate(158deg) saturate(2.2) brightness(1.05); }
 /* Kartlarda parıltı yok */
 body:has(.bogaz-gok) :is(main, .spread) :is(a, li, div)[style*="box-shadow"], body:has(.bogaz-gok) .senkron-bant { background: transparent !important; box-shadow: none !important; }
+
+/* Ana sayfanın kendi menüsü var; ortak üst çubuk orada hiçbir koşulda görünmez */
+body:has(.vt-ufuk) > .sm-ust { display: none; }

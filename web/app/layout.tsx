@@ -1,40 +1,16 @@
 import type { ReactNode } from "react";
-import { Newsreader, Bodoni_Moda, Libre_Caslon_Display, Libre_Caslon_Text, Libre_Franklin } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import RegisterSW from "@/components/RegisterSW";
 import AltBilgi from "@/components/AltBilgi";
 import SiteUst from "@/components/SiteUst";
 import KasaBekcisi from "@/components/KasaBekcisi";
 import BogazGok from "@/components/BogazGok";
+import "./yazilar.css";
 import "./globals.css";
 import "./yeni-dil.css";
 import "./bogaz.css";
 
-// Newsreader artık yalnız gömme kutularında (/embed); site yazıları aşağıda.
-const yazi = Newsreader({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-yazi",
-  display: "swap",
-  preload: false,
-});
-
-// Bodoni: nowby. adı (berkaydogan.co kuralı: Bodoni yalnız uygulama adlarında).
-const baslik = Bodoni_Moda({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-baslik",
-  display: "swap",
-  preload: false,
-});
-
-// Boğaz (22 Ara 2026): berkaydogan.co ile aynı üç yazı; app/bogaz.css bağlar.
-const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: "500", variable: "--font-bodoni", display: "swap" });
-const manset = Libre_Caslon_Display({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-manset", display: "swap" });
-const metin = Libre_Caslon_Text({ subsets: ["latin", "latin-ext"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-metin", display: "swap" });
-const kunye = Libre_Franklin({ subsets: ["latin", "latin-ext"], weight: ["400", "600"], variable: "--font-etiket", display: "swap" });
+// Yazılar: app/yazilar.css + public/yazi (proje içinden; next/font/google yok, çünkü derlemede Google'a ulaşılamayınca yayın düşüyordu).
 
 export const metadata = {
   metadataBase: new URL("https://nowby.co"),
@@ -73,7 +49,7 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="tr" className={`${yazi.variable} ${baslik.variable} ${bodoni.variable} ${manset.variable} ${metin.variable} ${kunye.variable}`} suppressHydrationWarning>
+    <html lang="tr" suppressHydrationWarning>
       <head>
         {/* Tema seçimini boyamadan önce uygula (flaş olmasın). Dil de: html lang hep "tr"
             kalınca İngilizce metinde CSS uppercase "i"yi "İ" yapıyordu (PLAYİNG). */}

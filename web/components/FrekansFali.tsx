@@ -11,12 +11,12 @@ type Station = { slug: string; name: string; genre: string | null; accentColor: 
 
 /* Ruh hâlleri — korpus temalarına ve istasyon türlerine köprü. */
 const RUHLAR = [
-  { id: "kirik", ad: "kalbim kırık", emoji: "💔", temalar: ["ask", "karanlik"], turler: ["arabesk", "tsm"], renk: "#e5382c" },
-  { id: "baslangic", ad: "yeni bir başlangıç", emoji: "🌅", temalar: ["umut", "yikim"], turler: ["türkçe pop", "pop"], renk: "#e5382c" },
-  { id: "yalniz", ad: "yalnızım bu gece", emoji: "🌙", temalar: ["yalnizlik"], turler: ["caz", "nostalji"], renk: "#e5382c" },
-  { id: "yangin", ad: "içimde bir yangın", emoji: "🔥", temalar: ["yikim", "ozgurluk"], turler: ["rock", "metal"], renk: "#e5382c" },
-  { id: "ozlem", ad: "özledim", emoji: "🍂", temalar: ["zaman", "sehir"], turler: ["nostalji", "türkü"], renk: "#e5382c" },
-  { id: "sukunet", ad: "sükûnet arıyorum", emoji: "🕯", temalar: ["hayat", "sanat"], turler: ["klasik"], renk: "#e5382c" },
+  { id: "kirik", ad: "kalbim kırık", emoji: "💔", temalar: ["ask", "karanlik"], turler: ["arabesk", "tsm"], renk: "#3fb8c0" },
+  { id: "baslangic", ad: "yeni bir başlangıç", emoji: "🌅", temalar: ["umut", "yikim"], turler: ["türkçe pop", "pop"], renk: "#3fb8c0" },
+  { id: "yalniz", ad: "yalnızım bu gece", emoji: "🌙", temalar: ["yalnizlik"], turler: ["caz", "nostalji"], renk: "#3fb8c0" },
+  { id: "yangin", ad: "içimde bir yangın", emoji: "🔥", temalar: ["yikim", "ozgurluk"], turler: ["rock", "metal"], renk: "#3fb8c0" },
+  { id: "ozlem", ad: "özledim", emoji: "🍂", temalar: ["zaman", "sehir"], turler: ["nostalji", "türkü"], renk: "#3fb8c0" },
+  { id: "sukunet", ad: "sükûnet arıyorum", emoji: "🕯", temalar: ["hayat", "sanat"], turler: ["klasik"], renk: "#3fb8c0" },
 ] as const;
 type Ruh = (typeof RUHLAR)[number];
 
@@ -107,8 +107,8 @@ export default function FrekansFali() {
 
     // Zemin: mürekkep gecesi + ruh renginde kor
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#120a10");
-    g.addColorStop(1, "#0a0508");
+    g.addColorStop(0, "#123a63");
+    g.addColorStop(1, "#0b1a2e");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     const r1 = ctx.createRadialGradient(W / 2, H * 0.44, 60, W / 2, H * 0.44, 640);
@@ -122,41 +122,41 @@ export default function FrekansFali() {
     const h = new Date().getHours();
 
     // Üst: başlık + vakit
-    ctx.fillStyle = "#e9b9a4";
+    ctx.fillStyle = "#5cc7ce";
     ctx.font = `700 34px ${fMono}`;
     ctx.fillText("F R E K A N S   F A L I N", W / 2, 190);
-    ctx.fillStyle = "#8d6f63";
+    ctx.fillStyle = "#8ba6c1";
     ctx.font = `700 26px ${fMono}`;
     ctx.fillText(`${saat}  ·  ${vakit(h)}  ·  ${ruh.ad.toLocaleUpperCase("tr")}`, W / 2, 248);
 
     // Orta: dize
-    ctx.fillStyle = "#f0e4da";
+    ctx.fillStyle = "#eaf2f9";
     ctx.font = `italic 300 62px ${fRead}`;
     const satirlar = sardir(ctx, `"${soz.s}"`, W - 220);
     const bloklaBas = H * 0.42 - ((satirlar.length - 1) * 84) / 2;
     satirlar.forEach((s, i) => ctx.fillText(s, W / 2, bloklaBas + i * 84));
-    ctx.fillStyle = "#a08574";
+    ctx.fillStyle = "#a9bfd6";
     ctx.font = `italic 300 34px ${fRead}`;
     ctx.fillText(`— ${KITAP[soz.k]}, Berkay Doğan`, W / 2, bloklaBas + satirlar.length * 84 + 30);
 
     // Alt-orta: istasyon
-    ctx.fillStyle = "#e9b9a4";
+    ctx.fillStyle = "#5cc7ce";
     ctx.font = `700 27px ${fMono}`;
     ctx.fillText("S A N A   D Ü Ş E N   F R E K A N S", W / 2, H - 500);
-    ctx.fillStyle = "#f5ece4";
+    ctx.fillStyle = "#eaf2f9";
     ctx.font = `700 58px ${fBrand}`;
     ctx.fillText(istasyon.name, W / 2, H - 420);
     if (istasyon.genre) {
-      ctx.fillStyle = "#8d6f63";
+      ctx.fillStyle = "#8ba6c1";
       ctx.font = `700 26px ${fMono}`;
       ctx.fillText(istasyon.genre.toLocaleUpperCase("tr"), W / 2, H - 368);
     }
 
     // Alt: marka
-    ctx.fillStyle = "#f5ece4";
+    ctx.fillStyle = "#eaf2f9";
     ctx.font = `700 64px ${fBrand}`;
     ctx.fillText("nowby.", W / 2, H - 210);
-    ctx.fillStyle = "#e9b9a4";
+    ctx.fillStyle = "#5cc7ce";
     ctx.font = `700 28px ${fMono}`;
     ctx.fillText("n o w b y . c o / f a l", W / 2, H - 150);
 

@@ -157,20 +157,20 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
   }
 
   return (
-    <div ref={kokRef} className="relative flex h-screen flex-col overflow-hidden" style={{ background: "#050308" }}>
+    <div ref={kokRef} className="relative flex h-screen flex-col overflow-hidden" style={{ background: "#07121f" }}>
       {!embed && (
         <header className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 px-6 py-4">
           <h1 className="sr-only">nowby. canlı harita</h1>
-          <Link href="/" className="brand text-xl font-bold tracking-tight" style={{ color: "#f2e6da" }}>
-            nowby. <span style={{ color: "#8d6f63" }}>· canlı harita</span>
+          <Link href="/" className="brand text-xl font-bold tracking-tight" style={{ color: "#eaf2f9" }}>
+            nowby. <span style={{ color: "#a9bfd6" }}>· canlı harita</span>
           </Link>
-          <span className="mono flex items-center gap-4 text-[11px] uppercase tracking-[0.18em]" style={{ color: "#b0938a" }}>
+          <span className="mono flex items-center gap-4 text-[11px] uppercase tracking-[0.18em]" style={{ color: "#a9bfd6" }}>
             {calan && (
               <span className="flex items-center gap-2">
                 <Link
                   href={`/radyo/${calan.slug}`}
                   className="press flex items-center gap-2 rounded-full border px-3.5 py-1.5 normal-case tracking-normal"
-                  style={{ borderColor: "#43201a", color: "#f2e6da", fontWeight: 700 }}
+                  style={{ borderColor: "#2c4159", color: "#eaf2f9", fontWeight: 700 }}
                 >
                   {bayrakEmoji(calan.ulke)} {calan.name} →
                 </Link>
@@ -179,7 +179,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                   aria-label="favorilere ekle"
                   title={favlar.has(calan.slug) ? "favoriden çıkar" : "favorilere ekle"}
                   className="press flex items-center rounded-full border px-2.5 py-1.5"
-                  style={{ borderColor: "#43201a", color: favlar.has(calan.slug) ? "#ffcf4d" : "#e9b9a4" }}
+                  style={{ borderColor: "#2c4159", color: favlar.has(calan.slug) ? "#5cc7ce" : "#eaf2f9" }}
                 >
                   <Ikon ad="yildiz" dolu={favlar.has(calan.slug)} />
                 </button>
@@ -188,7 +188,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                   aria-label="şarkıyı kaydet"
                   title="şarkıyı kaydet"
                   className="press flex items-center gap-1 rounded-full border px-2.5 py-1.5 normal-case tracking-normal"
-                  style={{ borderColor: "#43201a", color: "#e9b9a4" }}
+                  style={{ borderColor: "#2c4159", color: "#eaf2f9" }}
                 >
                   {yakalandi ? "✓" : <Ikon ad="yakala" />}
                 </button>
@@ -202,7 +202,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
               <span className="live-dot inline-block h-2 w-2 rounded-full" style={{ background: "#e5382c" }} />
               canlı
             </span>
-            <button onClick={tamEkran} className="press rounded-full border px-3 py-1" style={{ borderColor: "#43201a", color: "#e9b9a4" }}>
+            <button onClick={tamEkran} className="press rounded-full border px-3 py-1" style={{ borderColor: "#2c4159", color: "#eaf2f9" }}>
               ⛶ tam ekran
             </button>
           </span>
@@ -226,7 +226,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
         {/* Dünya — gerçek kıtalar, görünür ülke sınırları */}
         <g>
           {DUNYA_YOLLARI.map((d, i) => (
-            <path key={i} d={d} fill="#180d13" stroke="#311a20" strokeWidth={0.7} />
+            <path key={i} d={d} fill="#10253d" stroke="#1f3a57" strokeWidth={0.7} />
           ))}
         </g>
 
@@ -236,7 +236,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
 
         {/* İstasyon ışıkları — dokun, radyo seçilsin */}
         {noktalar.map((n) => {
-          const renk = "#e5382c";
+          const renk = "#5cc7ce";
           const canliMi = !!(n.nowPlaying && (n.nowPlaying.artist || n.nowPlaying.title));
           const taze = !!tazeler[n.id];
           const buCaliyor = calan?.slug === n.slug;
@@ -258,12 +258,12 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
 
       {/* Akış şeridi — satıra dokun, o radyo seçilsin */}
       <div className="relative z-10 px-6 pb-5" style={{ minHeight: 120 }}>
-        <p className="mono mb-2 text-[10px] uppercase tracking-[0.25em]" style={{ color: "#7a5c52" }}>
+        <p className="mono mb-2 text-[10px] uppercase tracking-[0.25em]" style={{ color: "#8ba6c1" }}>
           şu an değişti — dokun, seç
         </p>
         <ul className="flex flex-col gap-1">
           {akis.length === 0 && (
-            <li className="text-sm" style={{ color: "#8d6f63" }}>dünya dönüyor, ilk şarkı değişimi bekleniyor…</li>
+            <li className="text-sm" style={{ color: "#a9bfd6" }}>dünya dönüyor, ilk şarkı değişimi bekleniyor…</li>
           )}
           {akis.map((a) => {
             const buCaliyor = calan?.slug === a.slug;
@@ -272,10 +272,10 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                 <button
                   onClick={() => cal(a.slug, a.name, a.ulke)}
                   className="press max-w-full truncate text-left hover:underline"
-                  style={{ color: buCaliyor ? "#ff9b76" : "#e8d3c8" }}
+                  style={{ color: buCaliyor ? "#5cc7ce" : "#c9d9e8" }}
                 >
                   {buCaliyor ? "●" : "○"} {bayrakEmoji(a.ulke)}{" "}
-                  <span style={{ color: buCaliyor ? "#ff9b76" : "#f2e6da" }}>{a.metin}</span>
+                  <span style={{ color: buCaliyor ? "#5cc7ce" : "#eaf2f9" }}>{a.metin}</span>
                 </button>
               </li>
             );

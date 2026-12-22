@@ -340,7 +340,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           <div className="radyo-calan">
             <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} />
           </div>
-          <StationPlayer slug={slug} name={s.name} accent="#e5382c" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} />
+          <StationPlayer slug={slug} name={s.name} accent="#3fb8c0" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} />
           <div className="radyo-yanlis"><YanlisSarki slug={slug} /></div>
         </section>
 
@@ -355,7 +355,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
         )}
 
         {/* Defter — birinci sınıf: oynatıcının hemen altında, göz önünde */}
-        <Notlar slug={slug} accent="#e5382c" />
+        <Notlar slug={slug} accent="var(--glow)" />
 
         {/* 📻 İstasyon rozeti — radyonun haftalık karnesi (radyolar kendi hesaplarında paylaşsın) */}
         {/* Şarkı bilgisini ayrı yayınlamayan radyoda sayım yanıltır ("2 farklı şarkı"): karne çıkmaz. */}

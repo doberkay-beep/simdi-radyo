@@ -7,22 +7,12 @@
 import { useDil } from "@/lib/i18n";
 import { APP_STORE, MS_STORE } from "@/lib/magaza";
 
-function readableOn(hex: string): string {
-  const h = hex.replace("#", "");
-  if (h.length < 6) return "#ffffff";
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#0a0a0b" : "#ffffff";
-}
 
 /** Tek düğme + altında küçük Windows bağlantısı. `kisa`: yalnız düğme (dar yerler için). */
 export default function UygulamadaDinle({
-  accent = "#e5382c",
   kisa = false,
   className = "",
 }: {
-  accent?: string;
   kisa?: boolean;
   className?: string;
 }) {
@@ -35,7 +25,7 @@ export default function UygulamadaDinle({
         target="_blank"
         rel="noopener"
         className="press inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold"
-        style={{ background: accent, color: readableOn(accent) }}
+        style={{ background: "var(--fg)", color: "var(--bg)" }}
       >
         {en ? "Listen in the app" : "Uygulamada dinle"}
       </a>
@@ -57,6 +47,8 @@ export function UygulamadaDinleKart({ baslik, metin }: { baslik?: string; metin?
   const en = dil === "en";
   return (
     <div className="mx-auto max-w-md px-6 py-16 text-center">
+      {/* Yalnız tarayıcı sekmesinde çizilir; Boğaz görünümünü açar. Windows uygulaması bu kartı görmez. */}
+      <div className="bogaz-gok" aria-hidden />
       <p className="brand text-3xl font-bold tracking-tight">
         nowby<span style={{ color: "#e5382c" }}>.</span>
       </p>
@@ -75,7 +67,7 @@ export function UygulamadaDinleKart({ baslik, metin }: { baslik?: string; metin?
           target="_blank"
           rel="noopener"
           className="press inline-flex items-center rounded-full px-6 py-3 text-base font-semibold"
-          style={{ background: "#e5382c", color: "#ffffff" }}
+          style={{ background: "var(--fg)", color: "var(--bg)" }}
         >
           App Store: iPhone, iPad, Mac, Apple TV
         </a>

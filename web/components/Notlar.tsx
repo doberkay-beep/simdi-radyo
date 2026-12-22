@@ -120,7 +120,7 @@ export default function Notlar({ slug, accent }: { slug: string; accent: string 
           type="submit"
           disabled={durum === "gonderiliyor" || metin.trim().length < 2}
           className="dial press shrink-0 rounded-xl px-5 text-sm uppercase tracking-[0.06em] disabled:opacity-50"
-          style={{ background: accent, color: "#0a0a0b", fontWeight: 500 }}
+          style={{ background: accent, color: "var(--bg)", fontWeight: 500 }}
         >
           {t("defter.birak")}
         </button>

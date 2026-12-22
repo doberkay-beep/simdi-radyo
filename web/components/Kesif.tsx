@@ -28,10 +28,10 @@ function readableOn(hex: string): string {
 
 // Ruh hali → hangi türler. Kullanıcının dilediği "havaya göre" keşif.
 const RUHLAR: { key: string; ad: string; alt: string; turler: string[]; accent: string }[] = [
-  { key: "sakin", ad: "sakin", alt: "yavaşla, derin bir nefes", turler: ["klasik", "caz", "tsm"], accent: "#e5382c" },
-  { key: "enerjik", ad: "enerjik", alt: "sesi aç, hızlan", turler: ["rock", "elektronik", "pop", "metal"], accent: "#e5382c" },
-  { key: "hüzünlü", ad: "hüzünlü", alt: "biraz dert, biraz şehir", turler: ["arabesk", "türkü", "nostalji", "tsm"], accent: "#e5382c" },
-  { key: "odak", ad: "odak", alt: "çalış, oku, dal", turler: ["klasik", "elektronik", "caz"], accent: "#e5382c" },
+  { key: "sakin", ad: "sakin", alt: "yavaşla, derin bir nefes", turler: ["klasik", "caz", "tsm"], accent: "var(--glow)" },
+  { key: "enerjik", ad: "enerjik", alt: "sesi aç, hızlan", turler: ["rock", "elektronik", "pop", "metal"], accent: "var(--glow)" },
+  { key: "hüzünlü", ad: "hüzünlü", alt: "biraz dert, biraz şehir", turler: ["arabesk", "türkü", "nostalji", "tsm"], accent: "var(--glow)" },
+  { key: "odak", ad: "odak", alt: "çalış, oku, dal", turler: ["klasik", "elektronik", "caz"], accent: "var(--glow)" },
 ];
 
 // Bir türü Türkçe okunur başlığa çevir (görsel için).

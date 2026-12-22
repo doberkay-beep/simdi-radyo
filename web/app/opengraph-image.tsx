@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { GOK } from "@/lib/kart-ortak";
 
 // Paylaşım görseli (WhatsApp/X/iMessage önizlemesi): film başlığı gibi, tek kelime.
 export const alt = "nowby. — radyoda şu an ne çalıyor";
@@ -23,15 +24,16 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          background: "#0a0a0a",
-          color: "#f5f3ef",
+          backgroundColor: "#0b1a2e",
+          backgroundImage: GOK,
+          color: "#eaf2f9",
           fontFamily: "Baslik",
         }}
       >
         <div style={{ display: "flex", fontSize: 220, lineHeight: 1, letterSpacing: -6 }}>
           nowby<span style={{ color: "#e5382c" }}>.</span>
         </div>
-        <div style={{ display: "flex", fontFamily: "Yazi", fontSize: 44, color: "#9b9a96", marginTop: 58 }}>
+        <div style={{ display: "flex", fontFamily: "Yazi", fontSize: 44, color: "#c9d9e8", marginTop: 58 }}>
           Radyoda şu an ne çalıyor?
         </div>
       </div>

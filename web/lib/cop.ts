@@ -1,6 +1,16 @@
 // Çöp metadata süzgeci — bazı istasyonlar parça yerine URL, reklam ya da
 // ham XML/HTML döndürür; bunlar hiçbir yüzeyde "çalan parça" olarak basılmaz.
 // 22 Ara 2026: e-posta geçen kayıt hiç gösterilmez (yayın kesilince "offline - contact ad@site" gönderen radyo var).
+const EPOSTA = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
+/** Kayıtta e-posta adresi geçiyor mu? Geçiyorsa arşivde ve karnede de gösterilmez (veritabanına dokunulmaz). */
+export function epostali(...t: (string | null | undefined)[]): boolean {
+  return t.some((x) => !!x && EPOSTA.test(x));
+}
+/** istasyon_ozet sonucu: "en sevdiği şarkı" yayın dolgusuysa boş kalır. */
+export function karneSuz<T extends { sarki: { artist: string; title: string } | null }>(o: T | null): T | null {
+  return o?.sarki && !gercekParca(o.sarki) ? { ...o, sarki: null } : o;
+}
+
 export const COP_PARCA = /[^\s@]+@[^\s@]+\.[a-z]{2,}|use http|www\.|https?:|\.com|\.net\b|^\s*<|<\?xml|<[a-z!/][^>]*>|now playing info|(^|[^a-zçğıöşü])j[iı]ngles?\b(?!\s*(bell|all the way))|\breklam(lar)?\b|(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
 
 // Listelerde yayın dolgusu şarkı gibi görünmesin. Kayıtlara dokunmaz, yalnız gösterimi süzer.

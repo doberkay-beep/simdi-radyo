@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
+    { url: `${BASE}/2026`, changeFrequency: "yearly", priority: 0.9 },
     { url: `${BASE}/rekorlar`, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/tesadufler`, changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE}/10-kasim`, changeFrequency: "yearly", priority: 0.5 },

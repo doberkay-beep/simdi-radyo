@@ -1,0 +1,130 @@
+{
+ "son": "2026-12-21",
+ "gunSayisi": 82,
+ "turkiye": [
+  {
+   "sanatci": "Hadise",
+   "sarki": "Ara Beni"
+  },
+  {
+   "sanatci": "Bora Duran",
+   "sarki": "Döndüm"
+  },
+  {
+   "sanatci": "Elif Buse Doğan",
+   "sarki": "Yangın Yeri"
+  },
+  {
+   "sanatci": "Manifest",
+   "sarki": "Hileli"
+  },
+  {
+   "sanatci": "Zeynep Bastık",
+   "sarki": "Kör Sevdam"
+  },
+  {
+   "sanatci": "Derya Uluğ",
+   "sarki": "Şımarık"
+  },
+  {
+   "sanatci": "Dolu Kadehi Ters Tut",
+   "sarki": "Dilerim Ki"
+  },
+  {
+   "sanatci": "Mela Bedel",
+   "sarki": "İki Tas Çorba"
+  },
+  {
+   "sanatci": "Zeynep Bastık",
+   "sarki": "Lan"
+  },
+  {
+   "sanatci": "BLOK3",
+   "sarki": "Sebebi Yar"
+  }
+ ],
+ "dunya": [
+  {
+   "sanatci": "Teddy Swims",
+   "sarki": "Mr. Know It All"
+  },
+  {
+   "sanatci": "Taylor Swift",
+   "sarki": "The Fate of Ophelia"
+  },
+  {
+   "sanatci": "Alex Warren",
+   "sarki": "Fever Dream"
+  },
+  {
+   "sanatci": "Shakira ve Burna Boy",
+   "sarki": "Dai Dai"
+  },
+  {
+   "sanatci": "Bruno Mars",
+   "sarki": "I Just Might"
+  },
+  {
+   "sanatci": "Toto",
+   "sarki": "Africa"
+  },
+  {
+   "sanatci": "Survivor",
+   "sarki": "Eye of the Tiger"
+  },
+  {
+   "sanatci": "Alex Warren",
+   "sarki": "Ordinary"
+  },
+  {
+   "sanatci": "Taylor Swift",
+   "sarki": "Patient Zero"
+  },
+  {
+   "sanatci": "Olivia Dean",
+   "sarki": "So Easy (To Fall in Love)"
+  }
+ ],
+ "birinciGun": 59,
+ "ulkeSayisi": 30,
+ "ulkeler": [
+  {
+   "sanatci": "Dire Straits",
+   "sarki": "Money for Nothing"
+  },
+  {
+   "sanatci": "Dire Straits",
+   "sarki": "Walk of Life"
+  },
+  {
+   "sanatci": "Cyndi Lauper",
+   "sarki": "Time After Time"
+  },
+  {
+   "sanatci": "Bryan Adams",
+   "sarki": "Heaven"
+  },
+  {
+   "sanatci": "Phil Collins",
+   "sarki": "Another Day in Paradise"
+  },
+  {
+   "sanatci": "U2",
+   "sarki": "I Still Haven't Found What I'm Looking For"
+  }
+ ],
+ "gece": [
+  {
+   "sanatci": "Zerrin Özer",
+   "sarki": "Son Mektup"
+  },
+  {
+   "sanatci": "Levent Yüksel",
+   "sarki": "Bu Gece Son"
+  },
+  {
+   "sanatci": "Ümit Besen",
+   "sarki": "Nikâh Masası"
+  }
+ ]
+}

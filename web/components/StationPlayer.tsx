@@ -83,7 +83,7 @@ export default function StationPlayer({
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
       {izinli ? (
-        <UygulamadaDinle accent={accent} />
+        <UygulamadaDinle />
       ) : resmiSite ? (
         <a
           href={resmiSite}

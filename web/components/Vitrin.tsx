@@ -11,6 +11,7 @@ import { BolumMenusu } from "@/components/SiteUst";
 import { useDil } from "@/lib/i18n";
 import DilToggle from "@/components/DilToggle";
 import ThemeToggle from "@/components/ThemeToggle";
+import SuAn, { type SuAnSatir } from "@/components/SuAn";
 
 const APP_STORE = "https://apps.apple.com/app/id6825787056";
 const MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
@@ -64,12 +65,14 @@ function yilbasiMevsimi(t = new Date()) {
   return ay === 11 || ay === 0 || (ay === 10 && gun >= 15);
 }
 
-export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
+export default function Vitrin({ ulkeSayi, suAn }: { ulkeSayi: number; suAn: SuAnSatir[] }) {
   const { dil } = useDil();
   const en = dil === "en";
 
   return (
     <main className="vt">
+      {/* Gök: açılış (berkaydogan.co ana sayfasıyla aynı kurgu); aşağıdaki sayfa onun üstüne biner. */}
+      <div className="vt-ufuk">
       <div className="vt-kap">
         <header className="vt-ust">
           <Link href="/" className="vt-logo" aria-label="nowby.">
@@ -87,7 +90,8 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
 
         {/* AÇILIŞ */}
         <section className="vt-acilis">
-          <h1>{en ? "What is playing on the radio right now?" : "Radyoda şu an ne çalıyor?"}</h1>
+          <div>
+          <h1>{en ? "What is playing on the radio right now?" : "Radyoda şu\u00a0an ne\u00a0çalıyor?"}</h1>
           <p className="vt-giris">
             {en
               ? "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Windows and Android; free, no ads, no account."
@@ -96,12 +100,13 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
           <div className="vt-dugmeler">
             <a className="vt-dugme dolu" href={APP_STORE}>
               {en ? "Download on the App Store" : "App Store'dan indir"}
+              <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </a>
             <a className="vt-dugme bos" href={MS_STORE}>
-              {en ? "Get it on the Microsoft Store" : "Microsoft Store'dan indir"}
+              Microsoft Store
             </a>
             <a className="vt-dugme bos" href={PLAY_STORE}>
-              {en ? "Get it on Google Play" : "Google Play'den indir"}
+              Google Play
             </a>
           </div>
           {yilbasiMevsimi() && (
@@ -111,11 +116,16 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
               <i>{en ? "What was playing at midnight?" : "Gece yarısı ne çalıyordu?"}</i> →
             </Link>
           )}
+          </div>
+          <SuAn ilk={suAn} en={en} />
         </section>
+      </div>
+      </div>
 
+      <div className="vt-yaprak">
+      <div className="vt-kap">
         {/* 01 · HER EKRANDA */}
         <section className="vt-bolum" id="uygulamalar">
-          <div className="vt-etiket">{en ? "Apps" : "Uygulamalar"}</div>
           <h2>
             {en ? "The same frequency, " : "Her ekranda "}
             <i>{en ? "on every screen." : "aynı frekans."}</i>
@@ -151,7 +161,6 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
 
         {/* ARABADA — CarPlay (19 Kas 2026: iOS 1.0.3 ile App Store'da) */}
         <section className="vt-bolum vt-araba">
-          <div className="vt-etiket">{en ? "In the car" : "Arabada"}</div>
           <h2>
             {en ? "The same frequency, " : "Yol boyunca "}
             <i>{en ? "all the way." : "aynı frekans."}</i>
@@ -171,7 +180,6 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
 
         {/* 02 · YALNIZ UYGULAMADA */}
         <section className="vt-bolum">
-          <div className="vt-etiket">{en ? "More in the app" : "Uygulamada fazlası var"}</div>
           <h2>
             {en ? "What the website " : "Sitede olmayan "}
             <i>{en ? "does not have." : "şeyler."}</i>
@@ -184,7 +192,6 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
           <div className="vt-ozellikler">
             {OZELLIKLER.map((o, i) => (
               <div className="vt-oz" key={o.yer + i}>
-                <span className="no">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{(en ? o.en : o.tr)[0]}</h3>
                 <p>{(en ? o.en : o.tr)[1]}</p>
                 <div className="yer">{o.yer}</div>
@@ -196,7 +203,6 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
         {/* 03 · RADYOLAR İÇİN */}
         <section className="vt-bolum vt-radyolar">
           <div>
-            <div className="vt-etiket">{en ? "For stations" : "Radyolar için"}</div>
             <h2>{en ? "Are you a station?" : "Bir radyo musunuz?"}</h2>
             <p className="vt-giris">
               {en
@@ -218,24 +224,25 @@ export default function Vitrin({ ulkeSayi }: { ulkeSayi: number }) {
                 <b>{en ? "Be in the apps" : "Uygulamada yer alın"}</b>
                 <span>{en ? "Give permission in a one-line email; you are added the same day." : "Tek satırlık bir e-postayla izin verin; aynı gün eklenir."}</span>
               </div>
-              <em>→</em>
+              <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </a>
             <Link href="/rozet">
               <div>
                 <b>{en ? "Badge and now-playing box" : "Rozet ve şu an çalan kutusu"}</b>
                 <span>{en ? "Put them on your own website." : "Kendi sitenize koyun: rozet ve radyonuzda o an çalan şarkı."}</span>
               </div>
-              <em>→</em>
+              <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </Link>
             <a href={KALDIR_MAIL}>
               <div>
                 <b>{en ? "Removal request" : "Kaldırılma isteği"}</b>
                 <span>{en ? "If you would rather not be listed, write to us; we remove it the same day." : "Listede olmak istemiyorsanız yazın; aynı gün kaldırırız."}</span>
               </div>
-              <em>→</em>
+              <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </a>
           </div>
         </section>
+      </div>
       </div>
     </main>
   );

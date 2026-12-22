@@ -17,9 +17,11 @@ export function boyutAl(req: Request): Boyut {
 }
 
 export const RENK = {
-  zemin1: "#0a0a0a", zemin2: "#0a0a0a", kor: "#e5382c", sicak: "#e5382c",
-  metin: "#f5f3ef", soluk: "#9b9a96", cizgi: "#2a2a2a",
+  zemin1: "#0b1a2e", zemin2: "#0b1a2e", kor: "#5cc7ce", sicak: "#5cc7ce",
+  metin: "#eaf2f9", soluk: "#a9bfd6", cizgi: "#24384f",
 };
+
+export const GOK = "linear-gradient(180deg, #06101c 0%, #0b1a2e 45%, #153d66 84%, #1c5673 100%)";
 
 export const kes = (t: string, n: number) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
 
@@ -42,5 +44,6 @@ export const STORY_DOLGU = "250px 90px 420px";
 export const KART_ONBELLEK = { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" };
 
 export function zemin(_og: boolean) {
-  return { backgroundColor: RENK.zemin2 };
+  // Boğaz göğü: üstte lacivert, altta mavi (berkaydogan.co açılışı).
+  return { backgroundColor: RENK.zemin2, backgroundImage: GOK };
 }

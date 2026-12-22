@@ -126,7 +126,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: buyuk ? 28 : 18 }}>
             <div style={{ display: "flex", fontFamily: "Baslik", fontSize: buyuk ? 44 : 36 }}>
-              nowby<span style={{ color: RENK.kor }}>.</span>
+              nowby<span style={{ color: "#e5382c" }}>.</span>
             </div>
             <div style={{ display: "flex", fontSize: buyuk ? 32 : 28, color: RENK.soluk }}>nowby.co</div>
           </div>

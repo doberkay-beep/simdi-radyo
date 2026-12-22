@@ -66,7 +66,7 @@ export default async function RozetPage() {
         <p className="dize mb-3 text-lg">radyon nerede çalıyorsa, orada görünsün.</p>
         <div className="read text-[17px] leading-relaxed" style={{ color: "var(--fg)" }}>
           <p>
-            Favori radyonun <strong>şu an ne çaldığını</strong> gösteren canlı bir rozet. Tek satır kodla
+            Favori radyonun <strong>şu an ne çaldığını</strong>{" "}gösteren canlı bir rozet. Tek satır kodla
             sitene, blog&apos;una ya da kişisel sayfana koyarsın; kendi kendine güncellenir. Ücretsiz.
             İstasyonunu seç, önizle, kodu kopyala.
           </p>

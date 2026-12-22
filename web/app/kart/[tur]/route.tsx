@@ -12,7 +12,7 @@ type Tur = (typeof TURLER)[number];
 
 // Marka işareti: sinyal çubukları.
 function Sinyal({ olcek = 1 }: { olcek?: number }) {
-  const boy = [30, 42, 56, 38, 48], renk = ["#e5382c", "#f5f3ef", "#f5f3ef", "#f5f3ef", "#f5f3ef"];
+  const boy = [30, 42, 56, 38, 48], renk = ["#5cc7ce", "#eaf2f9", "#eaf2f9", "#eaf2f9", "#eaf2f9"];
   return (
     <div style={{ display: "flex", alignItems: "flex-end", height: 56 * olcek }}>
       {boy.map((h, i) => (

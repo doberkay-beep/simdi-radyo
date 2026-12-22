@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { GOK } from "@/lib/kart-ortak";
 import { ULKELER, ULKE_SLUG_EN, bayrakEmoji, ulkeIstasyonSluglari } from "@/lib/ulkeler";
 
 // Country share card (EN) — flag + title + station count.
@@ -18,25 +19,25 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
       <div
         style={{
           height: "100%", width: "100%", display: "flex", flexDirection: "column",
-          justifyContent: "space-between", background: "#050505", color: "#fafafa",
+          justifyContent: "space-between", backgroundColor: "#0b1a2e", color: "#eaf2f9",
           padding: "64px 80px", fontFamily: "sans-serif",
-          backgroundImage: "radial-gradient(110% 60% at 50% -14%, rgba(255,255,255,0.09), transparent 60%)",
+          backgroundImage: GOK,
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>nowby.</div>
-          <div style={{ display: "flex", fontSize: 24, color: "#8f8f96" }}>nowby.co</div>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>nowby<span style={{ color: "#e5382c" }}>.</span></div>
+          <div style={{ display: "flex", fontSize: 24, color: "#c9d9e8" }}>nowby.co</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", fontSize: 120, lineHeight: 1 }}>{kod ? bayrakEmoji(kod) : ""}</div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 800, letterSpacing: -3, lineHeight: 1.05 }}>{baslik}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#8f8f96" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#c9d9e8" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: "#e5382c" }} />
             {adet > 0 ? `${adet} stations · live · now playing` : "live · now playing"}
           </div>
-          <div style={{ display: "flex", color: "#fafafa" }}>listen →</div>
+          <div style={{ display: "flex", color: "#eaf2f9" }}>listen →</div>
         </div>
       </div>
     ),

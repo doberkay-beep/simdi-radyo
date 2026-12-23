@@ -827,7 +827,7 @@
  {
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "city": "İstanbul",
   "frequency": "95.4",
   "homepage": "https://www.slowturk.com.tr",
@@ -992,7 +992,7 @@
  {
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "city": null,
   "frequency": null,
   "homepage": null,
@@ -1187,7 +1187,7 @@
  {
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "city": null,
   "frequency": null,
   "homepage": null,
@@ -3820,7 +3820,7 @@
   "band": "int",
   "genre": "pop",
   "metadata_quality": "none",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 626,
   "country": "kr"
  },
@@ -4465,7 +4465,7 @@
   "band": "int",
   "genre": "rock",
   "metadata_quality": "none",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 961,
   "country": "de"
  },
@@ -4480,7 +4480,7 @@
   "band": "int",
   "genre": "pop",
   "metadata_quality": "none",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 971,
   "country": "cn"
  },
@@ -7000,7 +7000,7 @@
   "band": "tr",
   "genre": "pop",
   "metadata_quality": "unknown",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 21,
   "country": "tr"
  },
@@ -7195,7 +7195,7 @@
   "band": "tr",
   "genre": "elektronik",
   "metadata_quality": "unknown",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 549,
   "country": "tr"
  },
@@ -7659,7 +7659,7 @@
   "accent_color": "#7d6bb0",
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": true,
+  "is_active": false,
   "sort_order": 7003,
   "genre": "türkçe pop",
   "country": "tr"

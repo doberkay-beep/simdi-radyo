@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import MagazaSayaci from "@/components/MagazaSayaci";
 import RegisterSW from "@/components/RegisterSW";
 import AltBilgi from "@/components/AltBilgi";
 import SiteUst from "@/components/SiteUst";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="grain" aria-hidden />
         <RegisterSW />
         <KasaBekcisi />
+        <MagazaSayaci />
         <Analytics />
       </body>
     </html>

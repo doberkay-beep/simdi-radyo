@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { unstable_cache } from "next/cache";
 import { getSupabase } from "@/lib/supabase";
+import UygulamadaDinle from "@/components/UygulamadaDinle";
 import StationPlayer from "@/components/StationPlayer";
 import { APP_STORE } from "@/lib/magaza";
 import CanliParca from "@/components/CanliParca";
@@ -18,6 +19,9 @@ import { dilSunucu } from "@/lib/dil-sunucu";
 import { ceviri, turAdi } from "@/lib/i18n-core";
 import { turSlug } from "@/lib/turler";
 import { parcaSlug } from "@/lib/parca";
+import { sarkiliRadyolar } from "@/lib/sarki-verisi";
+import { GUN_LISTESI, gunListesi } from "@/lib/gun-listesi";
+import GunListesi from "@/components/GunListesi";
 
 // Her istasyona kendi SEO sayfası ("X Radyo canlı dinle"). 4 Ara 2026: sayfada ses çalınmaz,
 // "Uygulamada dinle" düğmesi uygulamalara götürür (StationPlayer).
@@ -34,6 +38,7 @@ function readableOn(hex: string): string {
 }
 
 type Station = {
+  id: number;
   app_izinli?: boolean | null;
   slug: string;
   name: string;
@@ -51,7 +56,7 @@ async function getStation(slug: string): Promise<Station | null> {
     const supa = getSupabase();
     const { data } = await supa
       .from("stations")
-      .select("slug, name, city, frequency, accent_color, genre, homepage, meta_gizli, logo_url, app_izinli")
+      .select("id, slug, name, city, frequency, accent_color, genre, homepage, meta_gizli, logo_url, app_izinli")
       .eq("slug", slug)
       .eq("is_active", true)
       .maybeSingle();
@@ -183,6 +188,13 @@ async function getNowPlaying(slug: string) {
   }
 }
 
+/** Bu sayfada gösterecek şarkı var mı? Radyo listeyi gizletmişse de yok sayılır. Okunamazsa "var" kabul edilir. */
+async function sarkiVar(s: Station): Promise<boolean> {
+  if (s.meta_gizli === true) return false;
+  const l = await sarkiliRadyolar();
+  return !l || l.has(s.id);
+}
+
 function trackText(np: { artist: string | null; title: string | null; raw_title: string | null } | null): string | null {
   if (!np) return null;
   const a = np.artist?.trim() || null;
@@ -211,7 +223,20 @@ export async function generateMetadata({
   // 17 Ara 2026: arama açıklamasında anlık şarkı adı yok. Yayın akışından gelen ham başlıklar
   // ("…-lyrics (BULMP3.NET)" gibi) arama sonucuna düşüyordu; Google zaten eski hâlini gösterir.
   // Şarkı sayfanın kendisinde canlı kalır.
-  const desc = en
+  // 23 Ara 2026: şarkı bilgisi olmayan sayfa "çalan şarkı" vaat etmez; uygulamada da yoksa dizine girmez.
+  // Dört radyoda saatli bugün/dün listesi var. Kanıt (Google otomatik tamamlama, 23 Ara): "show radyo bugün çalan
+  // şarkılar", "joy türk te bugün çalan şarkılar", "radyo viva bugün çalan şarkılar", "max fm de bugün çalan şarkılar".
+  const sarkili = await sarkiVar(s);
+  const gunlu = GUN_LISTESI.includes(slug);
+  const desc = !sarkili
+    ? en
+      ? izinli ? `Listen to ${s.name}${yer} live in the nowby. app.` : `${s.name}${yer}: station details and official site.`
+      : izinli ? `${s.name}${yer} nowby. uygulamasında canlı dinle.` : `${s.name}${yer}: radyo bilgileri ve resmî sitesi.`
+    : gunlu
+    ? en
+      ? `Songs played on ${s.name}${yer} today and yesterday, with times. Listen live in the nowby. app.`
+      : `${s.name}${yer} bugün ve dün çalan şarkılar, saat saat. Uygulamada canlı dinle.`
+    : en
     ? izinli
       ? `Listen to ${s.name}${yer} live in the nowby. app — see what's playing right now.`
       : `${s.name}${yer}: what's playing now, frequency, recent plays and most played artists.`
@@ -219,7 +244,16 @@ export async function generateMetadata({
       ? `${s.name}${yer} nowby. uygulamasında canlı dinle, şu an çalan şarkıyı gör.`
       : `${s.name}${yer}: şu an çalan şarkı, frekans, son çalanlar ve en çok çalan sanatçılar.`;
   return {
-    title: en
+    ...(!sarkili && !izinli ? { robots: { index: false, follow: true } } : {}),
+    title: !sarkili
+      ? izinli
+        ? en ? `${s.name} Live | nowby.` : `${s.name} Canlı Dinle | nowby.`
+        : `${s.name} | nowby.`
+      : gunlu
+      ? en
+        ? `${s.name} — Songs Played Today and Yesterday | nowby.`
+        : `${s.name} Bugün Çalan Şarkılar, Canlı Dinle | nowby.`
+      : en
       ? izinli
         ? `${s.name} Live — What's Playing Now | nowby.`
         : s.frequency
@@ -233,7 +267,7 @@ export async function generateMetadata({
     description: desc,
     alternates: { canonical: `/radyo/${slug}` },
     openGraph: {
-      title: izinli ? (en ? `${s.name} — listen live` : `${s.name} — canlı dinle`) : (en ? `${s.name} — what's playing now` : `${s.name} — şu an çalan`),
+      title: izinli ? (en ? `${s.name} — listen live` : `${s.name} — canlı dinle`) : sarkili ? (en ? `${s.name} — what's playing now` : `${s.name} — şu an çalan`) : s.name,
       description: desc,
       type: "music.radio_station",
       images: [{ url: `/api/kart/${slug}`, width: 1200, height: 630, alt: `${s.name} — şimdi çalıyor` }],
@@ -246,7 +280,7 @@ export async function generateMetadata({
 
 // Sayfa dil çerezi okuduğu için dinamik (her ziyarette çalışır). Ağır sorgular
 // bu yüzden veri katmanında önbelleklenir (7 Eki 2026 Disk IO kesintisi).
-const getStationC = unstable_cache(getStation, ["radyo-istasyon"], { revalidate: 600 });
+const getStationC = unstable_cache(getStation, ["radyo-istasyon-2"], { revalidate: 600 });
 const getNowPlayingC = unstable_cache(getNowPlaying, ["radyo-calan"], { revalidate: 30 });
 const getSimilarC = unstable_cache(getSimilar, ["radyo-benzer"], { revalidate: 21600 });
 const getTopArtistsC = unstable_cache(getTopArtists, ["radyo-sanatci"], { revalidate: 3600 });
@@ -259,21 +293,26 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   // meta_gizli: radyo şu an çalan / geçmişin gösterilmesini istemedi (Vanilla Radio koşulu, 28 Eki).
   const gizli = s.meta_gizli === true;
-  const np = gizli ? null : await getNowPlayingC(slug);
+  const sarkili = await sarkiVar(s);
+  const np = !sarkili ? null : await getNowPlayingC(slug);
   const track = trackText(np);
   const accent = s.accent_color || DEFAULT_ACCENT;
+  const gunlu = sarkili && GUN_LISTESI.includes(slug);
+  const [bugun, dun] = gunlu ? await Promise.all([gunListesi(slug, 0), gunListesi(slug, 1)]) : [null, null];
+  const gunListesiVar = !!(bugun?.parcalar.length || dun?.parcalar.length);
   const [similar, topArtists, recent, karne] = await Promise.all([
     getSimilarC(slug, s.genre),
     gizli ? Promise.resolve([]) : getTopArtistsC(slug),
-    gizli ? Promise.resolve([]) : getRecentPlaysC(slug),
+    !sarkili ? Promise.resolve([]) : getRecentPlaysC(slug),
     gizli ? Promise.resolve(null) : getKarneC(slug),
   ]);
   const dil = await dilSunucu();
   const T = (k: string) => ceviri(dil, k);
   const pad2 = (n: number) => String(n).padStart(2, "0");
   const saat = (iso: string) => {
-    const d = new Date(iso);
-    return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    // 23 Ara 2026: sunucu UTC çalışır; saatler Türkiye'ye göre 3 saat geri görünüyordu.
+    const d = new Date(Date.parse(iso) + 3 * 3600_000);
+    return `${pad2(d.getUTCDate())}.${pad2(d.getUTCMonth() + 1)} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
   };
 
   const jsonLd = {
@@ -337,12 +376,40 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           </p>
           <h1 className={s.name.length > 26 ? "radyo-ad enuzun" : s.name.length > 13 ? "radyo-ad uzun" : "radyo-ad"}>{s.name}</h1>
           {istasyonTanimi(slug, dil) && <p className="radyo-tanim">{istasyonTanimi(slug, dil)}</p>}
-          <div className="radyo-calan">
+          {sarkili && <div className="radyo-calan">
             <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} />
-          </div>
-          <StationPlayer slug={slug} name={s.name} accent="#3fb8c0" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} />
-          <div className="radyo-yanlis"><YanlisSarki slug={slug} /></div>
+          </div>}
+          <div data-yer="radyo-ust"><StationPlayer slug={slug} name={s.name} accent="#3fb8c0" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} /></div>
+          {sarkili && <div className="radyo-yanlis"><YanlisSarki slug={slug} /></div>}
         </section>
+
+        {gunListesiVar && bugun && dun && (
+          <div className="gun-kap">
+            {bugun.parcalar.length > 0 && dun.parcalar.length > 0 && (
+              <nav className="gun-gec" aria-label={dil === "en" ? "Day" : "Gün"}>
+                <a href="#bugun">{dil === "en" ? "Today" : "Bugün"}</a>
+                <a href="#dun">{dil === "en" ? "Yesterday" : "Dün"}</a>
+              </nav>
+            )}
+            <GunListesi id="bugun" dil={dil} gun={bugun.gun} parcalar={bugun.parcalar} acik
+              baslik={dil === "en" ? `Songs played on ${s.name} today` : `${s.name} bugün çalan şarkılar`} />
+            <aside className="gun-cagri" data-yer="gun-listesi">
+              <p>
+                {dil === "en"
+                  ? `Don't miss the next one: listen to ${s.name} live and see the song's name as it plays.`
+                  : `Sıradaki şarkıyı kaçırma: ${s.name} yayınını canlı dinle, şarkının adını çalarken gör.`}
+              </p>
+              <UygulamadaDinle />
+            </aside>
+            <GunListesi id="dun" dil={dil} gun={dun.gun} parcalar={dun.parcalar} acik={bugun.parcalar.length === 0}
+              baslik={dil === "en" ? `Songs played on ${s.name} yesterday` : `${s.name} dün çalan şarkılar`} />
+            <p className="gun-not">
+              {dil === "en"
+                ? "The list comes from the station's own broadcast data. Some songs may be missing."
+                : "Liste radyonun kendi yayın bilgisinden gelir. Arada eksik şarkı olabilir."}
+            </p>
+          </div>
+        )}
 
         {turSlug(s.genre) && (
           <Link
@@ -372,7 +439,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           </div>
         )}
 
-        {recent.length > 0 && (
+        {!gunListesiVar && recent.length > 0 && (
           <section className="mt-8">
             <h2 className="mb-3 text-xs uppercase tracking-wide" style={{ color: "var(--muted)" }}>
               {dil === "en" ? "recently played" : "son çalınanlar"}
@@ -432,7 +499,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        <EmbedKopya slug={slug} name={s.name} />
+        {sarkili && <EmbedKopya slug={slug} name={s.name} />}
 
         {s.genre && TUR_EPIGRAF[s.genre] && (
           <p className="epigraf mt-8 text-base">{TUR_EPIGRAF[s.genre]}</p>
@@ -474,7 +541,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        <div className="read mt-8 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
+        <div data-yer="radyo-alt" className="read mt-8 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
           <p>
             {s.app_izinli === true ? (
               dil === "en" ? (
@@ -482,8 +549,8 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                   Listen to <strong style={{ color: "var(--fg)" }}>{s.name}</strong> live in the{" "}
                   <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
                     nowby. app
-                  </a>{" "}
-                  and see what&apos;s playing right now here.
+                  </a>
+                  {sarkili ? " and see what's playing right now here." : "."}
                 </>
               ) : (
                 <>
@@ -491,16 +558,16 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                   <a href={APP_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
                     nowby. uygulamasında
                   </a>{" "}
-                  canlı dinleyebilir, o an çalan parçayı burada görebilirsin.
+                  canlı dinleyebilir{sarkili ? ", o an çalan parçayı burada görebilirsin." : "sin."}
                 </>
               )
             ) : dil === "en" ? (
               <>
-                See what <strong style={{ color: "var(--fg)" }}>{s.name}</strong> is playing right now. This station isn&apos;t in the nowby. app yet{s.homepage ? "; you can listen on its official site." : "."}
+                {sarkili ? <>See what <strong style={{ color: "var(--fg)" }}>{s.name}</strong> is playing right now.</> : <>We can&apos;t show what <strong style={{ color: "var(--fg)" }}>{s.name}</strong> is playing.</>} This station isn&apos;t in the nowby. app yet{s.homepage ? "; you can listen on its official site." : "."}
               </>
             ) : (
               <>
-                <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınında o an çalan parçayı burada görebilirsin. Bu radyo henüz nowby. uygulamasında yok{s.homepage ? "; yayını resmî sitesinden dinleyebilirsin." : "."}
+                <strong style={{ color: "var(--fg)" }}>{s.name}</strong> yayınında {sarkili ? "o an çalan parçayı burada görebilirsin." : "çalan şarkıları gösteremiyoruz."} Bu radyo henüz nowby. uygulamasında yok{s.homepage ? "; yayını resmî sitesinden dinleyebilirsin." : "."}
               </>
             )}
             {s.homepage ? (

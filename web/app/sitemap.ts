@@ -6,6 +6,7 @@ import { doluUlkeler, ulkeSlug, ulkeSlugEn } from "@/lib/ulkeler";
 import { endeksAylari } from "@/lib/endeks";
 import { haftalar } from "@/lib/rapor";
 import { ARANAN_SANATCILAR } from "@/lib/cop";
+import { sarkiliRadyolar } from "@/lib/sarki-verisi";
 
 // Aktif istasyonları da haritaya koy → Google her radyonun sayfasını indeksler.
 export const revalidate = 3600;
@@ -16,8 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let slugs: string[] = [];
   try {
     const supa = getSupabase();
-    const { data } = await supa.from("stations").select("slug").eq("is_active", true);
-    slugs = (data ?? []).map((r: { slug: string }) => r.slug);
+    const [{ data }, sarkili] = await Promise.all([
+      supa.from("stations").select("id, slug, app_izinli").eq("is_active", true),
+      sarkiliRadyolar(),
+    ]);
+    // 23 Ara 2026: şarkı bilgisi olmayan ve uygulamada da çalmayan radyo sayfası noindex; haritaya da girmez.
+    slugs = ((data ?? []) as { id: number; slug: string; app_izinli: boolean | null }[])
+      .filter((r) => r.app_izinli === true || !sarkili || sarkili.has(r.id))
+      .map((r) => r.slug);
   } catch {
     // veritabanı okunamazsa sadece sabit sayfalar
   }

@@ -1,0 +1,8 @@
+/* Dünya Radyo Günü (components/RadyoGunu.tsx): gece-yarisi.css'in üstüne ince ek. */
+.rg-dahasi { margin-top: 10px; }
+.rg-dahasi summary { cursor: pointer; padding: 10px 0; font-size: 15px; font-style: italic; color: var(--muted); }
+.rg-dahasi summary:hover { color: var(--glow); }
+.rg-soru { margin-top: 44px; max-width: 640px; }
+.rg-soru h2 { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.2; margin-top: 26px; }
+.rg-soru p { font-size: 17px; line-height: 1.55; margin-top: 8px; opacity: .88; }
+.gy a.rg-bag { text-decoration: underline; text-underline-offset: 3px; }

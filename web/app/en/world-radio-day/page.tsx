@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import RadyoGunu from "@/components/RadyoGunu";
+import { radyoGunu } from "@/lib/radyo-gunu";
+import "../../gece-yarisi.css";
+import "../../radyo-gunu.css";
+
+// English twin of /dunya-radyo-gunu.
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "World Radio Day: what the world's radio is playing, in one minute | nowby.",
+  description: "World Radio Day is on 13 February. One minute, 13:02 UTC, on radio stations around the world: the songs on air from Los Angeles to Istanbul, Tokyo and Sydney.",
+  alternates: { canonical: "/en/world-radio-day", languages: { tr: "/dunya-radyo-gunu", en: "/en/world-radio-day" } },
+};
+
+export default async function Sayfa() {
+  return <RadyoGunu v={await radyoGunu()} dil="en" />;
+}

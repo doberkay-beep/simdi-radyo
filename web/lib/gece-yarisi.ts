@@ -242,6 +242,20 @@ export async function geceYarisi(tarih: string, simdi = Date.now(), izinli: Set<
   return { tarih, simdi: new Date(simdi).toISOString(), gruplar: sonuc };
 }
 
+/** Tek bir anda bütün radyolar (Dünya Radyo Günü, lib/radyo-gunu.ts). Aynı ayıklama, aynı kalıcı önbellek; hata fırlatır. */
+export async function anSatirlari(anIso: string): Promise<GySatir[]> {
+  const [p, gizli] = await Promise.all([anParcalariC(anIso), gizliler()]);
+  const g = new Set(gizli);
+  const out: GySatir[] = [];
+  for (const [slug, x] of Object.entries(p)) {
+    const ulke = (ulkeVeri as Record<string, string>)[slug];
+    const tz = istasyonDilimi(slug);
+    if (!ulke || !tz || g.has(slug)) continue;
+    out.push({ slug, ulke, sehir: COK_DILIMLI.has(ulke) ? sehirAdi(tz) : null, ...x });
+  }
+  return out;
+}
+
 function sira(u: string): number {
   return (ULKELER as Record<string, { sira: number }>)[u]?.sira ?? 80;
 }

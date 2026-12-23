@@ -1399,7 +1399,7 @@
   "name": "Radio Swiss Classic",
   "city": null,
   "frequency": null,
-  "stream_url": "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+  "stream_url": "https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128",
   "homepage": "https://www.radioswissclassic.ch",
   "accent_color": "#6b5b95",
   "band": "int",

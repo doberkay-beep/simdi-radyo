@@ -35,9 +35,7 @@ export const metadata = {
     statusBarStyle: "black-translucent" as const,
   },
   openGraph: {
-    title: "nowby. — radyoda şu an çalan şarkılar",
-    description:
-      "Radyolarda şu an çalan şarkılar, canlı. Dinlemek için nowby. uygulaması.",
+    // Başlık ve açıklama burada yazılmaz: yazılırsa her sayfa (İngilizceler dahil) paylaşımda bunu gösterir. Boşken sayfanın kendi başlığı kullanılır.
     type: "website",
     locale: "tr_TR",
     alternateLocale: ["en_US"],

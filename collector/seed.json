@@ -1684,7 +1684,7 @@
   "name": "Radio Swiss Jazz",
   "city": "Zürih",
   "frequency": null,
-  "stream_url": "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+  "stream_url": "https://stream.srg-ssr.ch/srgssr/rsj/mp3/128",
   "homepage": "http://www.swissjazz.ch/",
   "accent_color": "#a86f4a",
   "band": "int",

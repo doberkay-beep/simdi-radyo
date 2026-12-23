@@ -285,7 +285,7 @@ const getNowPlayingC = unstable_cache(getNowPlaying, ["radyo-calan"], { revalida
 const getSimilarC = unstable_cache(getSimilar, ["radyo-benzer"], { revalidate: 21600 });
 const getTopArtistsC = unstable_cache(getTopArtists, ["radyo-sanatci"], { revalidate: 3600 });
 const getRecentPlaysC = unstable_cache(getRecentPlays, ["radyo-son"], { revalidate: 300 });
-const getKarneC = unstable_cache(getKarne, ["radyo-karne-2"], { revalidate: 3600 });
+const getKarneC = unstable_cache(getKarne, ["radyo-karne-3"], { revalidate: 3600 });
 
 export default async function StationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

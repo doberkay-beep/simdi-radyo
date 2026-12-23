@@ -194,7 +194,7 @@ const gizliler = unstable_cache(
 );
 
 // Gizli liste okunamazsa grup "okunamadı" görünür: gizli bir radyonun şarkısını yanlışlıkla basmaktansa.
-const sehirAdi = (tz: string) => tz.split("/").pop()!.replace(/_/g, " ");
+const sehirAdi = (tz: string) => (tz === "America/Edmonton" ? "Calgary" : tz.split("/").pop()!.replace(/_/g, " ")); // CJSW Calgary'de
 // Birden çok saat dilimine yayılan ülkelerde (ABD, Avustralya…) her yerin yanında şehir yazılır.
 const COK_DILIMLI = new Set(Object.keys(dilimVeri).map((s) => (ulkeVeri as Record<string, string>)[s]));
 

@@ -7,6 +7,12 @@ import { getSupabase } from "@/lib/supabase";
 // 30 gün bilerek uzun: toplayıcı birkaç gün dursa bile hiçbir sayfa Google'dan düşmez.
 const ESIK_GUN = 30;
 
+// Şarkı bilgisi yok ama eski sitede (necaliyor.co) en çok aranan sayfalardandı (Search Console, 1 Eki–27 Kas 2026).
+// Google adres taşımasını bitirene kadar dizine açık kalır; başlıkları çalan şarkı vaat etmez.
+export const ACIK_KALAN: readonly string[] = [
+  "trt-radyo-1", "ntv-radyo", "kafa-radyo", "trt-radyo-haber", "haberturk-radyo", "kral-pop", "slow-turk", "lig-radyo",
+];
+
 async function sarkiliIdler(): Promise<number[]> {
   const sinir = new Date(Date.now() - ESIK_GUN * 86400_000).toISOString();
   const idler: number[] = [];

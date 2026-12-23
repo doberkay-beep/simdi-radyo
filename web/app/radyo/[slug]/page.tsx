@@ -19,7 +19,7 @@ import { dilSunucu } from "@/lib/dil-sunucu";
 import { ceviri, turAdi } from "@/lib/i18n-core";
 import { turSlug } from "@/lib/turler";
 import { parcaSlug } from "@/lib/parca";
-import { sarkiliRadyolar } from "@/lib/sarki-verisi";
+import { ACIK_KALAN, sarkiliRadyolar } from "@/lib/sarki-verisi";
 import { GUN_LISTESI, gunListesi } from "@/lib/gun-listesi";
 import GunListesi from "@/components/GunListesi";
 
@@ -244,7 +244,7 @@ export async function generateMetadata({
       ? `${s.name}${yer} nowby. uygulamasında canlı dinle, şu an çalan şarkıyı gör.`
       : `${s.name}${yer}: şu an çalan şarkı, frekans, son çalanlar ve en çok çalan sanatçılar.`;
   return {
-    ...(!sarkili && !izinli ? { robots: { index: false, follow: true } } : {}),
+    ...(!sarkili && !izinli && !ACIK_KALAN.includes(slug) ? { robots: { index: false, follow: true } } : {}),
     title: !sarkili
       ? izinli
         ? en ? `${s.name} Live | nowby.` : `${s.name} Canlı Dinle | nowby.`

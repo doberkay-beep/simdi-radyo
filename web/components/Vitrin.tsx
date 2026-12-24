@@ -59,15 +59,26 @@ const OZELLIKLER = [
   { tr: ["Siri ile", "\"nowby'da Radyo Eksen'i aç\", \"nowby'da ne çalıyor?\", \"nowby'da şarkıyı yakala\"."], en: ["With Siri", "\"Play KEXP on nowby\", \"What's playing on nowby?\", \"Catch this song in nowby\"."], yer: "iPhone · Siri" },
 ];
 
-// "Gece yarısı ne çalıyordu?" (yılbaşı) bağlantısı yalnız mevsiminde: 15 Kasım – 31 Ocak.
-function yilbasiMevsimi(t = new Date()) {
-  const ay = t.getMonth(), gun = t.getDate();
-  return ay === 11 || ay === 0 || (ay === 10 && gun >= 15);
+// Açılıştaki mevsimlik satır; tarihe göre kendiliğinden değişir (24 Ara 2026):
+// 15 Kasım – 17 Ocak yılbaşı · 18 Ocak – 20 Şubat Dünya Radyo Günü (13 Şubat'ta "Bugün") · öteki günler boş.
+type Duyuru = { tr: string; en: string; trBag: string; enBag: string; trHref: string; enHref: string };
+function mevsimDuyurusu(t = new Date()): Duyuru | null {
+  const g = (t.getMonth() + 1) * 100 + t.getDate();
+  if (g >= 1115 || g <= 117)
+    return { tr: "Yılbaşı gecesi: ", en: "New Year's Eve: ", trBag: "Gece yarısı ne çalıyordu?", enBag: "What was playing at midnight?", trHref: "/gece-yarisi", enHref: "/en/midnight" };
+  if (g <= 220)
+    return {
+      tr: g === 213 ? "Bugün Dünya Radyo Günü: " : g < 213 ? "13 Şubat Dünya Radyo Günü: " : "Dünya Radyo Günü: ",
+      en: g === 213 ? "Today is World Radio Day: " : g < 213 ? "World Radio Day, 13 February: " : "World Radio Day: ",
+      trBag: "Aynı dakikada dünya ne dinliyor?", enBag: "One minute of world radio", trHref: "/dunya-radyo-gunu", enHref: "/en/world-radio-day",
+    };
+  return null;
 }
 
 export default function Vitrin({ ulkeSayi, suAn }: { ulkeSayi: number; suAn: SuAnSatir[] }) {
   const { dil } = useDil();
   const en = dil === "en";
+  const duyuru = mevsimDuyurusu();
 
   return (
     <main className="vt">
@@ -109,11 +120,11 @@ export default function Vitrin({ ulkeSayi, suAn }: { ulkeSayi: number; suAn: SuA
               Google Play
             </a>
           </div>
-          {yilbasiMevsimi() && (
-            <Link className="vt-duyuru" href={en ? "/en/midnight" : "/gece-yarisi"}>
+          {duyuru && (
+            <Link className="vt-duyuru" href={en ? duyuru.enHref : duyuru.trHref}>
               <span className="nokta" aria-hidden="true" />
-              {en ? "New Year's Eve: " : "Yılbaşı gecesi: "}
-              <i>{en ? "What was playing at midnight?" : "Gece yarısı ne çalıyordu?"}</i> →
+              {en ? duyuru.en : duyuru.tr}
+              <i>{en ? duyuru.enBag : duyuru.trBag}</i> →
             </Link>
           )}
           </div>

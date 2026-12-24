@@ -1,4 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
+import { dinleyiciUlkesi, gorunur, kilitAcikMi } from "@/lib/ulke-kilidi";
+import { istasyonUlkesi } from "@/lib/ulkeler";
 
 // Ses akışı yönlendiricisi — istek anında çalışır, cache'lenmez.
 export const runtime = "edge";
@@ -8,6 +10,10 @@ export const dynamic = "force-dynamic";
 // yayınına 302 ile gider. Aktarma (proxy) 27 Eki 2026'da kaldırıldı. (params bu sürümde Promise.)
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
+  // Ülke kilidi (lib/ulke-kilidi): kapalıyken bu satırın etkisi yok.
+  if (kilitAcikMi() && !gorunur(istasyonUlkesi(slug), dinleyiciUlkesi(request))) {
+    return new Response("bu radyo bulunduğun ülkede açılamıyor", { status: 451, headers: { "Cache-Control": "no-store" } });
+  }
   const supabase = getSupabase();
 
   const { data, error } = await supabase

@@ -133,7 +133,8 @@ const ANONS = /\.radio\b|mini-song|segnale orario|ora esatta|notiziario|radiogio
 const ANONS_BAS = /^\s*promo\s+\S|^\s*(arabic|italian|french|spanish|german|english|portuguese|greek|turkish) love songs\s*$/i;
 const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news)\s*$|^[a-z]*\d[a-z]{8,}$/i; // yalnız sanatçı yokken
 
-function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
+/** Arşiv satırını şarkıya çevirir; reklam, anons ve yayın dolgusu için null. /api/archive de kullanır. */
+export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (!r) return null;
   if (DOLGU.test(`${r.artist ?? ""} ${r.title ?? ""} ${r.raw_title ?? ""}`)) return null;
   if (/^\s*[\w-]+\.(de|fr|it|es|nl|pl|fm|eu|uk|com|net)\s*$/i.test(r.title ?? "")) return null; // başlık yalnız site adı: reklam ("rewe.de")

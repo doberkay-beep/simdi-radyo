@@ -17,6 +17,10 @@ type Row = {
   startedAt: string;
 };
 
+// Arşivin ilk günü. "1 yıl önce" düğmesi, arşiv bir yaşına girince (15 Ağustos 2027) kendiliğinden görünür.
+const ILK_GUN = "2026-08-15";
+const TR_SAAT = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
+
 const DEFAULT_ACCENT = "#6b7280";
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -215,6 +219,8 @@ export default function Archive() {
             <input
               type="date"
               value={date}
+              min={ILK_GUN}
+              aria-label={t("arsiv.tarih")}
               onChange={(e) => setDate(e.target.value)}
               className="rounded-md border px-3 py-2 text-sm"
               style={{ background: "transparent", borderColor: "var(--line)", color: "var(--fg)" }}
@@ -222,6 +228,7 @@ export default function Archive() {
             <input
               type="time"
               value={time}
+              aria-label={t("arsiv.saat")}
               onChange={(e) => setTime(e.target.value)}
               className="rounded-md border px-3 py-2 text-sm"
               style={{ background: "transparent", borderColor: "var(--line)", color: "var(--fg)" }}
@@ -236,7 +243,7 @@ export default function Archive() {
             {/* O anın kaseti — ânı metin+link olarak paylaş */}
             {status === "idle" && rows.length > 0 && (
               <button onClick={kasetPaylas} className="press hap-marka text-xs">
-                {kasetKopyalandi ? "kaset kopyalandı ✓" : "bu ânı paylaş"}
+                {kasetKopyalandi ? t("arsiv.kopyalandi") : t("arsiv.paylas")}
               </button>
             )}
           </div>
@@ -256,7 +263,7 @@ export default function Archive() {
                 [30, t("arsiv.ayOnce")],
                 [365, t("arsiv.yilOnce")],
               ] as const
-            ).map(([g, label]) => (
+            ).filter(([g]) => g < 365 || Date.now() - Date.parse(ILK_GUN) > 365 * 864e5).map(([g, label]) => (
               <button key={g} onClick={() => gecmiseGit(g)} className="chip">
                 {label}
               </button>
@@ -358,12 +365,12 @@ export default function Archive() {
         {status === "loading" && <p style={{ color: "var(--muted)" }}>{t("durum.yukleniyor")}</p>}
         {status === "error" && (
           <p style={{ color: "var(--muted)" }}>
-            Arşiv okunamadı. (Supabase&apos;de <code>archive.sql</code> çalıştırıldı mı?)
+            {t("arsiv.hata")}
           </p>
         )}
         {status === "empty" && (
           <p style={{ color: "var(--muted)" }}>
-            Bu ana ait kayıt yok — arşiv o tarihte henüz veri toplamamış olabilir.
+            {t("arsiv.bos")}
           </p>
         )}
 
@@ -374,8 +381,7 @@ export default function Archive() {
               const artist = r.artist?.trim() || null;
               const title = r.title?.trim() || null;
               const same = artist && title && artist === title;
-              const t = new Date(r.startedAt);
-              const clock = `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+              const clock = TR_SAAT.format(new Date(r.startedAt)); // sayfadaki her saat gibi Türkiye saati
               return (
                 <li key={r.slug}>
                   <div
@@ -406,7 +412,7 @@ export default function Archive() {
                         className="mt-0.5 block truncate text-xs"
                         style={{ color: "var(--muted)" }}
                       >
-                        <span style={{ color: c }}>{r.name}</span> · {clock}&apos;dan beri
+                        <span style={{ color: c }}>{r.name}</span> · {t("arsiv.basladi")} {clock}
                       </span>
                     </span>
                   </div>

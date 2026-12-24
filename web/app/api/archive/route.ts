@@ -2,8 +2,13 @@ import { getSupabase } from "@/lib/supabase";
 import { json } from "@/lib/json";
 import { epostali } from "@/lib/cop";
 import { izinliKume, uygulamaIstegi } from "@/lib/uygulama";
+import { parca } from "@/lib/gece-yarisi";
 
 export const dynamic = "force-dynamic";
+
+// archive_at, ne kadar eski olursa olsun son kaydı verir: susmuş ya da şarkı bilgisi kesilmiş radyo
+// günler önceki şarkıyı "o an çalıyordu" diye gösteriyordu (21 Ara 14.09: 468 satırın 79'u).
+const ESKI_MS = 20 * 60 * 1000;
 
 // GET /api/archive?date=YYYY-MM-DD&time=HH:MM
 // Verilen ana en yakın kayıtlar: her istasyon için o anda (o an ≤) çalan parça.
@@ -42,16 +47,24 @@ export async function GET(request: Request) {
     raw_title: string | null;
     started_at: string;
   };
+  const an = new Date(ts).getTime();
   const izinli = uygulamaIstegi(request) ? (await izinliKume()).sluglar : null;
-  const stations = ((data ?? []) as Row[]).filter((r) => (!izinli || izinli.has(r.slug)) && !epostali(r.artist, r.title, r.raw_title)).map((r) => ({
-    slug: r.slug,
-    name: r.name,
-    accentColor: r.accent_color,
-    artist: r.artist,
-    title: r.title,
-    rawTitle: r.raw_title,
-    startedAt: r.started_at,
-  }));
+  const stations = ((data ?? []) as Row[]).flatMap((r) => {
+    if (izinli && !izinli.has(r.slug)) return [];
+    if (epostali(r.artist, r.title, r.raw_title)) return [];
+    if (an - Date.parse(r.started_at) > ESKI_MS) return [];
+    const p = parca(r, false); // reklam, saat anonsu, radyonun kendi adı → şarkı değil
+    if (!p) return [];
+    return [{
+      slug: r.slug,
+      name: r.name,
+      accentColor: r.accent_color,
+      artist: p.artist,
+      title: p.title,
+      rawTitle: r.raw_title,
+      startedAt: r.started_at,
+    }];
+  });
 
   // Geçmiş bir an değişmez → uzun cache. "Şu an" için kısa.
   const cache = date ? "public, s-maxage=300" : "public, s-maxage=10";

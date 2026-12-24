@@ -127,6 +127,12 @@ const ek = (t: string | null) => {
   return s && !/^(unknown|unknown artist|bilinmiyor|n\/a|-+)$/i.test(s) ? s : null;
 };
 
+// 24 Ara: 18–24 Aralık gecelerinde şarkı yerine çıkan yayın anonsları (saat, haber, tanıtım, kuşak adı).
+// Bilerek dar: yalnız görülen biçimler. Sanatçısı olan "Time", "Radio…", "…Live" gibi gerçek şarkılara dokunmaz.
+const ANONS = /\.radio\b|mini-song|segnale orario|ora esatta|notiziario|radiogiornale|giornale radio|musikpodcast|(^|\s)haberler[iİı]\s*$/i;
+const ANONS_BAS = /^\s*promo\s+\S|^\s*(arabic|italian|french|spanish|german|english|portuguese|greek|turkish) love songs\s*$/i;
+const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news)\s*$|^[a-z]*\d[a-z]{8,}$/i; // yalnız sanatçı yokken
+
 function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (!r) return null;
   if (DOLGU.test(`${r.artist ?? ""} ${r.title ?? ""} ${r.raw_title ?? ""}`)) return null;
@@ -143,8 +149,19 @@ function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
     title = ham;
   }
   if (artist && title && artist.toLowerCase() === title.toLowerCase()) artist = null; // "Özledim - Özledim"
+  if (artist && /^none$/i.test(artist)) artist = null; // boş alanın yazıya dönmüş hâli
+  if (title && (ANONS.test(title) || ANONS_BAS.test(title))) return null;
+  if (!artist && title) {
+    if (ANONS_ADSIZ.test(title)) return null;
+    // "R.E.M | Everybody Hurts": sanatçı ile şarkı tek alanda. Yalnız UbuntuFM: FM4 program adını,
+    // Damar Türk FM önce şarkıyı sonra sanatçıyı yazıyor ("Sustum | Linet").
+    const ikili = r.slug === "ubuntufm" ? title.split(" | ") : [];
+    if (ikili.length === 2 && ikili[0].trim() && ikili[1].trim()) { artist = ikili[0].trim(); title = ikili[1].trim(); }
+  } else if (title) title = title.replace(/\s\|\sFM4\b.*$/, ""); // "Sungazer | FM4 Heartbeat"
   // Radyonun kendi adını basan yayın bilgisi şarkı değildir.
   const ad = r.name.toLowerCase();
+  if (artist && ad.length >= 6 && artist.toLowerCase().startsWith(ad + " ")) return null; // "Borusan Klasik Radyo — …" (tanıtım sözü)
+  if (artist && /radio|radyo/i.test(artist) && artist.toLowerCase() !== ad && ad.startsWith(artist.toLowerCase())) return null; // "FRED FILM RADIO — Korean"
   if (artist && artist.toLowerCase() === ad) artist = null; // "Breathing — Radyo Gökçeada"
   if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad) || (title.length >= 6 && ad.startsWith(title.toLowerCase())))) return null; // "Deutschlandfunk" — "Deutschlandfunk | DLF | MP3 128k"
   return { ad: r.name, artist, title: title ? parcaAdi(title) : null, sonra };
@@ -180,7 +197,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v5"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v6"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

@@ -129,9 +129,9 @@ const ek = (t: string | null) => {
 
 // 24 Ara: 18–24 Aralık gecelerinde şarkı yerine çıkan yayın anonsları (saat, haber, tanıtım, kuşak adı).
 // Bilerek dar: yalnız görülen biçimler. Sanatçısı olan "Time", "Radio…", "…Live" gibi gerçek şarkılara dokunmaz.
-const ANONS = /\.radio\b|mini-song|segnale orario|ora esatta|notiziario|radiogiornale|giornale radio|musikpodcast|(^|\s)haberler[iİı]\s*$/i;
+const ANONS = /\.radio\b|mini-song|segnale orario|ora esatta|notiziario|radiogiornale|giornale radio|musikpodcast|(^|\s)haberler[iİı]\s*$|hiç bitmeyen radyo\s*!*\s*$/i; // sonuncusu 25 Ara: Borusan Klasik'in tanıtım cümlesi (sanatçı alanında radyonun adı var)
 const ANONS_BAS = /^\s*promo\s+\S|^\s*(arabic|italian|french|spanish|german|english|portuguese|greek|turkish) love songs\s*$/i;
-const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news)\s*$|^[a-z]*\d[a-z]{8,}$|hiç bitmeyen radyo\s*!*\s*$/i; // yalnız sanatçı yokken; 25 Ara: Borusan Klasik'in tanıtım cümlesi
+const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news)\s*$|^[a-z]*\d[a-z]{8,}$/i; // yalnız sanatçı yokken
 
 /** Arşiv satırını şarkıya çevirir; reklam, anons ve yayın dolgusu için null. /api/archive de kullanır. */
 export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {

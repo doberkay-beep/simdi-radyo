@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import MagazaSayaci from "@/components/MagazaSayaci";
 import RegisterSW from "@/components/RegisterSW";
 import AltBilgi from "@/components/AltBilgi";
 import SiteUst from "@/components/SiteUst";
@@ -34,9 +35,7 @@ export const metadata = {
     statusBarStyle: "black-translucent" as const,
   },
   openGraph: {
-    title: "nowby. — radyoda şu an çalan şarkılar",
-    description:
-      "Radyolarda şu an çalan şarkılar, canlı. Dinlemek için nowby. uygulaması.",
+    // Başlık ve açıklama burada yazılmaz: yazılırsa her sayfa (İngilizceler dahil) paylaşımda bunu gösterir. Boşken sayfanın kendi başlığı kullanılır.
     type: "website",
     locale: "tr_TR",
     alternateLocale: ["en_US"],
@@ -68,6 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="grain" aria-hidden />
         <RegisterSW />
         <KasaBekcisi />
+        <MagazaSayaci />
         <Analytics />
       </body>
     </html>

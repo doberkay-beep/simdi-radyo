@@ -1,11 +1,11 @@
 "use client";
 
 // 4 Ara 2026: web'de ses çalınmaz; dinlemek uygulamada. Sitedeki eski "dinle" düğmelerinin yerine bu gelir.
-// Bağlantılar sitede zaten olanlar (Vitrin, AltBilgi): App Store ve Microsoft Store. Android kapalı/inceleme
-// aşamasında olduğu için Google Play bağlantısı verilmez. Ünlem yok.
+// Bağlantılar sitede zaten olanlar (Vitrin, AltBilgi): App Store, Google Play ve Microsoft Store.
+// 23 Ara 2026: Android 16 Ara'dan beri Google Play'de herkese açık; bağlantısı buraya da eklendi. Ünlem yok.
 
 import { useDil } from "@/lib/i18n";
-import { APP_STORE, MS_STORE } from "@/lib/magaza";
+import { APP_STORE, MS_STORE, PLAY_STORE } from "@/lib/magaza";
 
 
 /** Tek düğme + altında küçük Windows bağlantısı. `kisa`: yalnız düğme (dar yerler için). */
@@ -32,6 +32,10 @@ export default function UygulamadaDinle({
       {!kisa && (
         <span className="text-sm" style={{ color: "var(--muted)" }}>
           iPhone, iPad, Mac, Apple TV ·{" "}
+          <a href={PLAY_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+            Android
+          </a>{" "}
+          ·{" "}
           <a href={MS_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
             Windows
           </a>
@@ -70,6 +74,9 @@ export function UygulamadaDinleKart({ baslik, metin }: { baslik?: string; metin?
           style={{ background: "var(--fg)", color: "var(--bg)" }}
         >
           App Store: iPhone, iPad, Mac, Apple TV
+        </a>
+        <a href={PLAY_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
+          {en ? "Android, on Google Play" : "Android için Google Play'de"}
         </a>
         <a href={MS_STORE} target="_blank" rel="noopener" className="underline" style={{ color: "var(--fg)" }}>
           {en ? "Windows, on the Microsoft Store" : "Windows için Microsoft Store'da"}

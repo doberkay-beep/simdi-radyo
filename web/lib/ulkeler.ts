@@ -57,6 +57,10 @@ export const ULKELER = {
   ae: { tr: "BAE", en: "United Arab Emirates", sira: 64 },
   ng: { tr: "Nijerya", en: "Nigeria", sira: 65 },
   ke: { tr: "Kenya", en: "Kenya", sira: 66 },
+  lv: { tr: "Letonya", en: "Latvia", sira: 67 },
+  lu: { tr: "Lüksemburg", en: "Luxembourg", sira: 68 },
+  lt: { tr: "Litvanya", en: "Lithuania", sira: 69 },
+  mk: { tr: "Kuzey Makedonya", en: "North Macedonia", sira: 70 },
   www: { tr: "Çevrimiçi", en: "Online only", sira: 90 },
 } as const;
 
@@ -104,7 +108,7 @@ export const KOORDINAT: Record<UlkeKodu, [number, number] | null> = {
   id: [-6.21, 106.85], th: [13.76, 100.5], vn: [21.03, 105.85], ph: [14.6, 120.98],
   cl: [-33.45, -70.67], co: [4.71, -74.07], pe: [-12.05, -77.04],
   ma: [33.57, -7.59], eg: [30.04, 31.24], ae: [25.2, 55.27],
-  ng: [6.52, 3.38], ke: [-1.29, 36.82], www: null,
+  ng: [6.52, 3.38], ke: [-1.29, 36.82], lv: [56.95, 24.11], lu: [49.61, 6.13], lt: [54.69, 25.28], mk: [42.0, 21.43], www: null,
 };
 
 /* Bayrak: gerçek ülkeler flagcdn görseli, çevrimiçi 🌐. */
@@ -128,7 +132,7 @@ export const SAAT_DILIMI: Record<UlkeKodu, string | null> = {
   id: "Asia/Jakarta", th: "Asia/Bangkok", vn: "Asia/Ho_Chi_Minh", ph: "Asia/Manila",
   cl: "America/Santiago", co: "America/Bogota", pe: "America/Lima",
   ma: "Africa/Casablanca", eg: "Africa/Cairo", ae: "Asia/Dubai",
-  ng: "Africa/Lagos", ke: "Africa/Nairobi", www: null,
+  ng: "Africa/Lagos", ke: "Africa/Nairobi", lv: "Europe/Riga", lu: "Europe/Luxembourg", lt: "Europe/Vilnius", mk: "Europe/Skopje", www: null,
 };
 
 /* Emoji bayrak — ISO kodundan bölgesel gösterge harfleriyle üretilir. */

@@ -81,6 +81,9 @@ export const KONUM: Record<string, { enlem: number; boylam: number; tr: string; 
   // Listede başkentte olmayan iki ülke (gece-yarisi EK_DILIM)
   "Europe/Vilnius": { enlem: 54.687, boylam: 25.28, tr: "Vilnius", en: "Vilnius" },
   "Europe/Skopje": { enlem: 41.998, boylam: 21.425, tr: "Üsküp", en: "Skopje" },
+  "America/Edmonton": { enlem: 51.045, boylam: -114.072, tr: "Calgary", en: "Calgary" },
+  "Europe/Riga": { enlem: 56.95, boylam: 24.106, tr: "Riga", en: "Riga" },
+  "Europe/Luxembourg": { enlem: 49.612, boylam: 6.13, tr: "Lüksemburg", en: "Luxembourg" },
 };
 
 export type GbRadyo = { slug: string; ad: string; artist: string | null; title: string | null };

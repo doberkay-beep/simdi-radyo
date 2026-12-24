@@ -1,5 +1,6 @@
 import { json } from "@/lib/json";
 import { aktifIstasyonlar } from "@/lib/now";
+import { dinleyiciUlkesi, gorunur, kilitAcikMi, ULKE_BASLIGI } from "@/lib/ulke-kilidi";
 
 // Canlı veri okur → istek anında çalışır. Cache'i CDN başlığıyla veriyoruz.
 export const dynamic = "force-dynamic";
@@ -13,10 +14,19 @@ export async function GET(req: Request) {
     const secili = new URL(req.url).searchParams.get("s");
     const kume = secili ? new Set(secili.split(",").slice(0, 20)) : null;
     const tum = await aktifIstasyonlar({ uygulama });
-    const stations = kume ? tum.filter((s) => kume.has(s.slug)) : tum;
+    // Ülke kilidi yalnız uygulama listesinde (site ses çalmaz). Kapalıyken yanıt ve önbellek aynen kalır.
+    const kilit = uygulama && kilitAcikMi();
+    const ulke = kilit ? dinleyiciUlkesi(req) : null;
+    const stations = tum.filter((s) => (!kume || kume.has(s.slug)) && (!kilit || gorunur(s.country, ulke)));
     return json(
       { stations },
-      { headers: { "Cache-Control": "public, s-maxage=3, stale-while-revalidate=5" } },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=3, stale-while-revalidate=5",
+          // CDN her ülkeye kendi listesini saklasın.
+          ...(kilit ? { Vary: ULKE_BASLIGI } : {}),
+        },
+      },
     );
   } catch (e) {
     return json({ error: (e as Error).message }, { status: 500 });

@@ -34,7 +34,7 @@ function readableOn(hex: string): string {
 
 type AraRow = { artist: string | null; title: string | null; startedAt: string; slug: string | null; name: string; accentColor: string | null };
 
-export default function Archive() {
+export default function Archive({ gunRadyolari = [] }: { gunRadyolari?: { slug: string; ad: string }[] }) {
   const { t } = useDil();
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -272,6 +272,20 @@ export default function Archive() {
               {t("arsiv.simdiye")}
             </button>
           </div>
+
+          {/* Saatli bugün/dün listesi olan radyolar */}
+          {gunRadyolari.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs uppercase tracking-wide" style={{ color: "var(--muted)" }}>
+                {t("arsiv.dunListe")}:
+              </span>
+              {gunRadyolari.map((r) => (
+                <Link key={r.slug} prefetch={false} href={`/radyo/${r.slug}#dun`} className="chip">
+                  {r.ad}
+                </Link>
+              ))}
+            </div>
+          )}
 
           {/* Arşivde ara */}
           <form

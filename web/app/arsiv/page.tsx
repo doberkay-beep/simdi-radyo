@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Archive from "@/components/Archive";
+import { GUN_LISTESI } from "@/lib/gun-listesi";
+
+// Saatli bugün/dün listesi olan radyoların görünen adları.
+const ADLAR: Record<string, string> = { "joy-turk": "JoyTürk", "show-radyo": "Show Radyo", "radyo-viva": "Radyo Viva", "max-fm": "Max FM" };
+const GUN_RADYOLARI = GUN_LISTESI.filter((s) => ADLAR[s]).map((slug) => ({ slug, ad: ADLAR[slug] }));
 
 export const metadata: Metadata = {
-  title: "Arşiv — geçmişte radyoda ne çalıyordu | nowby.",
+  title: "Dün Radyoda Çalan Şarkılar, Saat Saat | nowby.",
   description:
-    "Belirli bir tarih ve saatte Türkiye'deki radyolarda ne çaldığını gör. nowby'nin kalıcı radyo arşivi: geçmişte bugün, parça ve sanatçı araması.",
+    "Dün ya da başka bir gün radyoda çalan şarkıyı bul. Günü ve saati seç, o anda radyolarda hangi şarkıların çaldığını gör.",
   alternates: { canonical: "/arsiv" },
   openGraph: {
-    title: "nowby. · Arşiv — geçmişte radyoda ne çalıyordu",
-    description: "Kalıcı radyo arşivi: bir tarihe git, o an ne çaldığını gör.",
+    title: "Dün radyoda çalan şarkılar, saat saat | nowby.",
+    description: "Günü ve saati seç, o anda radyolarda hangi şarkıların çaldığını gör.",
     type: "website",
   },
 };
 
 export default function ArsivPage() {
-  return <Archive />;
+  return <Archive gunRadyolari={GUN_RADYOLARI} />;
 }

@@ -13,9 +13,15 @@ const METIN = {
 
 export const KART_BOYUT = { width: 1200, height: 630 };
 
-export async function geceYarisiKarti(dil: "tr" | "en") {
+/** "2026-12-25" → "25 Aralık 2026" / "25 December 2026" */
+export function geceTarihi(tarih: string, dil: "tr" | "en") {
+  return new Intl.DateTimeFormat(dil === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(`${tarih}T12:00:00Z`));
+}
+
+/** tarih verilirse sıradan bir gecenin kartı: yılbaşı yazısı yerine o günün tarihi. */
+export async function geceYarisiKarti(dil: "tr" | "en", tarih?: string, yil = guncelYil()) {
   const m = METIN[dil];
-  const yil = guncelYil();
   const ilk = ANLAR[0], sonA = ANLAR[ANLAR.length - 1];
   const x = (s: number) => ((s - ilk) / (sonA - ilk)) * 100;
 
@@ -30,11 +36,15 @@ export async function geceYarisiKarti(dil: "tr" | "en") {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Govde", fontSize: 26, color: RENK.soluk, letterSpacing: 1 }}>
-          <span>{m.ust}</span>
-          <div style={{ display: "flex" }}>
-            <span>{`${yil - 1} –`}</span>
-            <span style={{ color: RENK.kor, marginLeft: 12 }}>{String(yil)}</span>
-          </div>
+          <span>{tarih ? "nowby." : m.ust}</span>
+          {tarih ? (
+            <span style={{ color: RENK.kor }}>{geceTarihi(tarih, dil)}</span>
+          ) : (
+            <div style={{ display: "flex" }}>
+              <span>{`${yil - 1} –`}</span>
+              <span style={{ color: RENK.kor, marginLeft: 12 }}>{String(yil)}</span>
+            </div>
+          )}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 46, fontSize: 104, lineHeight: 1.02, letterSpacing: -2 }}>

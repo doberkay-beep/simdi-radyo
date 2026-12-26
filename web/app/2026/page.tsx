@@ -38,7 +38,7 @@ export default function Yil2026() {
       <section className={s.bolum}>
         <h2 className={s.h2}>Zirvede kalan şarkı</h2>
         <p className={s.metin}>
-          “Ara Beni” {veri.gunSayisi} günün {veri.birinciGun}’unda Türkiye’de günün en çok çalan şarkısıydı ya da birinciliği
+          “Ara Beni” {veri.gunSayisi} günün {veri.birinciGun} tanesinde Türkiye’de günün en çok çalan şarkısıydı ya da birinciliği
           paylaştı. Kasım başından beri hiçbir hafta zirveyi bırakmadı.
         </p>
       </section>
@@ -53,14 +53,14 @@ export default function Yil2026() {
 
       <section className={s.bolum}>
         <h2 className={s.h2}>En çok ülkede çalanlar yeni değil</h2>
-        <p className={s.metin}>Altı şarkı {veri.ulkeSayisi} ayrı ülkenin radyolarında çaldı. Hepsi 80’lerden.</p>
+        <p className={s.metin}>Radyolarda en çok ülkede bu altı şarkı çaldı. Hepsi 80’lerden.</p>
         <Kisa liste={veri.ulkeler} />
       </section>
 
       <section className={s.bolum}>
         <h2 className={s.h2}>Gece yarısından sonra</h2>
         <p className={s.metin}>
-          Bazı şarkılar geceyi bekliyor. Türkiye radyolarında bu üçünün çalmalarının yaklaşık yarısı, gece yarısı ile sabah beş
+          Bazı şarkılar geceyi bekliyor. Türkiye radyolarında bu üçünün çalmalarının yarısından fazlası, gece yarısı ile sabah beş
           arasına denk geldi. Bütün şarkıların ortalaması beşte bir.
         </p>
         <Kisa liste={veri.gece} />

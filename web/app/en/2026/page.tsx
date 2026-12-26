@@ -37,7 +37,7 @@ export default function Year2026() {
 
       <section className={s.bolum}>
         <h2 className={s.h2}>The songs heard in the most countries are not new</h2>
-        <p className={s.metin}>Six songs played on radio in {veri.ulkeSayisi} different countries. All of them are from the 80s.</p>
+        <p className={s.metin}>These six songs were heard on radio in more countries than any others. All of them are from the 80s.</p>
         <Kisa liste={veri.ulkeler} />
       </section>
 
@@ -67,7 +67,7 @@ export default function Year2026() {
       <section className={s.bolum}>
         <h2 className={s.h2}>After midnight</h2>
         <p className={s.metin}>
-          Some songs wait for the night. On Turkish radio, about half of all plays of these three came between midnight and five in
+          Some songs wait for the night. On Turkish radio, more than half of all plays of these three came between midnight and five in
           the morning. The average for all songs is one in five.
         </p>
         <Kisa liste={veri.gece} />

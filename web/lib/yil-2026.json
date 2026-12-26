@@ -1,6 +1,6 @@
 {
- "son": "2026-12-21",
- "gunSayisi": 82,
+ "son": "2026-12-25",
+ "gunSayisi": 86,
  "turkiye": [
   {
    "sanatci": "Hadise",
@@ -35,12 +35,12 @@
    "sarki": "İki Tas Çorba"
   },
   {
-   "sanatci": "Zeynep Bastık",
-   "sarki": "Lan"
-  },
-  {
    "sanatci": "BLOK3",
    "sarki": "Sebebi Yar"
+  },
+  {
+   "sanatci": "Zeynep Bastık",
+   "sarki": "Lan"
   }
  ],
  "dunya": [
@@ -77,40 +77,39 @@
    "sarki": "Ordinary"
   },
   {
-   "sanatci": "Taylor Swift",
-   "sarki": "Patient Zero"
-  },
-  {
    "sanatci": "Olivia Dean",
    "sarki": "So Easy (To Fall in Love)"
+  },
+  {
+   "sanatci": "Taylor Swift",
+   "sarki": "Patient Zero"
   }
  ],
- "birinciGun": 59,
- "ulkeSayisi": 30,
+ "birinciGun": 63,
  "ulkeler": [
-  {
-   "sanatci": "Dire Straits",
-   "sarki": "Money for Nothing"
-  },
   {
    "sanatci": "Dire Straits",
    "sarki": "Walk of Life"
   },
   {
-   "sanatci": "Cyndi Lauper",
-   "sarki": "Time After Time"
+   "sanatci": "U2",
+   "sarki": "I Still Haven't Found What I'm Looking For"
   },
   {
-   "sanatci": "Bryan Adams",
-   "sarki": "Heaven"
+   "sanatci": "Toto",
+   "sarki": "Africa"
   },
   {
-   "sanatci": "Phil Collins",
-   "sarki": "Another Day in Paradise"
+   "sanatci": "Dire Straits",
+   "sarki": "Money for Nothing"
   },
   {
    "sanatci": "U2",
-   "sarki": "I Still Haven't Found What I'm Looking For"
+   "sarki": "With or Without You"
+  },
+  {
+   "sanatci": "Cyndi Lauper",
+   "sarki": "Time After Time"
   }
  ],
  "gece": [
@@ -123,8 +122,8 @@
    "sarki": "Bu Gece Son"
   },
   {
-   "sanatci": "Ümit Besen",
-   "sarki": "Nikâh Masası"
+   "sanatci": "Taner",
+   "sarki": "Affetmedim Kendimi"
   }
  ]
 }

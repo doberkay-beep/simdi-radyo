@@ -16,6 +16,8 @@ const METIN = {
     baslik: "Gece yarısı ne çalıyordu?",
     giris: (n: number) =>
       `Dünya, saat dilimi saat dilimi yeni yıla girerken radyolarda yerel saatle 00:00'da çalan şarkı. Biri sayarken, biri öpüşürken, biri yolda; radyo her yerde açıktı.`,
+    // Sıradan bir gece (?tarih=): yılbaşı cümlesi kullanılmaz.
+    girisGun: `Dünya, saat dilimi saat dilimi yeni güne girerken radyolarda yerel saatle 00:00'da çalan şarkı. Biri uyurken, biri çalışırken, biri yolda; radyo her yerde açıktı.`,
     arsivBaslik: (y: number) => `${yilaEk(y)} hangi şarkıyla girdik`,
     denemeBaslik: (t: string) => `${t} gecesi, yerel 00:00`,
     ilk: "İlk gece yarısına",
@@ -42,6 +44,7 @@ const METIN = {
     baslik: "What was playing at midnight?",
     giris: (n: number) =>
       `As the world crossed into the new year, one time zone after another: the song on air at local 00:00 on radio stations around the world. Someone counting down, someone kissing, someone on the road; the radio was on everywhere.`,
+    girisGun: `As one day gave way to the next, one time zone after another: the song on air at local 00:00 on radio stations around the world. Someone asleep, someone at work, someone on the road; the radio was on everywhere.`,
     arsivBaslik: (y: number) => `The songs that played us into ${y}`,
     denemeBaslik: (t: string) => `The night of ${t}, local 00:00`,
     ilk: "First midnight in",
@@ -178,7 +181,7 @@ export default function GeceYarisi({
           {evre === "sonra" && !deneme ? <Vurgu metin={m.arsivBaslik(yil)} yil={yil} /> : m.baslik}
         </h1>
         {deneme && <p className="gy-alt">{m.denemeBaslik(tarihAdi)}</p>}
-        <p className="gy-giris">{m.giris(toplam.katalog)}</p>
+        <p className="gy-giris">{deneme ? m.girisGun : m.giris(toplam.katalog)}</p>
 
         {kareler && kareler.length === 12 && yerelGeceYarisi && !karelerKapali && (
           <YilinKareleri kareler={kareler} dil={dil} simdi={simdi} geceYarisi={yerelGeceYarisi} yil={yil} onKapat={() => setKarelerKapali(true)} />

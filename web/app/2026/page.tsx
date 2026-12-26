@@ -53,7 +53,7 @@ export default function Yil2026() {
 
       <section className={s.bolum}>
         <h2 className={s.h2}>En çok ülkede çalanlar yeni değil</h2>
-        <p className={s.metin}>Radyolarda en çok ülkede bu altı şarkı çaldı. Hepsi 80’lerden.</p>
+        <p className={s.metin}>En çok ülkenin radyosunda çalan şarkılardan altısı bunlar. Hepsi 80’lerden.</p>
         <Kisa liste={veri.ulkeler} />
       </section>
 

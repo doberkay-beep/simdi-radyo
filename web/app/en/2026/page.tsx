@@ -37,7 +37,7 @@ export default function Year2026() {
 
       <section className={s.bolum}>
         <h2 className={s.h2}>The songs heard in the most countries are not new</h2>
-        <p className={s.metin}>These six songs were heard on radio in more countries than any others. All of them are from the 80s.</p>
+        <p className={s.metin}>Here are six of the songs heard on radio in the most countries. All of them are from the 80s.</p>
         <Kisa liste={veri.ulkeler} />
       </section>
 

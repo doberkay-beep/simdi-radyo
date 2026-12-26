@@ -99,6 +99,12 @@ export default function AltBilgi() {
           <a href="mailto:hello@berkaydogan.co" className="underline" style={{ color: "var(--fg)" }}>hello@berkaydogan.co</a>
           {en ? " and we will remove it the same day." : " adresine yazın, aynı gün kaldırırız."}
         </p>
+        {/* 27 Ara 2026: form 18 Ara'dan beri yayındaydı ama hiçbir yerden bağlı değildi. */}
+        <p className="mt-2 text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
+          <span className="kicker mr-2" style={{ color: "var(--fg)" }}>{en ? "For radio stations" : "Radyolar için"}</span>
+          {en ? "Run a radio station? " : "Bir radyonuz mu var? "}
+          <Link href={en ? "/en/add-your-radio-station" : "/radyonu-ekle"} className="underline" style={{ color: "var(--fg)" }}>{en ? "Add it to nowby." : "nowby.'a ekleyin"}</Link>
+        </p>
       </div>
     </footer>
   );

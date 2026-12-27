@@ -75,7 +75,7 @@ function mevsimDuyurusu(t = new Date()): Duyuru | null {
   return null;
 }
 
-export default function Vitrin({ ulkeSayi, suAn }: { ulkeSayi: number; suAn: SuAnSatir[] }) {
+export default function Vitrin({ suAn }: { suAn: SuAnSatir[] }) {
   const { dil } = useDil();
   const en = dil === "en";
   const duyuru = mevsimDuyurusu();
@@ -222,12 +222,6 @@ export default function Vitrin({ ulkeSayi, suAn }: { ulkeSayi: number; suAn: SuA
             </p>
             {/* 18 Ara 2026: yalnız İngilizce yüzde; Berkay 17 Ara kararı (ORF + Latvijas Radio, "partner" denmez). */}
             {en && <p className="vt-giris">Public broadcasters too: with permission from ORF and Latvijas Radio.</p>}
-            {ulkeSayi > 0 && (
-              <div className="vt-sayi">
-                {ulkeSayi}
-                <small>{en ? "countries have stations in the apps, each by written permission" : "ülkeden radyolar yazılı izin verdi, uygulamalarda yer alıyor"}</small>
-              </div>
-            )}
           </div>
           <div className="vt-liste3">
             <a href={IZIN_MAIL}>

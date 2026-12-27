@@ -45,12 +45,10 @@ function suAnSec(liste: Awaited<ReturnType<typeof aktifIstasyonlar>>): SuAnSatir
 
 export default async function Home() {
   const izinli = await aktifIstasyonlar({ uygulama: true, onbellekli: true }).catch(() => []);
-  // 28 Kas 2026 (Berkay): radyo sayısı söylenmez, kaç ülkeden oldukları söylenir ("sayı değil, yer").
-  const ulkeSayi = new Set(izinli.map((s) => istasyonUlkesi(s.slug)).filter((u) => u !== "www")).size;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Vitrin ulkeSayi={ulkeSayi} suAn={suAnSec(izinli)} />
+      <Vitrin suAn={suAnSec(izinli)} />
     </>
   );
 }

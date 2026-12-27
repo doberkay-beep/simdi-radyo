@@ -61,8 +61,6 @@ a.vt-cihaz:hover { background: var(--bg2); }
 
 /* 03 · radyolar */
 .vt-radyolar { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
-.vt-sayi { font-family: var(--font-display); font-size: clamp(56px, 7vw, 92px); line-height: 1; margin-top: 26px; }
-.vt-sayi small { display: block; font-family: var(--font-read); font-size: 16px; color: var(--muted); margin-top: 8px; }
 .vt-liste3 { margin-top: 30px; }
 .vt-liste3 a { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; }
 .vt-liste3 a:last-child { border-bottom: 1px solid var(--line); }

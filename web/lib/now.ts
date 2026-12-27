@@ -1,5 +1,5 @@
 import { getSupabase } from "./supabase";
-import { temizMetin } from "./cop";
+import { temizMetin, yayinNotu } from "./cop";
 import { istasyonUlkesi } from "./ulkeler";
 
 // Aktif istasyonlar + şu an çalan parça — /api/now ve ana sayfanın sunucu
@@ -90,7 +90,7 @@ export async function aktifIstasyonlar({
     return liste.map(({ appIzinli: _, metaGizli, ...s }) => {
       // metaGizli: radyo şu an çalanın gösterilmesini istemedi.
       const kayit = metaGizli ? undefined : anlik[s.slug];
-      const c = kayit && suAnMi(kayit.updatedAt) ? kayit : undefined;
+      const c = kayit && suAnMi(kayit.updatedAt) && !yayinNotu(kayit, s.name) ? kayit : undefined;
       return {
         ...s,
         // Uygulamalar ülkeyi buradan okur; yeni eklenen radyo için uygulama güncellemesi gerekmez.
@@ -137,7 +137,7 @@ async function veritabanindanIstasyonlar(uygulama: boolean) {
       homepage: (s.homepage ?? null) as string | null,
       logoUrl: (s.logo_url ?? null) as string | null,
       country: istasyonUlkesi(s.slug as string),
-      nowPlaying: np && suAnMi(np.updated_at)
+      nowPlaying: np && suAnMi(np.updated_at) && !yayinNotu(np, s.name as string)
         ? {
             artist: temizMetin(np.artist),
             title: temizMetin(np.title),

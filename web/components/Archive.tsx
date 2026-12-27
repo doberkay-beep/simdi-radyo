@@ -273,7 +273,7 @@ export default function Archive({ gunRadyolari = [], ingilizce = false }: { gunR
             )}
           </div>
           <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
-            {ingilizce ? `Times are in your own time zone${dilim ? ` (${dilim})` : ""}. The archive starts on 15 August 2026. Titles are what each station reported; some report none.` : t("arsiv.saatNot")}
+            {ingilizce ? `Times are in your own time zone${dilim ? ` (${dilim})` : ""}. The archive starts on 15 August 2026; some days before October are missing. Titles are what each station reported; some report none.` : t("arsiv.saatNot")}
           </p>
 
           {/* Geçmişte bugün — hızlı sıçrama */}

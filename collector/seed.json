@@ -6525,6 +6525,21 @@
   "country": "jp"
  },
  {
+  "slug": "j1-gold",
+  "name": "J1 GOLD",
+  "city": "Tokyo",
+  "frequency": null,
+  "stream_url": "https://jenny.torontocast.com:2000/stream/J1GOLD",
+  "homepage": "https://www.j1fm.tokyo/",
+  "accent_color": "#b6497a",
+  "band": "int",
+  "genre": "nostalji",
+  "metadata_quality": "good",
+  "is_active": true,
+  "sort_order": 501,
+  "country": "jp"
+ },
+ {
   "slug": "real-love-music-radio-future-funk",
   "name": "Future Funk Radio",
   "city": null,

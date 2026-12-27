@@ -197,7 +197,7 @@ export default function CanliHarita({ embed = false }: { embed?: boolean }) {
                 </span>
               </span>
             )}
-            <span>{noktalar.length} istasyon · {ulkeSayisi} ülke</span>
+            
             <span className="flex items-center gap-1.5">
               <span className="live-dot inline-block h-2 w-2 rounded-full" style={{ background: "#e5382c" }} />
               canlı

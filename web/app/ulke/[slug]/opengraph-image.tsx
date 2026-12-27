@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { GOK } from "@/lib/kart-ortak";
-import { ULKELER, ULKE_SLUG, bayrakEmoji, ulkeIstasyonSluglari } from "@/lib/ulkeler";
+import { ULKELER, ULKE_SLUG, bayrakEmoji } from "@/lib/ulkeler";
 
-// Ülke sayfası paylaşım kartı — bayrak + başlık + istasyon sayısı.
+// Ülke sayfası paylaşım kartı — bayrak + başlık.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Ülke radyoları — nowby.";
@@ -12,7 +12,6 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   const kod = ULKE_SLUG[slug];
   const u = kod ? ULKELER[kod] : null;
   const baslik = !u ? "Dünya Atlası" : kod === "www" ? "İnternet Radyoları" : `${u.tr} Radyoları`;
-  const adet = kod ? ulkeIstasyonSluglari(kod).length : 0;
 
   return new ImageResponse(
     (
@@ -35,7 +34,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#c9d9e8" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: "#e5382c" }} />
-            {adet > 0 ? `${adet} istasyon · canlı · şu an ne çalıyor` : "canlı · şu an ne çalıyor"}
+            canlı · şu an ne çalıyor
           </div>
           <div style={{ display: "flex", color: "#eaf2f9" }}>dinle →</div>
         </div>

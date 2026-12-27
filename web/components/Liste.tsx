@@ -17,7 +17,6 @@ const SERIT: Secim[] = [
   "hepsi",
   ...doluUlkeler().filter((k) => k !== "tr" && k !== "www").sort((a, b) => SAYI[b] - SAYI[a] || ULKELER[a].sira - ULKELER[b].sira),
 ];
-const TOPLAM = Object.values(SAYI).reduce((t, n) => t + n, 0);
 
 // Türkçe (/liste) ve İngilizce (/en/chart) aynı bileşen. İngilizce sayfa Dünya ile açılır, Türkiye'yi öne almaz;
 // sanatçı araması yalnız Türkçede (sayaç Türkiye arşivinden).
@@ -29,8 +28,8 @@ const METIN = {
     gun: "son 24 saat", hafta: "bu hafta", yukleniyor: "sayım sürüyor…", hata: "liste ısınıyor — birazdan yeniden dene.",
     bosTr: "henüz veri yok.", bos: "bu ülkede henüz yeterince çalma yok — biraz sonra yine bak.",
     kez: "kez", istasyon: "istasyon",
-    dip: (aralik: string, n: number, tr: boolean) =>
-      `Sayılar ${aralik === "gun" ? "son 24 saatin" : "son 7 günün"} gerçek yayın arşivinden; nowby ${n} istasyonu 25 saniyede bir dinler. ` +
+    dip: (aralik: string, tr: boolean) =>
+      `Sayılar ${aralik === "gun" ? "son 24 saatin" : "son 7 günün"} gerçek yayın arşivinden. ` +
       (tr ? "Liste ~2 dakikada bir tazelenir." : "Bir radyonun aynı şarkıya katkısı günde en fazla 3 çalma sayılır; önce en az iki radyoda çalanlar. Liste ~10 dakikada bir tazelenir."),
     diger: { href: "/en/chart", ad: "EN" },
   },
@@ -40,8 +39,8 @@ const METIN = {
     gun: "last 24 hours", hafta: "this week", yukleniyor: "counting…", hata: "the chart is warming up — try again in a moment.",
     bosTr: "no data yet.", bos: "not enough plays in this country yet — check back soon.",
     kez: "plays", istasyon: "stations",
-    dip: (aralik: string, n: number) =>
-      `Counts come from the actual broadcast archive of the ${aralik === "gun" ? "last 24 hours" : "last 7 days"}; nowby listens to ${n} stations every 25 seconds. ` +
+    dip: (aralik: string) =>
+      `Counts come from the actual broadcast archive of the ${aralik === "gun" ? "last 24 hours" : "last 7 days"}. ` +
       "A station counts at most 3 plays of the same song per day, and songs played on two or more stations come first. Refreshed about every 10 minutes.",
     diger: { href: "/liste", ad: "TR" },
   },
@@ -257,7 +256,7 @@ export default function Liste({ dil = "tr" }: { dil?: Dil }) {
         )}
 
         <p className="mt-8 text-xs" style={{ color: "var(--muted)" }}>
-          {m.dip(aralik, ulke === "hepsi" ? TOPLAM : SAYI[ulke], ulke === "tr")}
+          {m.dip(aralik, ulke === "tr")}
         </p>
       </div>
     </div>

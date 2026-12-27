@@ -8893,5 +8893,20 @@
   "metadata_quality": "unknown",
   "is_active": true,
   "country": "lu"
- }
+ },
+  {
+    "slug": "botflix-radioo",
+    "name": "Botflix Radioo · AI",
+    "city": "Beverly Hills",
+    "frequency": null,
+    "stream_url": "https://streamer.radio.co/s9a23f1380/listen",
+    "homepage": "https://botflixradioo.com/",
+    "accent_color": "#e0921a",
+    "band": "int",
+    "genre": null,
+    "metadata_quality": "good",
+    "is_active": true,
+    "sort_order": 7211,
+    "country": "us"
+  }
 ]

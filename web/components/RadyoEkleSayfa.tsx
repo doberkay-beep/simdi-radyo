@@ -42,8 +42,8 @@ export default function RadyoEkleSayfa({ en = false }: { en?: boolean }) {
           </ul>
           <p style={{ color: "var(--muted)" }}>
             {en
-              ? "I check every application by hand: the stream must work and carry song information. Stations with religious programming are not added."
-              : "Her başvuruyu elle kontrol ediyorum: yayın çalışmalı ve şarkı bilgisi taşımalı. Dinî yayın yapan radyolar eklenmez."}
+              ? "I check every application by hand: the stream must work and carry song information. Stations with religious programming are not added. A station that plays AI-made music is added only with a clear label."
+              : "Her başvuruyu elle kontrol ediyorum: yayın çalışmalı ve şarkı bilgisi taşımalı. Dinî yayın yapan radyolar eklenmez. Yapay zekâyla yapılmış müzik çalan radyolar yalnız açık bir etiketle eklenir."}
           </p>
         </div>
 

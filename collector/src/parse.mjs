@@ -49,6 +49,12 @@ const JUNK_INCLUDES = [
 // Yayıncıların "imaging" / "station ID" / "sweeper" kuşakları: kelime olarak geçerse (tire ya da alt çizgiyle bitişik de).
 const IMAJ = /(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
 
+// Tek bir yayına özgü reklam ve anonslar (istasyon adının başına göre).
+const YAYINA_OZGU = [
+  // Botflix Radioo: "Robot Jewelry Expo Ad", "DJ BotLord - Radioo ID - …", "Botropolis Local Radio - …"
+  { ad: /^botflix/i, cop: /\bad$|^dj botlord\b|^botflix\b|^botropolis\b/i },
+];
+
 // İstasyon adının çekirdeği: "Radyo Kent" ≡ "Kent Fm" ≡ "kent".
 const marka = (s) => low(s).replace(/\b(radyo|radio|fm|tv|online|stream)\b/g, "").replace(/[^a-z0-9çğıöşü]/g, "");
 
@@ -138,6 +144,7 @@ export function normalizeTitle(rawTitle, stationName = "") {
   // İstasyonun kendi tanıtım kuşağı (16 Ara 2026): "RadioTEDU-Imaging - RadioTEDU Pop" gibi;
   // bu kayıtlar şarkı sanılıp Tesadüfler'e düşüyordu.
   if (IMAJ.test(s)) return "";
+  if (YAYINA_OZGU.some((k) => k.ad.test(stationName) && k.cop.test(s))) return "";
   // Boşluksuz alt çizgili başlık (çöp kontrolünden sonra): "Enta_Maghroor" → "Enta Maghroor".
   if (!/\s/.test(s) && /_/.test(s)) s = s.replace(/_+/g, " ").trim();
   // İstasyon adının kendisi (marka), parça değil.

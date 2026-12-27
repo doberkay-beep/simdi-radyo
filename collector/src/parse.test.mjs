@@ -135,3 +135,10 @@ check("ters yayında bölünemeyen başlık aynı kalır", () => assert.equal(pa
 check("istasyon tanıtım kuşağı (imaging) çöp", () => assert.equal(normalizeTitle("RadioTEDU-Imaging - RadioTEDU Pop", "RadioTEDU Energy"), ""));
 check("station ID çöp", () => assert.equal(normalizeTitle("Station ID - KEXP", "KEXP"), ""));
 check("Imagine Dragons imaging sayılmaz", () => assert.equal(normalizeTitle("Imagine Dragons - Believer", "Virgin Radio"), "Imagine Dragons - Believer"));
+check("Botflix reklam ve anonsları çöp, şarkıları kalır", () => {
+  const ad = "Botflix Radioo · AI";
+  for (const x of ["Robot Jewelry Expo Ad", "Botflix.tv Street Interviews Ad", "DJ BotLord - Radioo ID - Keeping You Company", "Botflix Radioo - Botflix Radiioo Station ID 24/7", "Botropolis Local Radio - Mabel’s Joint Shop"]) assert.equal(normalizeTitle(x, ad), "");
+  for (const x of ["Chrome Chainz - Soon Is Relative", "Fire Wall Bot - Same Tattoo", "Cage For The Machine - Clean Sweep"]) assert.equal(normalizeTitle(x, ad), x);
+  assert.equal(normalizeTitle("Nada Surf - Always Bad", "KEXP"), "Nada Surf - Always Bad");
+  assert.equal(normalizeTitle("Robot Jewelry Expo Ad", "KEXP"), "Robot Jewelry Expo Ad");
+});

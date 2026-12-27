@@ -363,6 +363,8 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "andong-mbc-fm4u": { tr: "Kore ulusal müzik radyosu, Andong aynası.", en: "Korea's national music radio, Andong mirror." },
   "gugak-fm": { tr: "Gugak: Kore'nin geleneksel sarayı.", en: "Gugak: Korea's traditional court." },
   "k-radio-1660": { tr: "New York'taki Kore diasporasının sesi.", en: "The voice of Korean New York." },
+  // Yapay zekâ müziği: etiket hem adda ("· AI") hem burada açıkça durur (Berkay, 28 Ara 2026).
+  "botflix-radioo": { tr: "Şarkıları yapay zekâ yapıyor. Robotlara sanat öğretmişiz.", en: "The songs are made with AI. It seems we taught robots art." },
 };
 
 export function istasyonTanimi(slug: string, dil: string): string | null {

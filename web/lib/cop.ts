@@ -13,7 +13,7 @@ export function karneSuz<T extends { sarki: { artist: string; title: string } | 
 }
 const HABER_KUSAGI = /(^|\s)haberler[iİı]$/i;
 
-export const COP_PARCA = /[^\s@]+@[^\s@]+\.[a-z]{2,}|use http|www\.|https?:|\.com|\.net\b|^\s*<|<\?xml|<[a-z!/][^>]*>|now playing info|(^|[^a-zçğıöşü])j[iı]ngles?\b(?!\s*(bell|all the way))|\breklam(lar)?\b|(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
+export const COP_PARCA = /[^\s@]+@[^\s@]+\.[a-z]{2,}|use http|www\.|https?:|\.com|\.net\b|^\s*<|<\?xml|<[a-z!/][^>]*>|now playing info|(^|[^a-zçğıöşü])j[iı]ngles?\b(?!\s*(bell|all the way))|\breklam(lar)?\b|\banunciate\w*anunciate\b|\b(?:[a-z]{4,}\d+|rvirtual)tienda\b|(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
 
 // Listelerde yayın dolgusu şarkı gibi görünmesin. Kayıtlara dokunmaz, yalnız gösterimi süzer.
 export function gercekParca(s: { artist?: string | null; title?: string | null }): boolean {

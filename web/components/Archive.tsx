@@ -15,6 +15,7 @@ type Row = {
   title: string | null;
   rawTitle: string | null;
   startedAt: string;
+  ulke?: string | null;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -87,7 +88,7 @@ export default function Archive({ gunRadyolari = [], ingilizce = false }: { gunR
     const [trGun, trSaat] = gunSaat(an, false);
     setStatus("loading");
     try {
-      const res = await fetch(`/api/archive?date=${trGun}&time=${trSaat}`, { cache: "no-store" });
+      const res = await fetch(`/api/archive?date=${trGun}&time=${trSaat}${ingilizce ? "&dunya=1" : ""}`, { cache: "no-store" });
       const data = await res.json();
       if (data.error) {
         setStatus("error");
@@ -465,7 +466,7 @@ export default function Archive({ gunRadyolari = [], ingilizce = false }: { gunR
                         className="mt-0.5 block truncate text-xs"
                         style={{ color: "var(--muted)" }}
                       >
-                        <span style={{ color: c }}>{r.name}</span> · {t("arsiv.basladi")} {clock}
+                        <span style={{ color: c }}>{r.name}</span>{r.ulke ? ` · ${r.ulke}` : ""} · {t("arsiv.basladi")} {clock}
                       </span>
                     </span>
                   </div>

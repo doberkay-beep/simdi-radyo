@@ -7674,7 +7674,7 @@
   "accent_color": "#7d6bb0",
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": false,
+  "is_active": true,
   "sort_order": 7003,
   "genre": "türkçe pop",
   "country": "tr"

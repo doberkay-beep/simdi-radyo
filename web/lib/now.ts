@@ -1,5 +1,5 @@
 import { getSupabase } from "./supabase";
-import { temizMetin } from "./cop";
+import { temizMetin, yayinNotu } from "./cop";
 import { istasyonUlkesi } from "./ulkeler";
 
 // Aktif istasyonlar + şu an çalan parça — /api/now ve ana sayfanın sunucu
@@ -13,6 +13,13 @@ import { istasyonUlkesi } from "./ulkeler";
 const ANLIK_URL = process.env.ANLIK_URL || "http://188.245.2.113/canli/now.json";
 const LISTE_SURE_MS = 10 * 60_000;
 const BAYAT_MS = 3 * 60_000;
+// 27 Ara: toplayıcının artık okuyamadığı radyolarda haftalar önceki şarkı "şu an çalan" diye kalıyordu.
+// Okunan her radyo birkaç dakikada bir tazelenir; bundan eskisi "şu an" değildir, gösterilmez.
+const ESKI_MS = 45 * 60_000;
+export const suAnMi = (t: string | null | undefined, simdi = Date.now()) => {
+  const z = Date.parse(t ?? "");
+  return Number.isFinite(z) && simdi - z <= ESKI_MS;
+};
 
 type Istasyon = {
   id: number; slug: string; name: string; city: string | null; frequency: string | null;
@@ -82,7 +89,8 @@ export async function aktifIstasyonlar({
   if (anlik && liste) {
     return liste.map(({ appIzinli: _, metaGizli, ...s }) => {
       // metaGizli: radyo şu an çalanın gösterilmesini istemedi.
-      const c = metaGizli ? undefined : anlik[s.slug];
+      const kayit = metaGizli ? undefined : anlik[s.slug];
+      const c = kayit && suAnMi(kayit.updatedAt) && !yayinNotu(kayit, s.name) ? kayit : undefined;
       return {
         ...s,
         // Uygulamalar ülkeyi buradan okur; yeni eklenen radyo için uygulama güncellemesi gerekmez.
@@ -129,7 +137,7 @@ async function veritabanindanIstasyonlar(uygulama: boolean) {
       homepage: (s.homepage ?? null) as string | null,
       logoUrl: (s.logo_url ?? null) as string | null,
       country: istasyonUlkesi(s.slug as string),
-      nowPlaying: np
+      nowPlaying: np && suAnMi(np.updated_at) && !yayinNotu(np, s.name as string)
         ? {
             artist: temizMetin(np.artist),
             title: temizMetin(np.title),

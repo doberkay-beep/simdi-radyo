@@ -248,6 +248,8 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "rock-fm-hard-rock": { tr: "Romanya'nın sert rock damarı.", en: "Romania's hard rock vein." },
   "radio-petrecere": { tr: "Rumence eğlencenin düğün salonu.", en: "The wedding hall of Romanian festivity." },
   "super-fm-ro": { tr: "Romanya'dan süper boy pop.", en: "Super-sized pop from Romania." },
+  "j1-hits": { tr: "Japonya'nın yeni pop şarkıları.", en: "Today's J-pop hits from Japan." },
+  "j1-gold": { tr: "60'lardan 80'lere Japon şarkıları.", en: "Japanese hits from the 60s, 70s and 80s." },
   "gensokyo-radio": { tr: "Touhou evreninden fantezi müziği.", en: "Fantasy music from the Touhou universe." },
   "r-a-dio": { tr: "İnternetin anime müzik bodrumu.", en: "The internet's anime-music basement." },
   "free-fm-tokyo": { tr: "Tokyo'dan serbest stil yayın.", en: "Freestyle broadcasting from Tokyo." },
@@ -361,6 +363,8 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "andong-mbc-fm4u": { tr: "Kore ulusal müzik radyosu, Andong aynası.", en: "Korea's national music radio, Andong mirror." },
   "gugak-fm": { tr: "Gugak: Kore'nin geleneksel sarayı.", en: "Gugak: Korea's traditional court." },
   "k-radio-1660": { tr: "New York'taki Kore diasporasının sesi.", en: "The voice of Korean New York." },
+  // Yapay zekâ müziği: etiket hem adda ("· AI") hem burada açıkça durur (Berkay, 28 Ara 2026).
+  "botflix-radioo": { tr: "Şarkıları yapay zekâ yapıyor. Robotlara sanat öğretmişiz.", en: "The songs are made with AI. It seems we taught robots art." },
 };
 
 export function istasyonTanimi(slug: string, dil: string): string | null {

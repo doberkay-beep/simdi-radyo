@@ -3,6 +3,7 @@ import { json } from "@/lib/json";
 import { epostali } from "@/lib/cop";
 import { izinliKume, uygulamaIstegi } from "@/lib/uygulama";
 import { parca } from "@/lib/gece-yarisi";
+import { dunyaSirala } from "@/lib/dunya-sira";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,8 @@ export const dynamic = "force-dynamic";
 // günler önceki şarkıyı "o an çalıyordu" diye gösteriyordu (21 Ara 14.09: 468 satırın 79'u).
 const ESKI_MS = 20 * 60 * 1000;
 
-// GET /api/archive?date=YYYY-MM-DD&time=HH:MM
+// GET /api/archive?date=YYYY-MM-DD&time=HH:MM[&dunya=1]
+// dunya=1 (İngilizce arşiv): ülkeler sırayla gelir, satırlara ülke adı eklenir.
 // Verilen ana en yakın kayıtlar: her istasyon için o anda (o an ≤) çalan parça.
 // Tarih/saat Türkiye saati (UTC+3, DST yok) kabul edilir.
 export async function GET(request: Request) {
@@ -68,5 +70,5 @@ export async function GET(request: Request) {
 
   // Geçmiş bir an değişmez → uzun cache. "Şu an" için kısa.
   const cache = date ? "public, s-maxage=300" : "public, s-maxage=10";
-  return json({ at: ts, stations }, { headers: { "Cache-Control": cache } });
+  return json({ at: ts, stations: searchParams.get("dunya") === "1" ? dunyaSirala(stations) : stations }, { headers: { "Cache-Control": cache } });
 }

@@ -1,3 +1,4 @@
+import { harfDuzelt } from "@/lib/harf";
 import { getSupabase } from "@/lib/supabase";
 import { probeIcy } from "@/lib/icy";
 import { json } from "@/lib/json";
@@ -73,7 +74,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
   if (res.status !== "ok" || !res.title) {
     return json({ live: null, reason: res.status }, { headers });
   }
-  const clean = normalizeTitle(res.title, data.name);
+  const clean = normalizeTitle(harfDuzelt(res.title, slug), data.name);
   if (!clean) return json({ live: null, reason: "junk" }, { headers });
   const p = parseTitle(clean);
   return json({ live: { artist: p.artist, title: p.title, rawTitle: clean } }, { headers });

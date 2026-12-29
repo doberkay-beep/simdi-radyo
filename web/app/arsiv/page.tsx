@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Dün Radyoda Çalan Şarkılar, Saat Saat | nowby.",
   description:
     "Dün ya da başka bir gün radyoda çalan şarkıyı bul. Günü ve saati seç, o anda radyolarda hangi şarkıların çaldığını gör.",
-  alternates: { canonical: "/arsiv" },
+  alternates: { canonical: "/arsiv", languages: { tr: "/arsiv", en: "/en/archive" } },
   openGraph: {
     title: "Dün radyoda çalan şarkılar, saat saat | nowby.",
     description: "Günü ve saati seç, o anda radyolarda hangi şarkıların çaldığını gör.",

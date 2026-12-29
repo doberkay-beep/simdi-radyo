@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { GOK } from "@/lib/kart-ortak";
-import { ULKELER, ULKE_SLUG_EN, bayrakEmoji, ulkeIstasyonSluglari } from "@/lib/ulkeler";
+import { ULKELER, ULKE_SLUG_EN, bayrakEmoji } from "@/lib/ulkeler";
 
-// Country share card (EN) — flag + title + station count.
+// Country share card (EN) — flag + title.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Country radio — nowby.";
@@ -12,7 +12,6 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   const kod = ULKE_SLUG_EN[slug];
   const u = kod ? ULKELER[kod] : null;
   const baslik = !u ? "World Atlas" : kod === "www" ? "Internet-only Radio" : `${u.en} Radio`;
-  const adet = kod ? ulkeIstasyonSluglari(kod).length : 0;
 
   return new ImageResponse(
     (
@@ -35,7 +34,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#c9d9e8" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: "#e5382c" }} />
-            {adet > 0 ? `${adet} stations · live · now playing` : "live · now playing"}
+            live · now playing
           </div>
           <div style={{ display: "flex", color: "#eaf2f9" }}>listen →</div>
         </div>

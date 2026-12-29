@@ -9,6 +9,7 @@ import "./env.mjs"; // .env.local'i (varsa) supabase.mjs'den ÖNCE yükle
 import { probeIcy } from "./icy.mjs";
 import { probeHls, hlsBaslikli } from "./hls.mjs";
 import { parseFor, normalizeTitle } from "./parse.mjs";
+import { harfDuzelt } from "./harf.mjs";
 import {
   loadActiveStations,
   loadNowPlaying,
@@ -229,7 +230,7 @@ async function isle(station, res) {
   const raw = res.title.trim();
   if (!raw) return; // boş başlık yazma
   // Reklam/istasyon adı/URL gibi çöpü ve iki kez yapışmış başlığı temizle.
-  const clean = normalizeTitle(raw, station.name);
+  const clean = normalizeTitle(harfDuzelt(raw, station.slug), station.name);
   if (!clean) return; // anlamsız başlık — yaz(ma), önceki iyi başlık kalsın
 
   const now = Date.now();
@@ -309,7 +310,7 @@ async function main() {
   try {
     ilkSatirlar = await loadNowPlaying();
     for (const row of ilkSatirlar) {
-      if (row.raw_title) lastRaw.set(row.station_id, row.raw_title);
+      if (row.raw_title) lastRaw.set(row.station_id, harfDuzelt(row.raw_title));
     }
     log(`${lastRaw.size} istasyonun son başlığı belleğe alındı.`);
   } catch (err) {
@@ -350,7 +351,7 @@ async function main() {
           const istasyon = new Map(stations.map((s) => [s.id, s]));
           for (const row of ilkSatirlar) {
             const st = istasyon.get(row.station_id);
-            const temiz = st && row.raw_title ? normalizeTitle(row.raw_title, st.name) : "";
+            const temiz = st && row.raw_title ? normalizeTitle(harfDuzelt(row.raw_title, st.slug), st.name) : "";
             if (temiz) anlikKoy(st.slug, parseFor(st.slug, temiz), row.updated_at);
           }
         }

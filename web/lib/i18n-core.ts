@@ -167,7 +167,7 @@ export const SOZLUK: Record<string, { tr: string; en: string }> = {
   "arsiv.ayOnce": { tr: "1 ay önce", en: "1 month ago" },
   "arsiv.yilOnce": { tr: "1 yıl önce", en: "1 year ago" },
   "arsiv.simdiye": { tr: "şimdiye dön", en: "back to now" },
-  "arsiv.saatNot": { tr: "Saatler Türkiye saatidir. Arşiv 15 Ağustos 2026'da başlar.", en: "Times are in Turkey time. The archive starts on 15 August 2026." },
+  "arsiv.saatNot": { tr: "Saatler Türkiye saatidir. Arşiv 15 Ağustos 2026'da başlar; Ekim'den önceki bazı günler eksiktir.", en: "Times are in Turkey time. The archive starts on 15 August 2026; some days before October are missing." },
   "arsiv.dunListe": { tr: "dün çalan şarkılar", en: "played yesterday" },
   "arsiv.paylas": { tr: "bu ânı paylaş", en: "share this moment" },
   "arsiv.kopyalandi": { tr: "kopyalandı ✓", en: "copied ✓" },

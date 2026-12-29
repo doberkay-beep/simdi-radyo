@@ -60,7 +60,6 @@ export default async function AtlasPage() {
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {ulkeler.map((k) => {
             const b = bayrakUrl(k);
-            const n = ulkeIstasyonSluglari(k).length;
             return (
               <Link
                 key={k}
@@ -74,8 +73,7 @@ export default async function AtlasPage() {
                 <span className="min-w-0">
                   <span className="block truncate text-[15px] font-semibold">{ULKELER[k][dil]}</span>
                   <span className="block text-xs" style={{ color: "var(--muted)" }}>
-                    {n} {en ? "stations" : "istasyon"}
-                    {SAAT_DILIMI[k] && <> · <YerelSaat tz={SAAT_DILIMI[k]!} /></>}
+                    {SAAT_DILIMI[k] && <YerelSaat tz={SAAT_DILIMI[k]!} />}
                   </span>
                 </span>
               </Link>

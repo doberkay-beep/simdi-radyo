@@ -6525,6 +6525,21 @@
   "country": "jp"
  },
  {
+  "slug": "j1-gold",
+  "name": "J1 GOLD",
+  "city": "Tokyo",
+  "frequency": null,
+  "stream_url": "https://jenny.torontocast.com:2000/stream/J1GOLD",
+  "homepage": "https://www.j1fm.tokyo/",
+  "accent_color": "#b6497a",
+  "band": "int",
+  "genre": "nostalji",
+  "metadata_quality": "good",
+  "is_active": true,
+  "sort_order": 501,
+  "country": "jp"
+ },
+ {
   "slug": "real-love-music-radio-future-funk",
   "name": "Future Funk Radio",
   "city": null,
@@ -7659,7 +7674,7 @@
   "accent_color": "#7d6bb0",
   "band": "tr",
   "metadata_quality": "good",
-  "is_active": false,
+  "is_active": true,
   "sort_order": 7003,
   "genre": "türkçe pop",
   "country": "tr"
@@ -8878,5 +8893,20 @@
   "metadata_quality": "unknown",
   "is_active": true,
   "country": "lu"
- }
+ },
+  {
+    "slug": "botflix-radioo",
+    "name": "Botflix Radioo · AI",
+    "city": "Beverly Hills",
+    "frequency": null,
+    "stream_url": "https://streamer.radio.co/s9a23f1380/listen",
+    "homepage": "https://botflixradioo.com/",
+    "accent_color": "#e0921a",
+    "band": "int",
+    "genre": null,
+    "metadata_quality": "good",
+    "is_active": true,
+    "sort_order": 7211,
+    "country": "us"
+  }
 ]

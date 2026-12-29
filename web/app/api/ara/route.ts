@@ -53,7 +53,9 @@ export async function GET(request: Request) {
   const sanatcilar = [...sanatciMap.values()].sort((a, b) => b.kez - a.kez).slice(0, 6);
 
   // Son 24 saatte nerede çaldı (eski uygulamalar "rows" alanını kullanıyor).
-  const like = `%${q.replace(/[%_,()]/g, "")}%`;
+  // 27 Ara: "sanatçı şarkı" birlikte yazılınca liste boş geliyordu (tamamı tek alanda aranıyordu).
+  // Her kelime sanatçıda ya da başlıkta geçmeli; ayrı .or() çağrıları VE ile birleşir.
+  const kelimeler = q.replace(/[%_,()"\\]/g, " ").split(/\s+/).filter((k) => k.length > 1 || /\p{N}/u.test(k)).slice(0, 6);
   const sinir = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   // Uygulama (1.0.2+): "nerede çaldı" yalnız izinli radyolardan.
   const izinliIdler = uygulamaIstegi(request) ? (await izinliKume()).idler : null;
@@ -62,8 +64,8 @@ export async function GET(request: Request) {
     .select("station_id, artist, title, raw_title, started_at")
     .gte("started_at", sinir);
   if (izinliIdler) playsSorgu = playsSorgu.in("station_id", izinliIdler);
-  const { data: hamPlays } = await playsSorgu
-    .or(`title.ilike.${like},artist.ilike.${like}`)
+  for (const k of kelimeler) playsSorgu = playsSorgu.or(`title.ilike.%${k}%,artist.ilike.%${k}%`);
+  const { data: hamPlays } = !kelimeler.length ? { data: [] } : await playsSorgu
     .order("started_at", { ascending: false })
     .limit(30);
 

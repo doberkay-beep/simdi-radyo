@@ -13,11 +13,11 @@ export function karneSuz<T extends { sarki: { artist: string; title: string } | 
 }
 const HABER_KUSAGI = /(^|\s)haberler[iİı]$/i;
 
-export const COP_PARCA = /[^\s@]+@[^\s@]+\.[a-z]{2,}|use http|www\.|https?:|\.com|\.net\b|^\s*<|<\?xml|<[a-z!/][^>]*>|now playing info|(^|[^a-zçğıöşü])j[iı]ngles?\b(?!\s*(bell|all the way))|\breklam(lar)?\b|(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
+export const COP_PARCA = /[^\s@]+@[^\s@]+\.[a-z]{2,}|use http|www\.|https?:|\.com|\.net\b|^\s*<|<\?xml|<[a-z!/][^>]*>|now playing info|(^|[^a-zçğıöşü])j[iı]ngles?\b(?!\s*(bell|all the way))|\breklam(lar)?\b|\banunciate\w*anunciate\b|\b(?:[a-z]{4,}\d+|rvirtual)tienda\b|(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
 
 // Listelerde yayın dolgusu şarkı gibi görünmesin. Kayıtlara dokunmaz, yalnız gösterimi süzer.
 export function gercekParca(s: { artist?: string | null; title?: string | null }): boolean {
-  return !COP_PARCA.test(`${s.artist ?? ""} ${s.title ?? ""}`);
+  return !COP_PARCA.test(`${s.artist ?? ""} ${s.title ?? ""}`) && !(s.title && yayinNotu(s)); // başlıksız çağrı yalnız sanatçı adıdır: "Time", "112" gerçek ad
 }
 
 // Yalnız LİSTELER için ek süzgeç (20 Kas): radyoların reklam/program kuşaklarını şarkı gibi sayan kayıtlar —
@@ -68,3 +68,26 @@ export const DOLGU_SLUG = /(^|-)(jingle|reklam)(-|$)/;
 // Kanıt: Search Console (necaliyor.co, Kasım 2026) — /sanatci/indila en çok tıklanan sayfa (7).
 // Yeni ad eklemek için önce Search Console'da o sayfanın tıklama aldığını gör.
 export const ARANAN_SANATCILAR: readonly string[] = ["indila"];
+
+// ——— Yayın notu (27 Ara 2026) ———
+// Radyolar şarkı arasında kendi notlarını da şarkı alanına yazıyor: "DJ TALK", "Livestream", "Segnale Orario",
+// "PowerApp" ya da yalnız radyonun kendi adı. Bunlar "şu an çalan" ve arşivde şarkı gibi görünmesin.
+// Yalnız TAM eşleşme: "Time", "News", "TV" gibi kelimeler gerçek sanatçı adı olabilir, o yüzden kısa notlar ancak
+// sanatçı ile başlık AYNIYSA (ayraçsız tek metin) not sayılır.
+const NOT_TEK = /^(dj[\s_-]?talk|powerapp|powerplay|reklame?|reklama|advert(isement)?|ad[\s_-]?break|ad_(stop|start)|commercial-(in|out)|nachrichten.*|news|haberler|time|tv|id\/psa|jingle.*|slogan \d+|spots?|promo|offline|livestream|aphorism about love|mapei\.bg.*|\d{1,3}|[a-z]+\dtienda|chocolate2chocolate|.*\blive broadcast|.*\bmini-song|.*\bora esatta|identificaci[oó]n .*|\*{3} .*|coming up\.{0,3})$/i;
+const NOT_CIFT = /\bstation is (on|off)line\b|\bsegnale orario\b|\btop of the hour\b|\bthis station will continue\b|^commercial-free\s+listener-supported$|\s(livestream|nachrichten, wetter und verkehr)$|\bwhatsapp live dj\b|^news \d{3,4}$|%27s\+live\+event/i;
+const sade = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^\p{L}\p{N}]/gu, "");
+export function yayinNotu(p: { artist?: string | null; title?: string | null }, istasyon?: string | null): boolean {
+  const a = (p.artist ?? "").trim(), t = (p.title ?? "").trim();
+  if (!a && !t) return false;
+  const tek = !a || !t || a.toLowerCase() === t.toLowerCase();
+  if (NOT_CIFT.test(`${a} ${t}`)) return true;
+  if (tek && NOT_TEK.test(a || t)) return true;
+  if (istasyon) {
+    const i = sade(istasyon), s = sade(a || t);
+    // Sanatçı alanında radyonun kendi adı. NTS programın adını, bazıları da "Sanatçı - Şarkı"yı başlığa yazar: onlar kalır.
+    if (s.length >= 4 && s === i && (tek || (!/^nts\b/i.test(istasyon) && !/\S - \S/.test(t)))) return true;
+    if (tek && s.length >= 6 && (i.startsWith(s) || s.startsWith(i))) return true;
+  }
+  return false;
+}

@@ -16,7 +16,7 @@ const METIN = {
     yer: "Şehir, ülke",
     notlar: "Not (birden çok kanalınız varsa adlarını ve adreslerini buraya yazabilirsiniz)",
     onay:
-      "Bu radyonun sahibi ya da yetkilisiyim. nowby. uygulamalarında ve nowby.co'da resmî yayın adresimizin ve yayındaki şarkı bilgisinin gösterilmesine izin veriyorum. İzni istediğim zaman hello@nowby.co adresine yazarak geri alabilirim.",
+      "Bu radyonun sahibi ya da yetkilisiyim. nowby. uygulamalarında ve nowby.co'da resmî yayın adresimizin ve yayındaki şarkı bilgisinin gösterilmesine, şarkı bilgisinin çaldığı gün ve saatle birlikte arşivde saklanmasına izin veriyorum. Ses kaydedilmez. İzni istediğim zaman hello@nowby.co adresine yazarak geri alabilirim.",
     gonder: "Başvuruyu gönder",
     gonderiliyor: "Gönderiliyor…",
     tesekkur: "Teşekkürler. Başvurunuzu aldım; yayını dinleyip kontrol ettikten sonra size e-postayla yazacağım.",
@@ -33,7 +33,7 @@ const METIN = {
     yer: "City, country",
     notlar: "Note (if you run several channels, list their names and stream URLs here)",
     onay:
-      "I own or represent this station. I allow nowby. apps and nowby.co to show our official stream and the song information in it. I can withdraw this permission at any time by writing to hello@nowby.co.",
+      "I own or represent this station. I allow nowby. apps and nowby.co to show our official stream and the song information in it, and to keep that song information in the archive with the day and time it played. No audio is recorded. I can withdraw this permission at any time by writing to hello@nowby.co.",
     gonder: "Send application",
     gonderiliyor: "Sending…",
     tesekkur: "Thank you. I have your application; I will listen to the stream, check it, and write to you by email.",

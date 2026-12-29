@@ -1,6 +1,6 @@
 {
- "son": "2026-12-25",
- "gunSayisi": 86,
+ "son": "2026-12-28",
+ "gunSayisi": 89,
  "turkiye": [
   {
    "sanatci": "Hadise",
@@ -27,20 +27,20 @@
    "sarki": "Şımarık"
   },
   {
-   "sanatci": "Dolu Kadehi Ters Tut",
-   "sarki": "Dilerim Ki"
-  },
-  {
    "sanatci": "Mela Bedel ve Mustafa Sandal",
    "sarki": "İki Tas Çorba"
   },
   {
-   "sanatci": "BLOK3",
-   "sarki": "Sebebi Yar"
+   "sanatci": "Dolu Kadehi Ters Tut",
+   "sarki": "Dilerim Ki"
   },
   {
    "sanatci": "Zeynep Bastık",
    "sarki": "Lan"
+  },
+  {
+   "sanatci": "BLOK3",
+   "sarki": "Sebebi Yar"
   }
  ],
  "dunya": [
@@ -85,11 +85,15 @@
    "sarki": "Patient Zero"
   }
  ],
- "birinciGun": 63,
+ "birinciGun": 66,
  "ulkeler": [
   {
    "sanatci": "Dire Straits",
    "sarki": "Walk of Life"
+  },
+  {
+   "sanatci": "Dire Straits",
+   "sarki": "Money for Nothing"
   },
   {
    "sanatci": "U2",
@@ -98,10 +102,6 @@
   {
    "sanatci": "Toto",
    "sarki": "Africa"
-  },
-  {
-   "sanatci": "Dire Straits",
-   "sarki": "Money for Nothing"
   },
   {
    "sanatci": "U2",

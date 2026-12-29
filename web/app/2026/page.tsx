@@ -73,7 +73,7 @@ export default function Yil2026() {
           Chris Rea oldu: “Driving Home for Christmas”.
         </p>
         <p className={s.metin}>
-          Rea’yı 22 Aralık 2025’te kaybetmiştik. Gidişinin birinci yılında, yıl sonunun en çok çalan şarkısı onunki.
+          Rea’yı 22 Aralık 2025’te kaybetmiştik. Gidişinin birinci yılında, Aralık’ın en çok çalan şarkısı onunki.
         </p>
       </section>
 

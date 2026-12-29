@@ -48,7 +48,7 @@ export default function Year2026() {
           most played song on the world stations we follow was Chris Rea’s “Driving Home for Christmas”.
         </p>
         <p className={s.metin}>
-          We lost Rea on 22 December 2025. One year on, the song playing most as the year ends is his.
+          We lost Rea on 22 December 2025. One year on, the most played song of December is his.
         </p>
       </section>
 

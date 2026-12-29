@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RaporGovde from "@/components/RaporGovde";
 import { gecerliHafta, raporGetir, haftaEtiketi } from "@/lib/rapor";
+import SayfaSema from "@/components/SayfaSema";
 
 export const revalidate = 21600;
 
@@ -18,5 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ hafta: st
 export default async function Sayfa({ params }: { params: Promise<{ hafta: string }> }) {
   const { hafta } = await params;
   if (!gecerliHafta(hafta)) notFound();
-  return <RaporGovde hafta={hafta} r={await raporGetir(hafta)} />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ params })} tur="CollectionPage" ust={{ ad: "Türkiye Radyo Raporu", yol: "/rapor" }} />
+      <RaporGovde hafta={hafta} r={await raporGetir(hafta)} />
+    </>
+  );
 }

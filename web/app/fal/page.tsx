@@ -1,4 +1,5 @@
 import FrekansFali from "@/components/FrekansFali";
+import SayfaSema from "@/components/SayfaSema";
 
 export const metadata = {
   title: "Bugün ne dinlesem? Ruh hâline göre radyo | nowby.",
@@ -8,5 +9,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <FrekansFali />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <FrekansFali />
+    </>
+  );
 }

@@ -5,6 +5,7 @@ import { geceTarihi, KART_BOYUT } from "@/lib/gece-yarisi-kart";
 import { yilinKareleri } from "@/lib/yilin-kareleri";
 import { yilaEk } from "@/lib/yil-ek";
 import "../gece-yarisi.css";
+import SayfaSema from "@/components/SayfaSema";
 
 // Yılbaşı gecesi: her radyoda yerel 00:00'da çalan şarkı. Gece boyunca dolar, sonra arşiv olarak kalır.
 export const dynamic = "force-dynamic";
@@ -37,5 +38,10 @@ export default async function Sayfa({ searchParams }: { searchParams: Promise<Q>
   const { tarih, simdi, deneme } = istekCoz(q);
   const [veri, { kareler }] = await Promise.all([geceYarisi(tarih, simdi), yilinKareleri()]);
   const sorgu = new URLSearchParams(Object.entries({ tarih: q.tarih, yil: q.yil }).filter(([, v]) => v) as [string, string][]).toString();
-  return <GeceYarisi ilk={veri} dil="tr" sorgu={sorgu} deneme={deneme} kareler={kareler} />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ searchParams })} />
+      <GeceYarisi ilk={veri} dil="tr" sorgu={sorgu} deneme={deneme} kareler={kareler} />
+    </>
+  );
 }

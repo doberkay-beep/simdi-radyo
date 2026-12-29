@@ -3,6 +3,7 @@ import GunBatimi from "@/components/GunBatimi";
 import { gunBatimi, istekCoz } from "@/lib/gun-batimi";
 import "../../gece-yarisi.css";
 import "../../gun-batimi.css";
+import SayfaSema from "@/components/SayfaSema";
 
 // English twin of /gun-batimi.
 export const dynamic = "force-dynamic";
@@ -22,5 +23,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 export default async function Page({ searchParams }: { searchParams: Promise<Q> }) {
   const { simdi, deneme } = istekCoz(await searchParams);
-  return <GunBatimi ilk={await gunBatimi(simdi, deneme)} dil="en" />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ searchParams })} />
+      <GunBatimi ilk={await gunBatimi(simdi, deneme)} dil="en" />
+    </>
+  );
 }

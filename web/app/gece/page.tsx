@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 import { sarkiSlug } from "@/lib/seoslug";
+import SayfaSema from "@/components/SayfaSema";
 
 // Gece 3 Listesi — Uykusuzların Listesi: son 7 gecenin 02:00–04:59'u.
 export const revalidate = 1800;
@@ -24,6 +25,7 @@ export default async function Sayfa() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-10">
+      <SayfaSema meta={metadata} />
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
         <Link href="/" className="nav-link">nowby.</Link> · 02:00 – 05:00 · son 7 gece
       </p>

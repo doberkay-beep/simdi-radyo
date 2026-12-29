@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Kesif from "@/components/Kesif";
 import { dilSunucu } from "@/lib/dil-sunucu";
+import SayfaSema from "@/components/SayfaSema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dil = await dilSunucu();
@@ -15,5 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <Kesif />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata()} />
+      <Kesif />
+    </>
+  );
 }

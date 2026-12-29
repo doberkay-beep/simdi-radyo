@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Archive from "@/components/Archive";
 import { GUN_LISTESI } from "@/lib/gun-listesi";
+import SayfaSema from "@/components/SayfaSema";
 
 // Saatli bugün/dün listesi olan radyoların görünen adları.
 const ADLAR: Record<string, string> = { "joy-turk": "JoyTürk", "show-radyo": "Show Radyo", "radyo-viva": "Radyo Viva", "max-fm": "Max FM" };
@@ -19,5 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArsivPage() {
-  return <Archive gunRadyolari={GUN_RADYOLARI} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
+      <Archive gunRadyolari={GUN_RADYOLARI} />
+    </>
+  );
 }

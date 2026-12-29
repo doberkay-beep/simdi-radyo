@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Archive from "@/components/Archive";
+import SayfaSema from "@/components/SayfaSema";
 
 // Arşivin İngilizce adresi: saatler okuyanın kendi saatiyle, paylaşılan bağlantı mutlak an (?at=…Z).
 export const metadata: Metadata = {
@@ -14,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArchivePageEn() {
-  return <Archive ingilizce />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
+      <Archive ingilizce />
+    </>
+  );
 }

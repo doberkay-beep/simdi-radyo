@@ -1,4 +1,5 @@
 import CanliHarita from "@/components/CanliHarita";
+import SayfaSema from "@/components/SayfaSema";
 
 export const metadata = {
   title: "Canlı Harita — dünyada şu an çalan radyolar | nowby.",
@@ -9,5 +10,10 @@ export const metadata = {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ embed?: string }> }) {
   const p = await searchParams;
-  return <CanliHarita embed={p.embed === "1"} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <CanliHarita embed={p.embed === "1"} />
+    </>
+  );
 }

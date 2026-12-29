@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import SayfaSema from "@/components/SayfaSema";
 
 // 10 Kasım 2026 sabahı, 08.50–09.15 arası Türkiye radyolarının gönderdiği şarkı bilgisinden
 // (plays tablosu) ELLE ayıklandı: yalnız adında açıkça 10 Kasım / Atatürk / siren / İstiklal
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
 export default function OnKasim() {
   return (
     <div className="min-h-screen" style={{ background: "var(--bg)" }}>
+      <SayfaSema meta={metadata} />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-12 flex items-center justify-between">
           <Link href="/" className="brand text-[17px] font-semibold tracking-tight">

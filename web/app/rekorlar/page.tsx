@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 import { sarkiSlug } from "@/lib/seoslug";
+import SayfaSema from "@/components/SayfaSema";
 
 // REKORLAR — arşivin şov vitrini: paylaşılası uç değerler.
 export const revalidate = 3600;
@@ -53,6 +54,7 @@ export default async function Sayfa() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-10">
+      <SayfaSema meta={metadata} tur="CollectionPage" />
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
         <Link href="/" className="nav-link">nowby.</Link> · arşivin uç değerleri
       </p>

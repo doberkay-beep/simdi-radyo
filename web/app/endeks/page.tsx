@@ -41,7 +41,7 @@ export default async function Sayfa() {
 
       <div className="mt-8 grid gap-4">
         {kartlar.map(({ ay, o }) => (
-          <Link
+          <Link prefetch={false}
             key={ay}
             href={`/endeks/${ay}`}
             className="press block rounded-2xl border p-5"

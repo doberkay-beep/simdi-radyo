@@ -232,13 +232,13 @@ export default function Liste({ dil = "tr" }: { dil?: Dil }) {
                   {i + 1}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <Link
+                  <Link prefetch={false}
                     href={`/sarki/${sarkiSlug(s.artist)}--${sarkiSlug(s.title)}`}
                     className={`block truncate font-semibold underline-offset-2 hover:underline ${i < 3 ? "text-lg" : "text-[15px]"}`}
                   >
                     {s.title}
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     href={`/sanatci/${sarkiSlug(s.artist)}`}
                     className="block truncate text-sm underline decoration-dotted underline-offset-4"
                     style={{ color: "var(--muted)" }}

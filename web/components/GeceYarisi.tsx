@@ -51,7 +51,7 @@ const METIN = {
     sonraki: "Next midnight in",
     simdiGiren: "Crossing into the new day now",
     simdiGirenYil: "Crossing into the new year now",
-    istanbul: "Istanbul time",
+    istanbul: "Your time",
     bekliyor: "Not midnight here yet.",
     hazirlaniyor: "It's midnight; gathering the songs from the archive…",
     okunamadi: "The archive couldn't be read just now; try again shortly.",
@@ -94,10 +94,13 @@ function ulkeyeGore(yerler: { ulke: string; sehir: string | null }[]) {
   return [...m.entries()].map(([ulke, s]) => ({ ulke, sehir: s.length ? s.join(", ") : null }));
 }
 
-function istanbulSaati(iso: string, dil: Dil) {
-  return new Intl.DateTimeFormat(dil === "tr" ? "tr-TR" : "en-GB", {
-    day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul",
+/** Türkçe sayfada İstanbul saati; İngilizce sayfada okurun kendi saati (tarayıcı bilinene kadar UTC). */
+function saatYazisi(iso: string, dil: Dil, dilim: string | null) {
+  const tz = dil === "tr" ? "Europe/Istanbul" : dilim ?? "UTC";
+  const saat = new Intl.DateTimeFormat(dil === "tr" ? "tr-TR" : "en-GB", {
+    day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: tz,
   }).format(new Date(iso));
+  return dil === "en" && !dilim ? `${saat} UTC` : `${METIN[dil].istanbul} ${saat}`;
 }
 
 function sure(ms: number, dil: Dil) {
@@ -122,6 +125,7 @@ export default function GeceYarisi({
   const [hiz, setHiz] = useState(1);
   const [yerelGeceYarisi, setYerelGeceYarisi] = useState<number | null>(null);
   const [karelerKapali, setKarelerKapali] = useState(false);
+  const [dilim, setDilim] = useState<string | null>(null);
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") {
       const h = Number(new URLSearchParams(location.search).get("hiz"));
@@ -130,6 +134,7 @@ export default function GeceYarisi({
     // İzleyicinin kendi saatiyle gece yarısı (tarayıcının saat dilimi).
     const [y, a, g] = ilk.tarih.split("-").map(Number);
     setYerelGeceYarisi(new Date(y, a - 1, g).getTime());
+    try { setDilim(Intl.DateTimeFormat().resolvedOptions().timeZone || null); } catch { /* UTC kalır */ }
   }, [ilk.tarih]);
   useEffect(() => {
     const bas = Date.now(), sunucu = bas + fark;
@@ -175,7 +180,7 @@ export default function GeceYarisi({
     <main className="gy" lang={dil}>
       <div className="gy-kap">
         <p className="gy-etiket">
-          <Link href="/" className="nav-link">nowby.</Link> · {deneme ? tarihAdi : `${m.ust} · ${yil - 1} → ${yil}`}
+          <Link href={dil === "en" ? "/en" : "/"} className="nav-link">nowby.</Link> · {deneme ? tarihAdi : `${m.ust} · ${yil - 1} → ${yil}`}
         </p>
         <h1 className="gy-baslik">
           {evre === "sonra" && !deneme ? <Vurgu metin={m.arsivBaslik(yil)} yil={yil} /> : m.baslik}
@@ -192,7 +197,7 @@ export default function GeceYarisi({
             <>
               <p className="gy-etiket">{m.ilk} · {ulkeyeGore(gruplar[0].yerler).map((y) => yerAdi(y, dil)).slice(0, 3).join(", ")}</p>
               <p className="gy-sayac">{sure(ilkAn - simdi, dil)}</p>
-              <p className="gy-kucuk">{m.istanbul} {istanbulSaati(gruplar[0].an, dil)}</p>
+              <p className="gy-kucuk">{saatYazisi(gruplar[0].an, dil, dilim)}</p>
             </>
           )}
           {evre === "sirada" && simdiki && (
@@ -215,7 +220,7 @@ export default function GeceYarisi({
 
         <ol className="gy-gruplar">
           {gruplar.map((g) => (
-            <Grup key={g.an} g={g} dil={dil} simdi={simdi} simdiki={evre === "sirada" && simdiki?.an === g.an} />
+            <Grup key={g.an} g={g} dil={dil} dilim={dilim} simdi={simdi} simdiki={evre === "sirada" && simdiki?.an === g.an} />
           ))}
         </ol>
 
@@ -228,7 +233,7 @@ export default function GeceYarisi({
   );
 }
 
-function Grup({ g, dil, simdi, simdiki }: { g: GyGrup; dil: Dil; simdi: number; simdiki: boolean }) {
+function Grup({ g, dil, dilim, simdi, simdiki }: { g: GyGrup; dil: Dil; dilim: string | null; simdi: number; simdiki: boolean }) {
   const m = METIN[dil];
   const an = Date.parse(g.an);
   // Saat geçti ama sunucudan yeni veri henüz gelmedi: "toplanıyor" de, geri sayımı sıfırda bırakma.
@@ -244,7 +249,7 @@ function Grup({ g, dil, simdi, simdiki }: { g: GyGrup; dil: Dil; simdi: number; 
             ))}
           </p>
           <p className="gy-kucuk">
-            {m.istanbul} {istanbulSaati(g.an, dil)}
+            {saatYazisi(g.an, dil, dilim)}
           </p>
         </div>
       </header>
@@ -262,7 +267,8 @@ function Grup({ g, dil, simdi, simdiki }: { g: GyGrup; dil: Dil; simdi: number; 
                 {s.artist && <span className="gy-sanatci">{s.artist}</span>}
                 {s.sonra && <span className="gy-sonra">{m.sonra}</span>}
               </span>
-              <Link href={`/radyo/${s.slug}`} className="gy-radyo">{s.ad}</Link>
+              {/* prefetch yok: kaydıran her okur yüzlerce radyo sayfasını (ağır istasyon_ozet sorgusu) boşuna ürettirirdi */}
+              <Link href={`/radyo/${s.slug}`} prefetch={false} className="gy-radyo">{s.ad}</Link>
             </li>
           ))}
         </ul>

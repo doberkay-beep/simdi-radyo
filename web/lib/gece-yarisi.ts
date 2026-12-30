@@ -107,6 +107,7 @@ const VARLIK: Record<string, string> = {
   amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " ",
   ouml: "ö", Ouml: "Ö", uuml: "ü", Uuml: "Ü", ccedil: "ç", Ccedil: "Ç", auml: "ä", Auml: "Ä",
   eacute: "é", Eacute: "É", egrave: "è", agrave: "à", aacute: "á", iacute: "í", oacute: "ó",
+  igrave: "ì", ograve: "ò", ugrave: "ù", Agrave: "À", Egrave: "È", Igrave: "Ì", Ograve: "Ò", Ugrave: "Ù",
   uacute: "ú", ntilde: "ñ", Ntilde: "Ñ", szlig: "ß", aring: "å", Aring: "Å", oslash: "ø", Oslash: "Ø",
 };
 const varlikCoz = (s: string) =>
@@ -121,17 +122,22 @@ const bozukUtf8 = (s: string) => {
 };
 // Yayın yazılımının eklediği kısa kimlikler: "3 Stars & A Sun [4ij8]", "Jet Lag §3003707".
 const KIMLIK_EKI = /\s*\[(?=[^\]]*\d)[0-9a-z]{4}\]|\s*§\d{3,}/gi;
+// 30 Ara: boşluk yerine alt çizgi ("YAKTIN_YANDIRDIN_BENI") ve yayında bozulmuş harf ("Gnahorï¿½" → "Gnahor?").
+// Yalnız büyük harfli adlar: "ame_no_parade" grubun kendi yazımıdır.
+const altCizgi = (s: string) => (/^\p{Lu}+(_\p{Lu}+)+$/u.test(s) ? s.replace(/_/g, " ") : s);
+const BOZUK_HARF = /ï¿½|\ufffd/g;
 const ek = (t: string | null) => {
   if (!t) return null;
-  const s = bozukUtf8(varlikCoz(t)).replace(/\s*\{\+?info:[^}]*\}/gi, "").replace(/\.(mp3|m4a|aac|ogg|flac|wav)$/i, "").replace(KIMLIK_EKI, "").trim();
-  return s && !/^(unknown|unknown artist|bilinmiyor|n\/a|-+)$/i.test(s) ? s : null;
+  const s = altCizgi(bozukUtf8(varlikCoz(t)).replace(BOZUK_HARF, "?")).replace(/\s*\{\+?info:[^}]*\}/gi, "").replace(/\.(mp3|m4a|aac|ogg|flac|wav)$/i, "").replace(KIMLIK_EKI, "").trim();
+  return s && !/^(unknown|unknown artist|bilinmiyor|sconosciuto|artista desconocido|desconocido|n\/a|-+)$/i.test(s) ? s : null;
 };
 
 // 24 Ara: 18–24 Aralık gecelerinde şarkı yerine çıkan yayın anonsları (saat, haber, tanıtım, kuşak adı).
 // Bilerek dar: yalnız görülen biçimler. Sanatçısı olan "Time", "Radio…", "…Live" gibi gerçek şarkılara dokunmaz.
 const ANONS = /\.radio\b|mini-song|segnale orario|ora esatta|notiziario|radiogiornale|giornale radio|musikpodcast|(^|\s)haberler[iİı]\s*$|hiç bitmeyen radyo\s*!*\s*$/i; // sonuncusu 25 Ara: Borusan Klasik'in tanıtım cümlesi (sanatçı alanında radyonun adı var)
 const ANONS_BAS = /^\s*promo\s+\S|^\s*(arabic|italian|french|spanish|german|english|portuguese|greek|turkish) love songs\s*$/i;
-const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news)\s*$|^[a-z]*\d[a-z]{8,}$/i; // yalnız sanatçı yokken
+// 30 Ara: haber bülteni ("*** hr2 Nachrichten"), kuşak adı ("*** Das Kulturradio"), istasyon anonsu ("Identificación …"), "files".
+const ANONS_ADSIZ = /^\s*(time|powerapp|promo|spot|news|files?|return.to.program)\s*$|^\s*\*{3}|^\s*([\w-]+\s+)?nachrichten\s*$|^\s*identificaci[oó]n\b|\bsweep(er)?s?\s*\d+\s*$|^[a-z]*\d[a-z]{8,}$/i; // yalnız sanatçı yokken
 
 /** Arşiv satırını şarkıya çevirir; reklam, anons ve yayın dolgusu için null. /api/archive de kullanır. */
 export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
@@ -151,6 +157,8 @@ export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   }
   if (artist && title && artist.toLowerCase() === title.toLowerCase()) artist = null; // "Özledim - Özledim"
   if (artist && /^none$/i.test(artist)) artist = null; // boş alanın yazıya dönmüş hâli
+  if (artist && /^(liners?|sweepers?)$/i.test(artist)) return null; // "LINERS — Fred Film Radio - Liners 4"
+  if (!title && artist && /\bsweep(er)?s?\s*\d+\s*$/i.test(artist)) return null; // "Distorsion Punto FM Sweep 5"
   if (title && (ANONS.test(title) || ANONS_BAS.test(title))) return null;
   if (!artist && title) {
     if (ANONS_ADSIZ.test(title)) return null;
@@ -164,6 +172,7 @@ export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (artist && ad.length >= 6 && artist.toLowerCase().startsWith(ad + " ")) return null; // "Borusan Klasik Radyo — …" (tanıtım sözü)
   if (artist && /radio|radyo/i.test(artist) && artist.toLowerCase() !== ad && ad.startsWith(artist.toLowerCase())) return null; // "FRED FILM RADIO — Korean"
   if (artist && artist.toLowerCase() === ad) artist = null; // "Breathing — Radyo Gökçeada"
+  if (!artist && title && ANONS_ADSIZ.test(title)) return null; // "MANGORADIO — Nachrichten": sanatçı alanında radyonun kendi adı
   if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad) || (title.length >= 6 && ad.startsWith(title.toLowerCase())))) return null; // "Deutschlandfunk" — "Deutschlandfunk | DLF | MP3 128k"
   return { ad: r.name, artist, title: title ? parcaAdi(title) : null, sonra };
 }
@@ -198,7 +207,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v6"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v8"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

@@ -34,8 +34,8 @@ export default function RadyoEkleSayfa({ en = false }: { en?: boolean }) {
         <div className="read mb-10 flex flex-col gap-5 text-[18px] leading-relaxed" style={{ color: "var(--fg)" }}>
           <p>
             {en
-              ? "nowby. lists a station only with its owner's permission. If you run a radio station, you can give that permission here, in your own words, in a minute."
-              : "nowby. bir radyoyu yalnız sahibinin izniyle listeler. Bir radyonuz varsa bu izni burada, bir dakikada kendiniz verebilirsiniz."}
+              ? "Only stations that have given written permission can be played in the nowby. apps. If you run a radio station, you can give that permission here, in your own words, in a minute."
+              : "nowby. uygulamalarında yalnız yazılı izin veren radyolar çalar. Bir radyonuz varsa bu izni burada, bir dakikada kendiniz verebilirsiniz."}
           </p>
           <ul className="flex flex-col gap-2 pl-5" style={{ listStyle: "disc" }}>
             {madde.map((x) => <li key={x}>{x}</li>)}

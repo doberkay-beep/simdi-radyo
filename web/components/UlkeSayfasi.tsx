@@ -128,7 +128,7 @@ export default async function UlkeSayfasi({ kod, dil }: { kod: UlkeKodu; dil: "t
             {stations.map((s) => {
               const c = s.accent_color || DEFAULT_ACCENT;
               return (
-                <Link
+                <Link prefetch={false}
                   key={s.slug}
                   href={`/radyo/${s.slug}`}
                   className="press flex items-center gap-3 border-b py-3"

@@ -1,6 +1,6 @@
 import { json } from "@/lib/json";
 import { aktifIstasyonlar } from "@/lib/now";
-import { dinleyiciUlkesi, gorunur, kilitAcikMi, ULKE_BASLIGI } from "@/lib/ulke-kilidi";
+import { dinleyiciUlkesi, kilitAcikMi, radyoGorunur, ULKE_BASLIGI } from "@/lib/ulke-kilidi";
 
 // Canlı veri okur → istek anında çalışır. Cache'i CDN başlığıyla veriyoruz.
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
     // Ülke kilidi yalnız uygulama listesinde (site ses çalmaz). Kapalıyken yanıt ve önbellek aynen kalır.
     const kilit = uygulama && kilitAcikMi();
     const ulke = kilit ? dinleyiciUlkesi(req) : null;
-    const stations = tum.filter((s) => (!kume || kume.has(s.slug)) && (!kilit || gorunur(s.country, ulke)));
+    const stations = tum.filter((s) => (!kume || kume.has(s.slug)) && (!kilit || radyoGorunur(s.slug, s.country, ulke)));
     return json(
       { stations },
       {

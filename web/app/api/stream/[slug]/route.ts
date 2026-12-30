@@ -1,5 +1,5 @@
 import { getSupabase } from "@/lib/supabase";
-import { dinleyiciUlkesi, gorunur, kilitAcikMi } from "@/lib/ulke-kilidi";
+import { dinleyiciUlkesi, kilitAcikMi, radyoGorunur } from "@/lib/ulke-kilidi";
 import { istasyonUlkesi } from "@/lib/ulkeler";
 
 // Ses akışı yönlendiricisi — istek anında çalışır, cache'lenmez.
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
   // Ülke kilidi (lib/ulke-kilidi): kapalıyken bu satırın etkisi yok.
-  if (kilitAcikMi() && !gorunur(istasyonUlkesi(slug), dinleyiciUlkesi(request))) {
+  if (kilitAcikMi() && !radyoGorunur(slug, istasyonUlkesi(slug), dinleyiciUlkesi(request))) {
     return new Response("bu radyo bulunduğun ülkede açılamıyor", { status: 451, headers: { "Cache-Control": "no-store" } });
   }
   const supabase = getSupabase();

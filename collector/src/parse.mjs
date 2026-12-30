@@ -52,6 +52,8 @@ const IMAJ = /(^|[\s_-])(imaging|station[\s_-]?id|sweepers?)([\s_-]|$)/i;
 // Tek bir yayına özgü reklam ve anonslar (istasyon adının başına göre).
 const YAYINA_OZGU = [
   // Botflix Radioo: "Robot Jewelry Expo Ad", "DJ BotLord - Radioo ID - …", "Botropolis Local Radio - …"
+  // Epic Pur Radio (laut.fm): "DJ.Epic - DJ.Epic Techno Jingle 1", "Buchwerbung", "laut.fm - Nachrichten & Wetter"
+  { ad: /^epic pur/i, cop: /\bjingles?\b|werbung\b|^laut\.fm\b|\bnachrichten\b/i },
   { ad: /^botflix/i, cop: /\bad$|^dj botlord\b|^botflix\b|^botropolis\b/i },
 ];
 

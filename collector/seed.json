@@ -8908,5 +8908,35 @@
     "is_active": true,
     "sort_order": 7211,
     "country": "us"
+  },
+  {
+    "slug": "epic-pur-epic",
+    "name": "Epic Pur Radio (EPIC)",
+    "city": "Maxhütte-Haidhof",
+    "frequency": null,
+    "stream_url": "https://stream.laut.fm/epic",
+    "homepage": "https://www.epic-pur-radio.de/",
+    "accent_color": "#8f45d8",
+    "band": "int",
+    "genre": "rock",
+    "metadata_quality": "good",
+    "is_active": true,
+    "sort_order": 7212,
+    "country": "de"
+  },
+  {
+    "slug": "epic-pur-radio",
+    "name": "Epic Pur Radio",
+    "city": "Maxhütte-Haidhof",
+    "frequency": null,
+    "stream_url": "https://stream.laut.fm/epic-pur-radio",
+    "homepage": "https://www.epic-pur-radio.de/",
+    "accent_color": "#d8372f",
+    "band": "int",
+    "genre": "pop",
+    "metadata_quality": "good",
+    "is_active": true,
+    "sort_order": 7213,
+    "country": "de"
   }
 ]

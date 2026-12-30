@@ -8,7 +8,7 @@
 
 import Link from "next/link";
 import { BolumMenusu } from "@/components/SiteUst";
-import { useDil } from "@/lib/i18n";
+import { dilYaz, useDil } from "@/lib/i18n";
 import DilToggle from "@/components/DilToggle";
 import ThemeToggle from "@/components/ThemeToggle";
 import SuAn, { type SuAnSatir } from "@/components/SuAn";
@@ -75,24 +75,31 @@ function mevsimDuyurusu(t = new Date()): Duyuru | null {
   return null;
 }
 
-export default function Vitrin({ suAn }: { suAn: SuAnSatir[] }) {
+/** sabit="en": /en girişi; dil ziyaretçiye göre değişmez, TR düğmesi Türkçe ana sayfaya götürür. */
+export default function Vitrin({ suAn, sabit }: { suAn: SuAnSatir[]; sabit?: "en" }) {
   const { dil } = useDil();
-  const en = dil === "en";
+  const en = sabit === "en" || dil === "en";
   const duyuru = mevsimDuyurusu();
 
   return (
-    <main className="vt">
+    <main className="vt" lang={sabit}>
       {/* Gök: açılış (berkaydogan.co ana sayfasıyla aynı kurgu); aşağıdaki sayfa onun üstüne biner. */}
       <div className="vt-ufuk">
       <div className="vt-kap">
         <header className="vt-ust">
-          <Link href="/" className="vt-logo" aria-label="nowby.">
+          <Link href={sabit ? "/en" : "/"} className="vt-logo" aria-label="nowby.">
             nowby<b>.</b>
           </Link>
           <BolumMenusu
             ekler={
               <span className="vt-ayar">
-                <DilToggle />
+                {sabit ? (
+                  <Link href="/" lang="tr" hrefLang="tr" onClick={() => dilYaz("tr")} aria-label="Türkçe" className="press rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: "var(--line)", color: "var(--muted)" }}>
+                    TR
+                  </Link>
+                ) : (
+                  <DilToggle />
+                )}
                 <ThemeToggle />
               </span>
             }
@@ -120,6 +127,12 @@ export default function Vitrin({ suAn }: { suAn: SuAnSatir[] }) {
               Google Play
             </a>
           </div>
+          {sabit && (
+            <Link className="vt-duyuru" href="/en/that-minute">
+              <span className="nokta" aria-hidden="true" />
+              Missed a song? <i>Go back to that minute</i> →
+            </Link>
+          )}
           {duyuru && (
             <Link className="vt-duyuru" href={en ? duyuru.enHref : duyuru.trHref}>
               <span className="nokta" aria-hidden="true" />
@@ -224,10 +237,10 @@ export default function Vitrin({ suAn }: { suAn: SuAnSatir[] }) {
             {en && <p className="vt-giris">Public broadcasters too: with permission from ORF and Latvijas Radio.</p>}
           </div>
           <div className="vt-liste3">
-            <a href={IZIN_MAIL}>
+            <a href={sabit ? "/en/add-your-radio-station" : IZIN_MAIL}>
               <div>
                 <b>{en ? "Be in the apps" : "Uygulamada yer alın"}</b>
-                <span>{en ? "Give permission in a one-line email; you are added the same day." : "Tek satırlık bir e-postayla izin verin; aynı gün eklenir."}</span>
+                <span>{sabit ? "Give your permission in a short form. Every application is checked by hand." : en ? "Give permission in a one-line email; you are added the same day." : "Tek satırlık bir e-postayla izin verin; aynı gün eklenir."}</span>
               </div>
               <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </a>

@@ -59,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.7,
     })),
+    { url: `${BASE}/en`, changeFrequency: "hourly", priority: 0.9 },
     { url: `${BASE}/en/countries`, changeFrequency: "weekly", priority: 0.7 },
     ...doluUlkeler().map((k) => ({
       url: `${BASE}/en/country/${ulkeSlugEn(k)}`,

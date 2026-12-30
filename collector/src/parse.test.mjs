@@ -157,7 +157,7 @@ check("Best Slow: ters ve alt çizgili adlar düzelir, sondaki * düşer", () =>
 });
 check("Epic Pur jingle, reklam ve haberleri çöp, şarkıları kalır", () => {
   for (const ad of ["Epic Pur Radio", "Epic Pur Radio (EPIC)"]) {
-    for (const x of ["DJ.Epic - DJ.Epic Techno Jingle 1", "Werbung - Buchwerbung", "laut.fm - Nachrichten & Wetter", "Jingle - Epic Pur 3"]) assert.equal(normalizeTitle(x, ad), "");
+    for (const x of ["DJ.Epic - DJ.Epic Techno Jingle 1", "Werbung - Buchwerbung", "laut.fm - Nachrichten & Wetter", "Jingle - Epic Pur 3", "www.kaufland.de - Ein bisschen Verbraucherinformationen ..."]) assert.equal(normalizeTitle(x, ad), "");
     for (const x of ["DJ.Epic - Die Hexe von Avalon", "Wind Rose - Diggy Diggy Hole", "dArtagnan - Feuer & Flamme", "Savanna Teas - Glitter in My Veins"]) assert.equal(normalizeTitle(x, ad), x);
   }
   assert.equal(normalizeTitle("DJ.Epic - DJ.Epic Techno Jingle 1", "KEXP"), "DJ.Epic - DJ.Epic Techno Jingle 1");

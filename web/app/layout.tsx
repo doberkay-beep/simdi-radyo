@@ -24,7 +24,7 @@ export const metadata = {
   keywords: ["radyo", "canlı radyo", "şu an çalan", "Turkish radio", "now playing", "live radio"],
   alternates: {
     canonical: "/",
-    languages: { "tr-TR": "/", "en": "/", "x-default": "/" },
+    languages: { "tr-TR": "/", "en": "/en", "x-default": "/en" },
   },
   // iPhone Safari'de üstte "nowby uygulaması" şeridi (17 Kas 2026). İzinli radyo sayfaları
   // aynı alanı app-argument ile ezer: dokununca o radyo çalar.

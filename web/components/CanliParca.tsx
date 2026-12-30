@@ -24,6 +24,7 @@ export default function CanliParca({
   etiket,
   canliEtiket = "canlı",
   bosMetin,
+  sanatciBagi = false,
 }: {
   slug: string;
   initial: string | null;
@@ -31,6 +32,8 @@ export default function CanliParca({
   etiket: string;
   canliEtiket?: string;
   bosMetin: string;
+  /** Sanatçı sayfası yalnız Türkiye radyolarının sayımından doğar; öteki radyolarda ad bağlantısız yazılır (404 olmasın). */
+  sanatciBagi?: boolean;
 }) {
   const [track, setTrack] = useState<string | null>(initial);
   // Sanatçı adı ayrı tutulur → "şu an çalıyor"da sanatçı sayfasına bağlantı.
@@ -82,9 +85,9 @@ export default function CanliParca({
         )}
       </div>
       <div className="mt-1 text-2xl font-semibold">
-        {track && artist && track.startsWith(`${artist} — `) ? (
+        {sanatciBagi && track && artist && track.startsWith(`${artist} — `) ? (
           <>
-            <a href={`/sanatci/${sarkiSlug(artist)}`} className="underline decoration-dotted underline-offset-4">
+            <a rel="nofollow" href={`/sanatci/${sarkiSlug(artist)}`} className="underline decoration-dotted underline-offset-4">
               {artist}
             </a>
             {track.slice(artist.length)}

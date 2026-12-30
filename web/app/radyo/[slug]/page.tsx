@@ -49,6 +49,7 @@ type Station = {
   homepage: string | null;
   meta_gizli?: boolean;
   logo_url?: string | null;
+  band?: string | null;
 };
 
 async function getStation(slug: string): Promise<Station | null> {
@@ -56,7 +57,7 @@ async function getStation(slug: string): Promise<Station | null> {
     const supa = getSupabase();
     const { data } = await supa
       .from("stations")
-      .select("id, slug, name, city, frequency, accent_color, genre, homepage, meta_gizli, logo_url, app_izinli")
+      .select("id, slug, name, city, frequency, accent_color, genre, homepage, meta_gizli, logo_url, app_izinli, band")
       .eq("slug", slug)
       .eq("is_active", true)
       .maybeSingle();
@@ -377,7 +378,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           <h1 className={s.name.length > 26 ? "radyo-ad enuzun" : s.name.length > 13 ? "radyo-ad uzun" : "radyo-ad"}>{s.name}</h1>
           {istasyonTanimi(slug, dil) && <p className="radyo-tanim">{istasyonTanimi(slug, dil)}</p>}
           {sarkili && <div className="radyo-calan">
-            <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} />
+            <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} sanatciBagi={s.band === "tr"} />
           </div>}
           <div data-yer="radyo-ust"><StationPlayer slug={slug} name={s.name} accent="#3fb8c0" izinli={s.app_izinli === true} resmiSite={s.homepage ?? null} /></div>
           {sarkili && <div className="radyo-yanlis"><YanlisSarki slug={slug} /></div>}

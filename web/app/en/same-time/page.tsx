@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AyniAnda from "@/components/AyniAnda";
 import { dunyaAnlari } from "@/lib/dunyaAnlari";
+import SayfaSema from "@/components/SayfaSema";
 
 export const revalidate = 300;
 
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  return <AyniAnda anlar={await dunyaAnlari(60)} dil="en" />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <AyniAnda anlar={await dunyaAnlari(60)} dil="en" />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Liste from "@/components/Liste";
 import { ULKELER, doluUlkeler, type UlkeKodu } from "@/lib/ulkeler";
+import SayfaSema from "@/components/SayfaSema";
 
 // nowby. CHART (EN) — the same live count as /liste, opening on the world list.
 // Title and description follow ?ulke= (e.g. /en/chart?ulke=jp).
@@ -27,6 +28,11 @@ export async function generateMetadata({ searchParams }: PageProps<"/en/chart">)
   };
 }
 
-export default function ChartPageEn() {
-  return <Liste dil="en" />;
+export default function ChartPageEn({ searchParams }: PageProps<"/en/chart">) {
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ searchParams } as PageProps<"/en/chart">)} tur="CollectionPage" />
+      <Liste dil="en" />
+    </>
+  );
 }

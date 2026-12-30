@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RaporGovde from "@/components/RaporGovde";
 import { buHafta, raporGetir, haftaEtiketi } from "@/lib/rapor";
+import SayfaSema from "@/components/SayfaSema";
 
 // Haftalık Türkiye Radyo Raporu — bu hafta (sürüyor). Veri günlük sayım tablosundan.
 export const revalidate = 3600;
@@ -16,5 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Sayfa() {
   const h = buHafta();
-  return <RaporGovde hafta={h} r={await raporGetir(h)} />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata()} tur="CollectionPage" />
+      <RaporGovde hafta={h} r={await raporGetir(h)} />
+    </>
+  );
 }

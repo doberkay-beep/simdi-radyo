@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RadyoEkleSayfa from "@/components/RadyoEkleSayfa";
+import SayfaSema from "@/components/SayfaSema";
 
 // English twin of /radyonu-ekle.
 export const metadata: Metadata = {
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <RadyoEkleSayfa en />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <RadyoEkleSayfa en />
+    </>
+  );
 }

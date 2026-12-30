@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import RadyoEkleSayfa from "@/components/RadyoEkleSayfa";
 import { dilSunucu } from "@/lib/dil-sunucu";
+import SayfaSema from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: "Radyo ekle: radyonu nowby.'a ekle",
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
 // Tarayıcısı Türkçe olmayan İngilizce sayfaya gider; "Türkçe" bağlantısı (?dil=tr) burada kalır.
 export default async function RadyonuEkle({ searchParams }: { searchParams: Promise<{ dil?: string }> }) {
   if ((await searchParams).dil !== "tr" && (await dilSunucu()) === "en") redirect("/en/add-your-radio-station");
-  return <RadyoEkleSayfa />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <RadyoEkleSayfa />
+    </>
+  );
 }

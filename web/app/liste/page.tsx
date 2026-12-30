@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Liste from "@/components/Liste";
 import { ULKELER, doluUlkeler, type UlkeKodu } from "@/lib/ulkeler";
+import SayfaSema from "@/components/SayfaSema";
 
 // Başlık ve açıklama seçili ülkeye göre (/liste?ulke=jp); parametresiz sayfa Türkiye ve dünya için genel başlığı taşır.
 const DOLU = doluUlkeler();
@@ -31,6 +32,11 @@ export async function generateMetadata({ searchParams }: PageProps<"/liste">): P
   };
 }
 
-export default function Page() {
-  return <Liste />;
+export default function Page({ searchParams }: PageProps<"/liste">) {
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ searchParams } as PageProps<"/liste">)} tur="CollectionPage" />
+      <Liste />
+    </>
+  );
 }

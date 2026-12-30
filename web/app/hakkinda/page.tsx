@@ -6,6 +6,7 @@ import { gununDizesi } from "@/lib/sozler";
 import { dilSunucu } from "@/lib/dil-sunucu";
 import { IstasyonOner } from "@/components/GeriBildirim";
 import { DESTEK_URL } from "@/lib/destek";
+import SayfaSema from "@/components/SayfaSema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dil = await dilSunucu();
@@ -24,6 +25,7 @@ export default async function Hakkinda() {
   const en = dil === "en";
   return (
     <div className="min-h-screen" style={{ background: "var(--bg)" }}>
+      <SayfaSema meta={generateMetadata()} tur="AboutPage" />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-10 flex items-end justify-between">
           <div>

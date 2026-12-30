@@ -4,6 +4,7 @@ import { DENEMELER, gununDenemesi } from "@/lib/denemeler";
 import { DIZELER, EPIGRAFLAR } from "@/lib/sozler";
 import Muhur from "@/components/Muhur";
 import ThemeToggle from "@/components/ThemeToggle";
+import SayfaSema from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: "Yazılar — radyo üzerine denemeler | nowby.",
@@ -25,6 +26,7 @@ export default function Page() {
 
   return (
     <div className="spread min-h-screen" style={{ ["--accent" as string]: "var(--glow)" }}>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-8 flex items-start justify-between">
           <div>

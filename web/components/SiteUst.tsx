@@ -105,13 +105,13 @@ export default function SiteUst() {
   }, []);
 
   // Vercel ana sayfayı arka planda yenilerken adres "/index" gelebiliyor; o zaman menü iki kez çıkıyordu (22 Ara 2026).
-  if (!yol || yol === "/" || yol === "/index" || GIZLI.some((g) => yol === g || yol.startsWith(g + "/"))) return null;
+  if (!yol || ["/", "/index", "/en", "/en/index"].includes(yol) || GIZLI.some((g) => yol === g || yol.startsWith(g + "/"))) return null;
   if (uygulamaIci) return null;
 
   return (
     <div className="sm-ust">
       <div className="sm-kap">
-        <Link href="/" className="sm-logo" aria-label="nowby.">
+        <Link href={yol.startsWith("/en/") ? "/en" : "/"} className="sm-logo" aria-label="nowby.">
           nowby<b>.</b>
         </Link>
         <BolumMenusu />

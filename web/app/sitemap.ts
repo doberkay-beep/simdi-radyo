@@ -60,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.7,
     })),
+    { url: `${BASE}/en`, changeFrequency: "hourly", priority: 0.9 },
     { url: `${BASE}/en/countries`, changeFrequency: "weekly", priority: 0.7 },
     ...doluUlkeler().map((k) => ({
       url: `${BASE}/en/country/${ulkeSlugEn(k)}`,
@@ -91,6 +92,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/nabiz`, changeFrequency: "hourly", priority: 0.8 },
     { url: `${BASE}/arsiv`, changeFrequency: "daily", priority: 0.5 },
     { url: `${BASE}/en/archive`, changeFrequency: "daily", priority: 0.5 },
+    { url: `${BASE}/o-dakika`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/en/that-minute`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/rozet`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/hakkinda`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${BASE}/radyonu-ekle`, changeFrequency: "monthly", priority: 0.5 },

@@ -3,6 +3,7 @@ import RadyoGunu from "@/components/RadyoGunu";
 import { radyoGunu } from "@/lib/radyo-gunu";
 import "../gece-yarisi.css";
 import "../radyo-gunu.css";
+import SayfaSema from "@/components/SayfaSema";
 
 // 13 Şubat Dünya Radyo Günü: aynı dakikada dünya radyoları.
 export const revalidate = 300;
@@ -16,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Sayfa() {
-  return <RadyoGunu v={await radyoGunu()} dil="tr" />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <RadyoGunu v={await radyoGunu()} dil="tr" />
+    </>
+  );
 }

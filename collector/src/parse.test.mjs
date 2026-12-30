@@ -142,3 +142,23 @@ check("Botflix reklam ve anonsları çöp, şarkıları kalır", () => {
   assert.equal(normalizeTitle("Nada Surf - Always Bad", "KEXP"), "Nada Surf - Always Bad");
   assert.equal(normalizeTitle("Robot Jewelry Expo Ad", "KEXP"), "Robot Jewelry Expo Ad");
 });
+check("Best Slow: ters ve alt çizgili adlar düzelir, sondaki * düşer", () => {
+  const b = (x) => normalizeTitle(x, "Best Slow");
+  assert.equal(b("BEYAZ `_EBRU GUNDES"), "EBRU GUNDES - BEYAZ");
+  assert.equal(b("BIR_DEVIR_BITTI_EBRU GUNDES"), "EBRU GUNDES - BIR DEVIR BITTI");
+  assert.equal(b("BIR OMUR YETMEZ KI `_MUSLUM GURSES"), "MUSLUM GURSES - BIR OMUR YETMEZ KI");
+  assert.equal(b("GUN_AGARDI_EBRU GUNDES [+] MURAT BOZ"), "EBRU GUNDES & MURAT BOZ - GUN AGARDI");
+  assert.equal(b("Sertab Erener - Bu Boyle (Akustık) *"), "Sertab Erener - Bu Boyle (Akustık)");
+  assert.equal(b("Gulsen - Delıkanlım"), "Gulsen - Delıkanlım");
+  assert.equal(b("Best Slow"), "");
+  assert.equal(normalizeTitle("BEYAZ `_EBRU GUNDES", "Best Hit"), "BEYAZ `_EBRU GUNDES");
+  const p = parseFor("best-slow", b("SARI SACLARINDAN SEN SUCLUSUN_MUSLUM GURSES"));
+  assert.equal(p.artist, "MUSLUM GURSES"); assert.equal(p.title, "SARI SACLARINDAN SEN SUCLUSUN");
+});
+check("Epic Pur jingle, reklam ve haberleri çöp, şarkıları kalır", () => {
+  for (const ad of ["Epic Pur Radio", "Epic Pur Radio (EPIC)"]) {
+    for (const x of ["DJ.Epic - DJ.Epic Techno Jingle 1", "Werbung - Buchwerbung", "laut.fm - Nachrichten & Wetter", "Jingle - Epic Pur 3", "www.kaufland.de - Ein bisschen Verbraucherinformationen ..."]) assert.equal(normalizeTitle(x, ad), "");
+    for (const x of ["DJ.Epic - Die Hexe von Avalon", "Wind Rose - Diggy Diggy Hole", "dArtagnan - Feuer & Flamme", "Savanna Teas - Glitter in My Veins"]) assert.equal(normalizeTitle(x, ad), x);
+  }
+  assert.equal(normalizeTitle("DJ.Epic - DJ.Epic Techno Jingle 1", "KEXP"), "DJ.Epic - DJ.Epic Techno Jingle 1");
+});

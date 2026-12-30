@@ -4,6 +4,7 @@ import { geceYarisi, istekCoz } from "@/lib/gece-yarisi";
 import { geceTarihi, KART_BOYUT } from "@/lib/gece-yarisi-kart";
 import { yilinKareleri } from "@/lib/yilin-kareleri";
 import "../../gece-yarisi.css";
+import SayfaSema from "@/components/SayfaSema";
 
 // English twin of /gece-yarisi.
 export const dynamic = "force-dynamic";
@@ -36,5 +37,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Q> 
   const { tarih, simdi, deneme } = istekCoz(q);
   const [veri, { kareler }] = await Promise.all([geceYarisi(tarih, simdi), yilinKareleri()]);
   const sorgu = new URLSearchParams(Object.entries({ tarih: q.tarih, yil: q.yil }).filter(([, v]) => v) as [string, string][]).toString();
-  return <GeceYarisi ilk={veri} dil="en" sorgu={sorgu} deneme={deneme} kareler={kareler} />;
+  return (
+    <>
+      <SayfaSema meta={generateMetadata({ searchParams })} />
+      <GeceYarisi ilk={veri} dil="en" sorgu={sorgu} deneme={deneme} kareler={kareler} />
+    </>
+  );
 }

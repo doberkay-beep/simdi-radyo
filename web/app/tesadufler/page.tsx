@@ -3,6 +3,7 @@ import { DunyaListesi } from "@/components/AyniAnda";
 import SenkronListesi from "@/components/SenkronListesi";
 import { dunyaAnlari } from "@/lib/dunyaAnlari";
 import { senkronDefteri, senkronRekoru } from "@/lib/senkron";
+import SayfaSema from "@/components/SayfaSema";
 
 // Tesadüfler (16 Ara 2026, Berkay): eski "Aynı Anda" (kıtalar arası) ile "Senkron Defteri" (Türkiye içi)
 // tek sayfada. /ayni-anda ve /senkron buraya 308 ile gelir (next.config). Tek tek senkron anları /senkron/[id]'de kalır.
@@ -19,6 +20,7 @@ export default async function Sayfa() {
   const [anlar, defter, rekor] = await Promise.all([dunyaAnlari(60), senkronDefteri(40), senkronRekoru()]);
   return (
     <main className="mx-auto max-w-2xl px-5 py-10" lang="tr">
+      <SayfaSema meta={metadata} tur="CollectionPage" />
       <h1 className="brand text-4xl font-bold leading-tight">Tesadüfler</h1>
       <p className="epigraf mt-3 text-base">
         Radyolar birbirini duymaz. Her biri kendi listesini, kendi saatini çalar. Ama bazen aynı şarkı,

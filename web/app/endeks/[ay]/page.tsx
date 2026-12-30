@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { sarkiSlug } from "@/lib/seoslug";
 import { endeksAylari, ayAdi, type EndeksOzet } from "@/lib/endeks";
+import SayfaSema from "@/components/SayfaSema";
 
 // Ayın endeks sayfası — basın raporunun kalıcı, linklenebilir hali.
 export const revalidate = 3600;
@@ -40,6 +41,7 @@ export default async function Sayfa({ params }: { params: Promise<{ ay: string }
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-10">
+      <SayfaSema meta={{ title: `Türkiye Radyo Endeksi — ${ayAdi(ay)}` }} yol={`/endeks/${ay}`} tur="CollectionPage" ust={{ ad: "Türkiye Radyo Endeksi", yol: "/endeks" }} />
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
         <Link href="/endeks" className="nav-link">TÜRKİYE RADYO ENDEKSİ</Link>
       </p>

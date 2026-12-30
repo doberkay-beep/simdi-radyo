@@ -1,4 +1,5 @@
 import Nabiz from "@/components/Nabiz";
+import SayfaSema from "@/components/SayfaSema";
 
 export const metadata = {
   title: "Şu an radyoda — Türkiye'de şu an en çok çalanlar | nowby.",
@@ -8,5 +9,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Nabiz />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <Nabiz />
+    </>
+  );
 }

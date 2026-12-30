@@ -36,7 +36,7 @@ export default async function Sayfa({ params }: { params: Promise<{ id: string }
         {an.sayi} radyo, aynı anda
       </h1>
       <p className="mt-3 text-xl font-semibold">
-        <Link href={`/sarki/${sarkiSlug(an.artist)}--${sarkiSlug(an.title)}`} className="hover:underline">
+        <Link prefetch={false} href={`/sarki/${sarkiSlug(an.artist)}--${sarkiSlug(an.title)}`} className="hover:underline">
           {an.artist} — {an.title}
         </Link>
       </p>

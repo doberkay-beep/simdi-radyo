@@ -183,7 +183,7 @@ export default function GunBatimi({ ilk, dil }: { ilk: GbVeri; dil: Dil }) {
                         <span className="gy-sanatci gb-yok">{m.sarkiYok}</span>
                       )}
                     </span>
-                    <Link href={`/radyo/${r.slug}`} className="gy-radyo">{r.ad}</Link>
+                    <Link prefetch={false} href={`/radyo/${r.slug}`} className="gy-radyo">{r.ad}</Link>
                   </li>
                 ))}
               </ul>

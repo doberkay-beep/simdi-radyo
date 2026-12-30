@@ -76,7 +76,7 @@ export default async function Sayfa({ params }: { params: Promise<{ slug: string
           </p>
           <h1 className="brand mt-1 text-3xl font-bold tracking-tight">{parcaAdi(o.ad)}</h1>
           <p className="mt-1 text-lg">
-            <Link href={`/sanatci/${aslug}`} className="underline underline-offset-2" style={{ color: "var(--muted)" }}>
+            <Link prefetch={false} href={`/sanatci/${aslug}`} className="underline underline-offset-2" style={{ color: "var(--muted)" }}>
               {o.sanatci}
             </Link>
           </p>
@@ -89,7 +89,7 @@ export default async function Sayfa({ params }: { params: Promise<{ slug: string
               {o.suan.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && " · "}
-                  <Link href={`/radyo/${s.slug}`} className="underline">{s.name}</Link>
+                  <Link prefetch={false} href={`/radyo/${s.slug}`} className="underline">{s.name}</Link>
                 </span>
               ))}{" "}
               — dokun, dinle.
@@ -134,7 +134,7 @@ export default async function Sayfa({ params }: { params: Promise<{ slug: string
         <div className="rounded-2xl border p-5" style={{ borderColor: "var(--line)" }}>
           <p className="text-sm">
             <strong>{o.sanatci}</strong> yine çalınca haber almak için{" "}
-            <Link href={`/sanatci/${aslug}`} className="underline">sanatçı sayfasında</Link> izlemeye al, radar zilini kur.
+            <Link prefetch={false} href={`/sanatci/${aslug}`} className="underline">sanatçı sayfasında</Link> izlemeye al, radar zilini kur.
           </p>
           <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
             Haftanın tam listesi: <Link href="/liste" className="underline">nowby. Listesi →</Link>

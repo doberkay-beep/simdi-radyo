@@ -41,7 +41,7 @@ function turBaslik(t: string): string {
 
 function Tile({ s }: { s: Station }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={`/radyo/${s.slug}`}
       className="press row-in flex items-center gap-3 rounded-xl border p-3"
       style={{ borderColor: "var(--line)" }}

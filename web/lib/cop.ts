@@ -74,17 +74,25 @@ export const ARANAN_SANATCILAR: readonly string[] = ["indila"];
 // "PowerApp" ya da yalnız radyonun kendi adı. Bunlar "şu an çalan" ve arşivde şarkı gibi görünmesin.
 // Yalnız TAM eşleşme: "Time", "News", "TV" gibi kelimeler gerçek sanatçı adı olabilir, o yüzden kısa notlar ancak
 // sanatçı ile başlık AYNIYSA (ayraçsız tek metin) not sayılır.
-const NOT_TEK = /^(dj[\s_-]?talk|powerapp|powerplay|reklame?|reklama|advert(isement)?|ad[\s_-]?break|ad_(stop|start)|commercial-(in|out)|nachrichten.*|news|haberler|time|tv|id\/psa|jingle.*|slogan \d+|spots?|promo|offline|livestream|aphorism about love|mapei\.bg.*|\d{1,3}|[a-z]+\dtienda|chocolate2chocolate|.*\blive broadcast|.*\bmini-song|.*\bora esatta|identificaci[oó]n .*|\*{3} .*|coming up\.{0,3})$/i;
+const NOT_TEK = /^(dj[\s_-]?talk|powerapp|powerplay|reklame?|reklama|advert(isement)?:?|ad[\s_-]?break|ad_(stop|start)|commercial-(in|out)|nachrichten.*|news|haberler|time|tv|id\/psa|jingle.*|slogan \d+|spots?|promo|offline|livestream|aphorism about love|mapei\.bg.*|\d{1,3}|[a-z]+\dtienda|chocolate2chocolate|.*\blive broadcast|.*\bmini-song|.*\bora esatta|identificaci[oó]n .*|\*{3} .*|coming up\.{0,3})$/i;
 const NOT_CIFT = /\bstation is (on|off)line\b|\bsegnale orario\b|\btop of the hour\b|\bthis station will continue\b|^commercial-free\s+listener-supported$|\s(livestream|nachrichten, wetter und verkehr)$|\bwhatsapp live dj\b|^news \d{3,4}$|%27s\+live\+event/i;
+// 30 Ara 2026: BAŞLIĞIN kendisi tanıtım ya da reklam ("Station Ident (09)", "Promo 3", "PROMO ID …", "Advert:", "Spot 4",
+// "Paranoise Radio Spot 02"). Şarkı adında geçen "Sweet Spot", "… (Promo Mix)", "Advertising Space", Blur'un "Advert"i kalır.
+const NOT_BASLIK = /^station ident\b|^promo\s+(id|artist drops|gotr|t-shirt|eventi)\b|^promo\s+\d+$|^website promo$|^advert(isement)?\s+break\b|^spot[\s_-]*\d+(\.mp3)?$|^(spot[\s_-]+radi?yo?o?|rad(yo|io)[\s_-]+spot)$|^radio\s?spot\b|\bradio\s?spot\s+\d/i;
+const NOT_BUYUK = /\S\s+PROMO$/; // yalnız büyük harfle: "TOP200 PROMO"; "… Promo" adlı kayıtlar kalır
 const sade = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^\p{L}\p{N}]/gu, "");
 export function yayinNotu(p: { artist?: string | null; title?: string | null }, istasyon?: string | null): boolean {
   const a = (p.artist ?? "").trim(), t = (p.title ?? "").trim();
   if (!a && !t) return false;
   const tek = !a || !t || a.toLowerCase() === t.toLowerCase();
   if (NOT_CIFT.test(`${a} ${t}`)) return true;
+  if (NOT_BASLIK.test(t || a) || NOT_BUYUK.test(t || a)) return true;
   if (tek && NOT_TEK.test(a || t)) return true;
   if (istasyon) {
     const i = sade(istasyon), s = sade(a || t);
+    // "Paranoise Xmas spot": başlık radyonun adıyla başlıyor ve içinde "spot" geçiyor.
+    const ilk = sade(istasyon.split(/\s+/)[0]);
+    if (ilk.length >= 6 && sade(t).startsWith(ilk) && /\bspot\b/i.test(t)) return true;
     // Sanatçı alanında radyonun kendi adı. NTS programın adını, bazıları da "Sanatçı - Şarkı"yı başlığa yazar: onlar kalır.
     if (s.length >= 4 && s === i && (tek || (!/^nts\b/i.test(istasyon) && !/\S - \S/.test(t)))) return true;
     if (tek && s.length >= 6 && (i.startsWith(s) || s.startsWith(i))) return true;

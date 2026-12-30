@@ -39,7 +39,7 @@ export const TUM_MENU: MenuGrup[] = [
       KESIF,
       { k: "menu.fal", tr: "Bugün ne dinlesem?", enAd: "What should I listen to?", yol: "/fal", yalnizTr: true },
       DUNYA,
-      { k: "menu.arsiv", tr: "Arşiv", enAd: "Archive", yol: "/arsiv" },
+      { k: "menu.arsiv", tr: "Arşiv", enAd: "Archive", yol: "/arsiv", en: "/en/archive" },
       { k: "menu.harita", tr: "Canlı harita", enAd: "Live map", yol: "/harita", yalnizTr: true },
       { k: "menu.gunbatimi", tr: "Gün batımı", enAd: "Sunset", yol: "/gun-batimi", en: "/en/sunset" },
     ],

@@ -16,7 +16,6 @@ import SuAn, { type SuAnSatir } from "@/components/SuAn";
 const APP_STORE = "https://apps.apple.com/app/id6825787056";
 const MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
 const PLAY_STORE = "https://play.google.com/store/apps/details?id=co.nowby.app";
-const IZIN_MAIL = "mailto:hello@berkaydogan.co?subject=nowby.%20izin";
 const KALDIR_MAIL = "mailto:hello@berkaydogan.co?subject=nowby.%20kald%C4%B1rma%20iste%C4%9Fi";
 
 type Durum = "var" | "yakin";
@@ -237,10 +236,10 @@ export default function Vitrin({ suAn, sabit }: { suAn: SuAnSatir[]; sabit?: "en
             {en && <p className="vt-giris">Public broadcasters too: with permission from ORF and Latvijas Radio.</p>}
           </div>
           <div className="vt-liste3">
-            <a href={sabit ? "/en/add-your-radio-station" : IZIN_MAIL}>
+            <a href={en ? "/en/add-your-radio-station" : "/radyonu-ekle"}>
               <div>
                 <b>{en ? "Be in the apps" : "Uygulamada yer alın"}</b>
-                <span>{sabit ? "Give your permission in a short form. Every application is checked by hand." : en ? "Give permission in a one-line email; you are added the same day." : "Tek satırlık bir e-postayla izin verin; aynı gün eklenir."}</span>
+                <span>{en ? "Give your permission in a short form. Every application is checked by hand." : "Kısa bir formla izin verin. Her başvuruyu elle kontrol ediyoruz."}</span>
               </div>
               <span className="vt-ok" aria-hidden><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
             </a>

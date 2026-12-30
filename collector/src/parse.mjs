@@ -24,7 +24,7 @@ export function parseTitle(rawTitle) {
 
 // Başlığı "Parça - Sanatçı" sırasıyla gönderen yayınlar (3 Ara): bölündükten
 // sonra iki taraf yer değiştirir. Yalnız birkaç gün gözle doğrulanmış slug'lar.
-export const TERS_SIRA = new Set(["virgin-radio-italia"]);
+export const TERS_SIRA = new Set(["virgin-radio-italia", "fresh-92-7"]);
 
 // İstasyona göre ayır: ters sıralı yayınlarda sanatçı/parça yer değiştirir.
 export function parseFor(slug, rawTitle) {
@@ -36,6 +36,7 @@ export function parseFor(slug, rawTitle) {
 // Anlamsız (reklam/istasyon adı/URL) başlık kalıpları. Yüksek isabet: yalnızca
 // neredeyse kesin çöp olanları ele; gerçek parçayı yanlışlıkla düşürme.
 const JUNK_EXACT = new Set([
+  "advert", "advert:",
   "unknown", "n/a", "na", "-", "--", "...", "no title", "notitle",
   "bilgi yok", "reklam", "reklamlar", "canlı yayın", "canli yayin",
   "live", "live stream", "livestream", "default", "default title",
@@ -63,7 +64,41 @@ const YAYINA_OZGU = [
   // "10090 RISPARMIA LE ENERGIE 30S - 0": sonu " - 0" biten her kayıt reklam ya da tanıtım.
   { ad: /^(70 80 hits|nbc milano)/i, cop: /\s-\s0$/ },
   { ad: /^fm 80 funky/i, cop: /^www\./i },
-  { ad: /^ubuntufm$/i, cop: /^ubuntufm$|^ubuntufm \| .*ubuntu/i },
+  { ad: /^ubuntufm$/i, cop: /^ubuntufm$|^ubuntufm \| .*ubuntu|ubuntufm (world )?radio\b|\(sweeper\)$/i },
+  // 30 Ara akşamı, izinli bütün radyolar tarandı: kendi adını, sloganını, haberini "sanatçı - şarkı" diye gönderenler.
+  { ad: /^the prog rock machine$/i, cop: /^a - (promo|prog show)\b/i },
+  { ad: /^radio planeta\b/i, cop: /^[^\p{L}]*radio planeta\b/iu },
+  { ad: /^damar t[üu]rk/i, cop: /^(?!\S.* -damar).*damar ?t[üu]rk/i },
+  { ad: /^orf hitradio/i, cop: /^hitradio ö3\b/i },
+  { ad: /^funky radio/i, cop: /^funky[ .]radio\b| - funkyradio\b/i },
+  { ad: /^classic hits radio italia/i, cop: /\bclassichits\.radio\b/i },
+  { ad: /^italian radio$/i, cop: /^italian[ .]radio\b| - italian ?radio\b/i },
+  { ad: /^love\.radio/i, cop: /^love[ .]radio\b|^aphorism about\b/i },
+  { ad: /^reggae chill cafe/i, cop: /\breggae chill cafe\b/i },
+  { ad: /^romantik ses/i, cop: /^romantik ses( (isparta|sakarya))?$/i },
+  { ad: /^badrock/i, cop: /^badrock\b|^crystal vision\b|\bwww[.:]/i },
+  { ad: /^funky corner/i, cop: /^adwtag|^promo( tv| eng\b.*)? - |^jingle /i },
+  { ad: /^radio 70 80 90$/i, cop: /^radio (70 80 90|linea live)$/i },
+  { ad: /^fm4$/i, cop: /^fm4 news$/i },
+  { ad: /^t[üu]rkiyem fm/i, cop: /^t-fm\b|\bt-fm$|^t[üu]rkiyem fm\b/i },
+  { ad: /^dkfm\b/i, cop: /^id\/psa$/i },
+  { ad: /100 greatest heavy metal/i, cop: /^jingle\b/i },
+  { ad: /^real hardstyle/i, cop: /^realhardstyle\.nl\b/i },
+  { ad: /^kurd1/i, cop: /^issahassan - /i },
+  { ad: /^g[öo]zde fm/i, cop: /^g[öo]zde fm\b|^ratem haber\b/i },
+  { ad: /^borusan klasik/i, cop: /^borusan klasik( radyo)? - sesleri\b|^borusan klasik: saat ba[sş]/i },
+  { ad: /^j1 hits/i, cop: /^j1 radio\b/i },
+  { ad: /^viva t/i, cop: /^viva (pop|turca)$/i },
+  { ad: /^radio armisa/i, cop: /sintonizzato su radio armisa/i },
+  { ad: /^radio antalya/i, cop: /^default - station is online$/i },
+  { ad: /^max fm/i, cop: /^(news|max fm) [-*] /i },
+  { ad: /^70 80 hits/i, cop: /^news - \d{4}$/i },
+  { ad: /^violeta radio/i, cop: /^identificaci[oó]n violeta/i },
+  { ad: /^paranoise/i, cop: /^paranoise.*spot|\bparanoise( (radio|no \d+ station))? ?spot|^paranoiseradio - spot/i },
+  { ad: /^a mississippi blues/i, cop: /^mississippi - blues$/i },
+  { ad: /^new hits radio/i, cop: /^new hits radio italia\b/i },
+  { ad: /^fm 80 funky/i, cop: /^find fm 80\b/i },
+  { ad: /^intense radio/i, cop: /^promo - /i },
 ];
 
 // Yayının kendi yazım biçimini "Sanatçı - Şarkı"ya indir (30 Ara 2026; yalnız arşivde sayılmış kalıplar).
@@ -71,6 +106,14 @@ const EK_BILGI = /^(\d{4}\s+)?(remaster(ed)?|live|mono|stereo|demo|acoustic|inst
 function yayinBicimi(s, ad) {
   // UbuntuFM: "Kate Bush | Nocturn".
   if (/^ubuntufm$/i.test(ad) && / \| /.test(s)) return s.replace(" | ", " - ");
+  // Kayıt türü ve dosya ekleri: "ANTIDEPRESAN ID", "Easy Livin + ID", "Pins ( 8Radio 320K)", "Al Tiro (online-audio-converter.com).mp3".
+  if (/^(romantik ses|badrock)/i.test(ad)) return s.replace(/( \+| genel)? ID$/i, "");
+  if (/^damar t[üu]rk/i.test(ad)) return s.replace(/ -damar t[üu]rk fm$/i, "");
+  if (/^8radio/i.test(ad)) return s.replace(/\s*\(\s*8radio 320k\)$/i, "");
+  if (/^violeta radio/i.test(ad)) return s.replace(/\s*\(online-audio-converter\.com?\)?|\.mp3$/gi, "").trim();
+  if (/^paranoise/i.test(ad)) return s.replace(/^paranoiseradio - (?=.* - )/i, "");
+  // Fresh 92.7 yeni parçaların adına "(NEW)" ekler; sırası da ters (TERS_SIRA).
+  if (/^fresh 92\.7/i.test(ad)) return s.replace(/ \(NEW\)(?= - )/i, "");
   // FM4: "Oskar Haag - Drop Out | FM4 Sounds Like FM4" → program adı düşer; "FM4 Davidecks | …" gibi yalnız program olan kalır.
   if (/^fm4$/i.test(ad) && !/^fm4\b/i.test(s) && / - .*\S \| FM4\b/i.test(s)) return s.replace(/\s*\|\s*FM4\b[^|]*$/i, "");
   // Moodhoney: "Sanatçı - Albüm - Şarkı" → albüm düşer ("Song - Remastered 2009" gibi ekler kalır).

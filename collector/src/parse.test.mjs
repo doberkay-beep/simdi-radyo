@@ -187,3 +187,19 @@ check("Latin harfi olmayan adlar yazılır, harfsiz satırlar çöp", () => {
   const p = parseFor("x", normalizeTitle("米津玄師 - 感電", "X FM")); assert.equal(p.artist, "米津玄師"); assert.equal(p.title, "感電");
   for (const x of ["- - _", "***", "___", "..."]) assert.equal(normalizeTitle(x, "X FM"), "");
 });
+
+check("30 Ara akşamı: izinli radyoların anonsları çöp, benzer adlı gerçek parçalar kalır", () => {
+  for (const [r, ad] of [["A - Promo Artist Drops.4", "The Prog Rock Machine"], ["A - Prog Show ID floyd Numb b ID", "The Prog Rock Machine"], ["··Radio Planeta - App", "Radio Planeta Costa del Sol"],
+    ["burası damar türk fm", "Damar Türk FM"], ["HITRADIO Ö3 - Livestream", "ORF Hitradio Ö3 | HQ"], ["News - FunkyRadio (Area INFO)", "FUNKY RADIO - Only Funk Music (60's 70's)"], ["Oroscopo - ITALIAN RADIO", "Italian Radio"],
+    ["APHORISM ABOUT LOVE", "LOVE.radio Only Love Songs 70s80s90s"], ["ROMANTIK SES", "Romantik Ses Sakarya"], ["BADROCK RADIO - 2026 B", "BadRock National"], ["T-FM - Bayan", "Türkiyem FM"], ["Advert", "Sensual Lounge"],
+    ["RATEM HABER 17", "Gözde FM"], ["Borusan Klasik - Sesleri ve Renkleri Hiç Bitmeyen Radyo!", "Borusan Klasik"], ["橋本 洋輔 | Welcome to UbuntuFM Radio Start your musical exploration", "UbuntuFM"], ["Unknown - Paranoise SpotNew", "Paranoise Radio"]])
+    assert.equal(normalizeTitle(r, ad), "", r);
+  for (const [r, ad] of [["Sugar Business - Night Bus (FUNKY.radio edit) (2023)", "FUNKY RADIO - Only Funk Music (60's 70's)"], ["Vyola - Baciami baciami (ITALIAN.radio version) (2021)", "Italian Radio"], ["Jeff Ronay - Getting Back Home X LOVE.radio (2024)", "LOVE.radio Only Love Songs 70s80s90s"],
+    ["Borusan Klasik - Vasily Andreyev: Vospominaniya O Vene", "Borusan Klasik"], ["Blur - Advert", "Sensual Lounge"], ["Bobby Helms - Jingle Bell Rock", "Christmas FM"], ["Pink Floyd - Comfortably Numb", "The Prog Rock Machine"], ["A - Nothing", "The Prog Rock Machine"], ["Simge - Aşkın Olayım", "Romantik Ses Isparta"]])
+    assert.ok(normalizeTitle(r, ad).endsWith(r.split(" - ")[1]), r);
+  assert.equal(normalizeTitle("MABEL MATIZ - ANTIDEPRESAN ID", "Romantik Ses Isparta"), "MABEL MATIZ - ANTIDEPRESAN");
+  assert.equal(normalizeTitle("Çaresizim -damar türk fm", "Damar Türk FM"), "Çaresizim");
+  assert.equal(normalizeTitle("Gurriers - Pins ( 8Radio 320K)", "8radio"), "Gurriers - Pins");
+  assert.equal(normalizeTitle("paranoiseradio - Jaap - Omerta", "Paranoise Radio"), "Jaap - Omerta");
+  const p = parseFor("fresh-92-7", normalizeTitle("Eat Me Better (NEW) - nimino", "Fresh 92.7")); assert.equal(p.artist, "nimino"); assert.equal(p.title, "Eat Me Better");
+});

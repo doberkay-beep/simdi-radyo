@@ -79,9 +79,9 @@ export function geceYarisiAni(tarih: string, tz: string): number {
   return t;
 }
 
-type ArsivSatir = { slug: string; name: string; artist: string | null; title: string | null; raw_title: string | null; started_at: string };
+export type ArsivSatir = { slug: string; name: string; artist: string | null; title: string | null; raw_title: string | null; started_at: string };
 
-async function arsivAn(ts: string): Promise<ArsivSatir[]> {
+export async function arsivAn(ts: string): Promise<ArsivSatir[]> {
   // Bilerek Supabase'e düşmez: archive_at Supabase'te ağır, gece boyunca orayı yormayalım.
   const r = await fetch(`${ARSIV_URL}/rest/v1/rpc/archive_at`, {
     method: "POST",

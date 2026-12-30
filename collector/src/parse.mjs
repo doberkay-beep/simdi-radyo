@@ -144,6 +144,14 @@ export function normalizeTitle(rawTitle, stationName = "") {
   // İstasyonun kendi tanıtım kuşağı (16 Ara 2026): "RadioTEDU-Imaging - RadioTEDU Pop" gibi;
   // bu kayıtlar şarkı sanılıp Tesadüfler'e düşüyordu.
   if (IMAJ.test(s)) return "";
+  // Best Slow (30 Ara 2026): "ŞARKI `_SANATÇI" ve "BIR_SARKI_SANATÇI [+] SANATÇI" ters sırada gelir (son alt çizgi ayırır);
+  // öteki kayıtların sonunda " *" durur.
+  if (/^best slow$/i.test(stationName.trim())) {
+    s = s.replace(/\s*\*+$/, "").trim();
+    const m = !/\s[-–—]\s/.test(s) && s.match(/^(.+?)\s*`?_([^_]+)$/);
+    if (m) s = `${m[2].replace(/\s*\[\+\]\s*/g, " & ").trim()} - ${m[1].replace(/[_`]+/g, " ").replace(/\s+/g, " ").trim()}`;
+    if (!s) return "";
+  }
   if (YAYINA_OZGU.some((k) => k.ad.test(stationName) && k.cop.test(s))) return "";
   // Boşluksuz alt çizgili başlık (çöp kontrolünden sonra): "Enta_Maghroor" → "Enta Maghroor".
   if (!/\s/.test(s) && /_/.test(s)) s = s.replace(/_+/g, " ").trim();

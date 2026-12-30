@@ -140,7 +140,8 @@ export function normalizeTitle(rawTitle, stationName = "") {
   if (/^<(\?xml|[a-z!])/i.test(s)) { s = xmldenBaslik(s); if (!s) return ""; }
   // Boşluksuz "+" ile yapışık program adları (Free+FMRokola+I) ve yalnız alt çizgi → çöp.
   if (!/\s/.test(s) && /\+/.test(s)) return "";
-  if (/^[_\W]+$/u.test(s)) return "";
+  // \W Latin dışı harfleri de "harf değil" sayar: 23 Eki–30 Ara 2026 arası "米津玄師 - 感電", "Артур Пирожков - Деньги" gibi adlar hiç yazılmadı.
+  if (!/[\p{L}\p{N}]/u.test(s)) return "";
   // Yayın yazılımının eklediği sayaçlar: "Kesik Çayır@12022" → "Kesik Çayır".
   s = s.replace(/@\d+\b/g, "").replace(/\s+/g, " ").trim();
   // Sonda/başta sarkan ayraç: "Extreme Deep House Radio -" → "Extreme Deep House Radio".

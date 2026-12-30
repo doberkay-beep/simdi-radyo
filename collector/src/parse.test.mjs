@@ -181,3 +181,9 @@ check("30 Ara 2026: yayının kendi biçimi, yıl eki ve anonslar", () => {
   for (const [r, ad] of [["BRUCE SPRINGSTEEN - Born In The Usa", "BadRock National"], ["BRUNORI SAS - IL RUMORE DELLE COSE NUOVE", "NEW HITS RADIO Italia"], ["Daniel Roggiano - Canción", "Radio Britannia"], ["Blur - M.O.R.", "Radio Britannia"]])
     assert.equal(n(r, ad), r);
 });
+
+check("Latin harfi olmayan adlar yazılır, harfsiz satırlar çöp", () => {
+  for (const x of ["Артур Пирожков - Деньги", "米津玄師 - 感電", "이문세 - 붉은 노을", "Σάκης Ρουβάς - Έλα Μου", "อี๊ด - เสี่ยงตาน้อย"]) assert.equal(normalizeTitle(x, "X FM"), x);
+  const p = parseFor("x", normalizeTitle("米津玄師 - 感電", "X FM")); assert.equal(p.artist, "米津玄師"); assert.equal(p.title, "感電");
+  for (const x of ["- - _", "***", "___", "..."]) assert.equal(normalizeTitle(x, "X FM"), "");
+});

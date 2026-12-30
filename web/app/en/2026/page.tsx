@@ -76,7 +76,7 @@ export default function Year2026() {
       <section className={s.yontem}>
         <h2>How we counted</h2>
         <ul>
-          <li>Continuous recording began on 1 October 2026, so this list covers the last months of the year, not all of it.</li>
+          <li>We have written down song titles around the clock since 1 October 2026, so this list covers the last months of the year, not all of it. No audio is recorded.</li>
           <li>We look at how many stations played a song, and on how many different days. One channel looping a song all day cannot change the list.</li>
           <li>It covers only the stations nowby. follows that report what they are playing. It is not a count of all radio.</li>
           <li>Announcements and programme idents were removed.</li>

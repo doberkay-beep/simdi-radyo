@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import veri from "@/lib/yil-2026.json";
-import { Ilk10, Kisa, type Parca } from "../../2026/parcalar";
-import s from "../../2026/yil.module.css";
+import { Ilk10, Kisa, type Parca } from "./parcalar";
+import s from "./yil.module.css";
 
-// English twin of /2026; same frozen data (lib/yil-2026.json). World list first.
+// Yalnız İngilizce yayımlanır (Türkçe eşi yok). Veri donuk: lib/yil-2026.json. Dünya listesi önde.
 const SON = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${veri.son}T12:00:00Z`));
 const BASLIK = "Most Played Songs on Radio 2026 | nowby.";
 const ACIKLAMA =
@@ -13,7 +13,7 @@ const ACIKLAMA =
 export const metadata: Metadata = {
   title: BASLIK,
   description: ACIKLAMA,
-  alternates: { canonical: "/en/2026", languages: { tr: "/2026", en: "/en/2026" } },
+  alternates: { canonical: "/en/2026" },
   openGraph: { title: BASLIK, description: ACIKLAMA, type: "article", locale: "en_US", url: "/en/2026" },
 };
 
@@ -85,7 +85,6 @@ export default function Year2026() {
         <p className={s.baglar}>
           <Link href="/en/chart">Today’s chart</Link>
           <Link href="/en/midnight">What was playing at midnight?</Link>
-          <Link href="/2026" lang="tr" hrefLang="tr">Türkçe</Link>
         </p>
       </section>
     </main>

@@ -258,6 +258,11 @@ export default function Liste({ dil = "tr" }: { dil?: Dil }) {
         <p className="mt-8 text-xs" style={{ color: "var(--muted)" }}>
           {m.dip(aralik, ulke === "tr")}
         </p>
+        {dil === "en" && (
+          <p className="mt-6 text-sm">
+            <Link href="/en/2026" className="underline underline-offset-4">The most played songs on radio, 2026</Link>
+          </p>
+        )}
       </div>
     </div>
   );

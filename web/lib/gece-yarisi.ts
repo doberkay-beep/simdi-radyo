@@ -183,7 +183,7 @@ export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (artist && artist.toLowerCase() === ad) artist = null; // "Breathing — Radyo Gökçeada"
   if (!artist && title && ANONS_ADSIZ.test(title)) return null; // "MANGORADIO — Nachrichten": sanatçı alanında radyonun kendi adı
   if (!artist && title && (title.toLowerCase() === ad || title.toLowerCase().startsWith(ad) || (title.length >= 6 && ad.startsWith(title.toLowerCase())))) return null; // "Deutschlandfunk" — "Deutschlandfunk | DLF | MP3 128k"
-  if (!artist && title && adSade.length >= 6 && sade(title).startsWith(adSade)) return null; // Joy Türk: "Joyturk Top 26 04"
+  if (title && adSade.length >= 6 && sade(title).startsWith(adSade)) return null; // Joy Türk: "Joyturk Top 26 04", "Gamze Elgin — JoyTürk Top 26" (sunucu + program)
   return { ad: r.name, artist, title: title ? parcaAdi(title) : null, sonra };
 }
 
@@ -217,7 +217,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v9"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v10"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

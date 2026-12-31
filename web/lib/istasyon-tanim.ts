@@ -367,6 +367,7 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "botflix-radioo": { tr: "Şarkıları yapay zekâ yapıyor. Robotlara sanat öğretmişiz.", en: "The songs are made with AI. It seems we taught robots art." },
   // Yapay zekâ notu radyonun kendi isteği ve yazılı kabulüyle (30 Ara 2026).
   "epic-pur-epic": { tr: "Eski dünyanın sesi: ortaçağ, folk, metal. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "The sound of the old world: medieval, folk, metal. Music made with AI may also be played here." },
+  "la-pegadera-digital": { tr: "Las Vegas'tan Küba ve Latin müziği; dili İspanyolca.", en: "Cuban and Latin music in Spanish, from Las Vegas." },
   "epic-pur-radio": { tr: "Her on yıldan şarkı, günün her saati. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "Songs from every decade, around the clock. Music made with AI may also be played here." },
 };
 

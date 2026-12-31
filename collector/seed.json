@@ -8938,5 +8938,20 @@
     "is_active": true,
     "sort_order": 7213,
     "country": "de"
+  },
+  {
+    "slug": "la-pegadera-digital",
+    "name": "La Pegadera Digital",
+    "city": "Las Vegas",
+    "frequency": null,
+    "stream_url": "https://s4.radio.co/s1d29c8a13/listen",
+    "homepage": "https://lapegaderadigital.com/",
+    "accent_color": "#2fa84f",
+    "band": "int",
+    "genre": "pop",
+    "metadata_quality": "good",
+    "is_active": true,
+    "sort_order": 7214,
+    "country": "us"
   }
 ]

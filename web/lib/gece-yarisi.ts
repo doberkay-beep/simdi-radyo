@@ -223,7 +223,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v10"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v11"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

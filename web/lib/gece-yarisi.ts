@@ -144,6 +144,16 @@ const sade = (t: string) => t.replace(/[ıİI]/g, "i").toLowerCase().normalize("
 // Radyonun kendini anlattığı cümle ("BOLGENIN EN IYI RADYOSU 96.9 MHZ"); yalnız sanatçı alanında radyonun adı varken.
 const TANITIM_SOZU = /radyo|\bmhz\b|dinlenilen|dinlenen/i;
 
+// 1 Oca 2027: sanatçı alanında radyonun kendi adı: jenerik, slogan, reklam ("Radio EskaROCK — Dobrze Rockuje", "Cafe del Mar — Station Ident").
+// Aşağıdaki üç radyo gerçek şarkıları da kendi adıyla yayınlıyor; onlara dokunulmaz.
+const KENDI_ADIYLA_SARKI = new Set(["always-elvis-radio", "paranoise", "intimidad-relax"]);
+const cekirdek = (t: string) => sade(t).replace(/^(radio|radyo)|(radio|radyo|fm)$/g, "");
+const kendiAdi = (r: ArsivSatir, artist: string) => {
+  if (KENDI_ADIYLA_SARKI.has(r.slug)) return false;
+  const a = cekirdek(artist), n = cekirdek(r.name);
+  return (a.length >= 7 && a === n) || (a.length >= 10 && n.startsWith(a)); // kısa ön ek yetmez: "Norther" gerçek bir grup
+};
+
 /** Arşiv satırını şarkıya çevirir; reklam, anons ve yayın dolgusu için null. /api/archive de kullanır. */
 export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   if (!r) return null;
@@ -168,11 +178,18 @@ export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
     const iki = title?.split(" - ") ?? []; // ". - The Vamps & Matoma - All Night": asıl sanatçı başlığın içinde
     if (iki.length === 2 && iki[0].trim() && iki[1].trim()) { artist = iki[0].trim(); title = iki[1].trim(); }
   }
+  if (artist) artist = artist.replace(/^.*\bnu spelas\s+(?=\S)/i, ""); // Sveriges Radio: "P3 med …, nu spelas Abba" (şimdi çalıyor)
+  if (artist && /^\*{3}/.test(artist)) { // hr2, Bayern 3: "*** Verkehr", "*** Buchtipp…" program; çan ve şiir ("*** Das Gedicht — Rilke") kalır
+    if (!/läuten|glocken|gedicht/i.test(artist)) return null;
+    artist = artist.replace(/^\*+\s*/, "");
+  }
+  if (artist && title && kendiAdi(r, artist)) return null;
   if (artist && /^(liners?|sweepers?)$/i.test(artist)) return null; // "LINERS — Fred Film Radio - Liners 4"
   if (!title && artist && /\bsweep(er)?s?\s*\d+\s*$/i.test(artist)) return null; // "Distorsion Punto FM Sweep 5"
   if (title && (ANONS.test(title) || ANONS_BAS.test(title))) return null;
   if (!artist && title) {
-    if (ANONS_ADSIZ.test(title)) return null;
+    if (ANONS_ADSIZ.test(title) || /^all about dance from \d{4}/i.test(title)) return null; // Dance Wave! sloganı
+    title = title.replace(/\s*\((ma|di|wo|do|vr|za|zo) \d{1,2} \p{L}{3} \d{4} \d{2}:\d{2}\)$/iu, ""); // Concertzender: "Een vroege wandeling (di 22 sep 2015 09:00)"
     // "R.E.M | Everybody Hurts": sanatçı ile şarkı tek alanda. Yalnız UbuntuFM: FM4 program adını,
     // Damar Türk FM önce şarkıyı sonra sanatçıyı yazıyor ("Sustum | Linet").
     const ikili = r.slug === "ubuntufm" ? title.split(" | ") : [];
@@ -223,7 +240,7 @@ async function anParcalari(anIso: string): Promise<Record<string, Parca>> {
   return out;
 }
 
-const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v11"], { revalidate: false, tags: ["gece-yarisi"] });
+const anParcalariC = unstable_cache(anParcalari, ["gece-yarisi-an-v12"], { revalidate: false, tags: ["gece-yarisi"] });
 
 // Radyo şu an çalanın gösterilmesini istemediyse (meta_gizli) şarkı gösterilmez. Küçük, saatlik.
 const gizliler = unstable_cache(

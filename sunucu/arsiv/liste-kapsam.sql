@@ -85,3 +85,5 @@ GRANT EXECUTE ON FUNCTION public.liste_ulke(timestamp with time zone, timestamp 
 -- Zamanlama (pg_cron, nowby veritabanı):
 --   select cron.schedule('liste-kapsam-gun', '*/30 * * * *', $$set statement_timeout = '60s'; select liste_kapsam_onbellek_yaz('izinli', 1)$$);
 --   select cron.schedule('liste-kapsam-hafta', '20 */3 * * *', $$set statement_timeout = '180s'; select liste_kapsam_onbellek_yaz('izinli', 7)$$);
+-- 31 Ara 2026: uygulamanın Türkiye + "Bu hafta" listesi için ikinci kapsam ('izinli-tr'; kümeyi yine sevilen servisi yazar).
+--   select cron.schedule('liste-kapsam-tr-hafta', '26 */3 * * *', $$set statement_timeout = '180s'; select liste_kapsam_onbellek_yaz('izinli-tr', 7)$$);

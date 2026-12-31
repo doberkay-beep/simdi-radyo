@@ -162,6 +162,12 @@ export function parca(r: ArsivSatir | undefined, sonra: boolean): Parca | null {
   }
   if (artist && title && artist.toLowerCase() === title.toLowerCase()) artist = null; // "Özledim - Özledim"
   if (artist && /^none$/i.test(artist)) artist = null; // boş alanın yazıya dönmüş hâli
+  // 1 Oca 2027: sanatçı yerine yalnız ".", "?" ya da "@" (Epic Pur, R/a/dio, Moodhoney). "!!!" gerçek bir gruptur, listede yok.
+  if (artist && /^[.?@_*#·-]+$/.test(artist)) {
+    artist = null;
+    const iki = title?.split(" - ") ?? []; // ". - The Vamps & Matoma - All Night": asıl sanatçı başlığın içinde
+    if (iki.length === 2 && iki[0].trim() && iki[1].trim()) { artist = iki[0].trim(); title = iki[1].trim(); }
+  }
   if (artist && /^(liners?|sweepers?)$/i.test(artist)) return null; // "LINERS — Fred Film Radio - Liners 4"
   if (!title && artist && /\bsweep(er)?s?\s*\d+\s*$/i.test(artist)) return null; // "Distorsion Punto FM Sweep 5"
   if (title && (ANONS.test(title) || ANONS_BAS.test(title))) return null;

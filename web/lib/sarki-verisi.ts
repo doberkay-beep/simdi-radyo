@@ -32,7 +32,7 @@ async function sarkiliIdler(): Promise<number[]> {
   return idler;
 }
 
-const sarkiliIdlerC = unstable_cache(sarkiliIdler, ["sarkili-radyolar"], { revalidate: 21600 });
+const sarkiliIdlerC = unstable_cache(sarkiliIdler, ["sarkili-radyolar-2"], { revalidate: 21600 });
 
 /** Şarkı bilgisi olan radyoların kimlikleri; okunamazsa null (o zaman hiçbir sayfa boş sayılmaz). */
 export async function sarkiliRadyolar(): Promise<Set<number> | null> {

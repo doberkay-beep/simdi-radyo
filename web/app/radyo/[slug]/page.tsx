@@ -10,7 +10,7 @@ import { APP_STORE } from "@/lib/magaza";
 import CanliParca from "@/components/CanliParca";
 import Notlar from "@/components/Notlar";
 import { YanlisSarki } from "@/components/GeriBildirim";
-import { istasyonTanimi } from "@/lib/istasyon-tanim";
+import { istasyonKendiSozu, istasyonTanimi } from "@/lib/istasyon-tanim";
 import EmbedKopya from "@/components/EmbedKopya";
 import RozetPaylas from "@/components/RozetPaylas";
 import DilToggle from "@/components/DilToggle";
@@ -377,6 +377,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
           </p>
           <h1 className={s.name.length > 26 ? "radyo-ad enuzun" : s.name.length > 13 ? "radyo-ad uzun" : "radyo-ad"}>{s.name}</h1>
           {istasyonTanimi(slug, dil) && <p className="radyo-tanim">{istasyonTanimi(slug, dil)}</p>}
+          {istasyonKendiSozu(slug) && <p className="radyo-tanim" lang={istasyonKendiSozu(slug)!.dil}>“{istasyonKendiSozu(slug)!.metin}”</p>}
           {sarkili && <div className="radyo-calan">
             <CanliParca slug={slug} initial={track} initialArtist={np?.artist ?? null} etiket={T("radyo.simdiCaliyor")} canliEtiket={T("radyo.canli")} bosMetin={T("radyo.canliYayin")} sanatciBagi={s.band === "tr"} />
           </div>}

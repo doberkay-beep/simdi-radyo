@@ -367,9 +367,16 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "botflix-radioo": { tr: "Şarkıları yapay zekâ yapıyor. Robotlara sanat öğretmişiz.", en: "The songs are made with AI. It seems we taught robots art." },
   // Yapay zekâ notu radyonun kendi isteği ve yazılı kabulüyle (30 Ara 2026).
   "epic-pur-epic": { tr: "Eski dünyanın sesi: ortaçağ, folk, metal. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "The sound of the old world: medieval, folk, metal. Music made with AI may also be played here." },
-  "la-pegadera-digital": { tr: "Las Vegas'tan Küba ve Latin müziği; dili İspanyolca.", en: "Cuban and Latin music in Spanish, from Las Vegas." },
+  "la-pegadera-digital": { tr: "Las Vegas'ta bir Küba radyosu: DJ'lerden reparto, cubatón, timba, salsa, merengue ve daha fazla Latin müziği.", en: "A Cuban radio station in Las Vegas: DJs with reparto, cubatón, timba, salsa, merengue and more Latin music." },
   "epic-pur-radio": { tr: "Her on yıldan şarkı, günün her saati. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "Songs from every decade, around the clock. Music made with AI may also be played here." },
 };
+
+// Radyonun kendi gönderdiği tanıtım, kendi dilinde ve birebir; sayfada bizim cümlemizin altında durur.
+const KENDI_SOZU: Record<string, { dil: string; metin: string }> = {
+  // Yuset Cruz, 31 Ara 2026 (kendi isteği)
+  "la-pegadera-digital": { dil: "es", metin: "La Pegadera Digital es una radio cubana en Las Vegas, Nevada, Estados Unidos. Escucha en vivo a nuestros DJs con reparto, cubatón, timba, salsa, merengue y más música latina." },
+};
+export const istasyonKendiSozu = (slug: string) => KENDI_SOZU[slug] ?? null;
 
 export function istasyonTanimi(slug: string, dil: string): string | null {
   const t = TANIMLAR[slug];

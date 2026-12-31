@@ -315,6 +315,7 @@ const TUR_ADI: Record<string, string> = {
   alternatif: "alternative",
   tsm: "art music",
   metal: "metal",
+  latin: "latin",
 };
 
 /** Tür adı ziyaretçinin yerel dilinde (sözlükte "tur.<tür>" varsa), yoksa tr/en. */

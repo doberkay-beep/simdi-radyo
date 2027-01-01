@@ -80,6 +80,32 @@ const NOT_CIFT = /\bstation is (on|off)line\b|\bsegnale orario\b|\btop of the ho
 // "Paranoise Radio Spot 02"). Şarkı adında geçen "Sweet Spot", "… (Promo Mix)", "Advertising Space", Blur'un "Advert"i kalır.
 const NOT_BASLIK = /^station ident\b|^promo\s+(id|artist drops|gotr|t-shirt|eventi)\b|^promo\s+\d+$|^website promo$|^advert(isement)?\s+break\b|^spot[\s_-]*\d+(\.mp3)?$|^(spot[\s_-]+radi?yo?o?|rad(yo|io)[\s_-]+spot)$|^radio\s?spot\b|\bradio\s?spot\s+\d/i;
 const NOT_BUYUK = /\S\s+PROMO$/; // yalnız büyük harfle: "TOP200 PROMO"; "… Promo" adlı kayıtlar kalır
+// 1 Oca 2027: bazı radyolar jeneriğini, haberini, reklam dosyasının adını kendine özgü kısaltmayla gönderiyor
+// ("BRCR — VELIKI BANDI A", "tikeo1conciertos", "I.R"). Genel kurala sığmaz; yalnız o radyoda aranır, öteki
+// radyolarda aynı ad gerçek bir şarkı olabilir. Soldaki: radyonun adı. Sağdaki: "sanatçı | başlık".
+const NOT_RADYO: readonly (readonly [RegExp, RegExp])[] = [
+  [/^(Free FM|Roca Fm)\b/i, /\| (\d*[a-z]+\d*(tienda|conciertos|chocolate|anunciate)|\d*[a-z]*sportbeat)$/],
+  [/^BadRock\b/i, /^(BRCR|BRR2?|BRGE|BRGR|BADROCK\b[^|]*|WWW\.[^|]*|ANTIBIOTIK RAZGRAD|Crystal Vision \d+[^|]*) \|/],
+  [/^CLASSIC HITS RADIO\b/i, /^classic hits anni\b|classichits|\| CHR_IT\b/i],
+  [/^FUNKY RADIO\b/i, /^FUNKY RADIO \||\| FunkyRadio \(/i],
+  [/^Funky Corner Radio$/i, /^promo\b/i],
+  [/^Italian Radio$/i, /^itr_|^italian[. ]?radio\b|\| italian[. ]?radio\b/i],
+  [/^J1 /, /^J1 Radio \|/],
+  [/^LOVE\.radio\b/i, /^adv mid-roll\b|^[A-Z]+ Love Songs \|/],
+  [/^(NBC Milano|70 80 Hits HQ)$/i, /^(\d{5} |FLASH \||METEO \||PROMO |NEWSLINET\.)/],
+  [/^NEW HITS RADIO\b/i, /^NHR(_\w+)? \|/],
+  [/^Radio 70 80 90$/i, /^(notiziario|radio linea live|meteo (sera|mattino)) \|/i],
+  [/^Radio Planeta\b/i, /^(·+\s*radio planeta|@)/i],
+  [/^Viva (Trend Pop|Turka)$/i, /^Viva (Pop|Turca) \|/i],
+  [/^Damar Türk FM$/i, /^damar türk k[ıi]sa\b/i],
+  [/^Gözde FM$/i, /^(YALOVAHABER|RATEM HABER \d+|GOZDE FM) \|/],
+  [/^Max FM$/i, /^NEWS \| SPOR HABERLERI$/],
+  [/^Radyo İLEF$/, /^([A-Z]\.){1,3}[A-Z0-9]? \||yeni yıl mesajı/i],
+  [/^A Mississippi Blues$/i, /^Mississippi \| Blues$/i],
+  [/^Paranoise\b/i, /paranoi[sz]e?[\s_-]?(sub)?spot/i],
+  [/^Violeta Radio$/i, /^posicionamiento\b/i],
+  [/^estakada99$/i, /^we'll be back\b/i],
+];
 const sade = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^\p{L}\p{N}]/gu, "");
 export function yayinNotu(p: { artist?: string | null; title?: string | null }, istasyon?: string | null): boolean {
   const a = (p.artist ?? "").trim(), t = (p.title ?? "").trim();
@@ -89,6 +115,7 @@ export function yayinNotu(p: { artist?: string | null; title?: string | null }, 
   if (NOT_BASLIK.test(t || a) || NOT_BUYUK.test(t || a)) return true;
   if (tek && NOT_TEK.test(a || t)) return true;
   if (istasyon) {
+    if (NOT_RADYO.some(([radyo, not]) => radyo.test(istasyon) && not.test(`${a} | ${t || a}`))) return true;
     const i = sade(istasyon), s = sade(a || t);
     // "Paranoise Xmas spot": başlık radyonun adıyla başlıyor ve içinde "spot" geçiyor.
     const ilk = sade(istasyon.split(/\s+/)[0]);

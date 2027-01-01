@@ -323,6 +323,9 @@ const TUR_ADI: Record<string, string> = {
   "türk sanat": "Turkish art music",
 };
 
+// Veride küçük harfle ya da kısaltma olarak duran türlerin Türkçe yazımı.
+const TUR_ADI_TR: Record<string, string> = { "türkçe pop": "Türkçe pop", tsm: "Türk sanat müziği", "türk sanat": "Türk sanat müziği" };
+
 /** Tür adı ziyaretçinin yerel dilinde (sözlükte "tur.<tür>" varsa), yoksa tr/en. */
 export function turAdiYerel(yerel: string, tur: string | null | undefined): string {
   if (!tur) return "";
@@ -332,5 +335,5 @@ export function turAdiYerel(yerel: string, tur: string | null | undefined): stri
 
 export function turAdi(dil: Dil, tur: string | null | undefined): string {
   if (!tur) return "";
-  return dil === "en" ? TUR_ADI[tur] || tur : tur;
+  return dil === "en" ? TUR_ADI[tur] || tur : TUR_ADI_TR[tur] || tur;
 }

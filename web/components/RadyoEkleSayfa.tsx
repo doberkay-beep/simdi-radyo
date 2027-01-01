@@ -18,7 +18,7 @@ export default function RadyoEkleSayfa({ en = false }: { en?: boolean }) {
         "Radyonuzu istediğiniz an kaldırabilirim; hello@nowby.co adresine tek satır yazmanız yeter.",
       ];
   return (
-    <div className="min-h-screen" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg)" }} lang={en ? "en" : "tr"}>
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         <header className="mb-10 flex items-end justify-between">
           <h1 className="brand text-4xl font-bold tracking-tight">

@@ -51,10 +51,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="tr" suppressHydrationWarning>
       <head>
         {/* Tema seçimini boyamadan önce uygula (flaş olmasın). Dil de: html lang hep "tr"
-            kalınca İngilizce metinde CSS uppercase "i"yi "İ" yapıyordu (PLAYİNG). */}
+            kalınca İngilizce metinde CSS uppercase "i"yi "İ" yapıyordu (PLAYİNG).
+            /en ile başlayan adres her ziyaretçiye İngilizcedir. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}try{var d=localStorage.getItem('dil');if(!d)d=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':(navigator.language||'en');document.documentElement.lang=d}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}try{var d=/^\\/en(\\/|$)/.test(location.pathname)?'en':localStorage.getItem('dil');if(!d)d=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':(navigator.language||'en');document.documentElement.lang=d}catch(e){}`,
           }}
         />
       </head>

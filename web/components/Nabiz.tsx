@@ -14,17 +14,12 @@ type Sim = {
   stations: { slug: string; name: string; accentColor: string | null }[];
 };
 type Song = { title: string; artist: string | null; adet: number };
-type Artist = { artist: string; adet: number };
-type Mood = { tur: string; adet: number; oran: number };
-type Hour = { saat: number; adet: number };
+type Mood = { tur: string; oran: number };
 type Trend = { title: string; artist: string | null; son: number; onceki: number };
 type Data = {
   simultaneous: Sim[];
   todaySongs: Song[];
-  todayArtists: Artist[];
   moods?: Mood[];
-  calanToplam?: number;
-  hourly?: Hour[];
   trend?: Trend[];
 };
 
@@ -44,8 +39,6 @@ const TUR_RENK: Record<string, string> = {
   tsm: "#b0708a",
   metal: "#8a5a5a",
 };
-
-const DEFAULT_ACCENT = "#6b7280";
 
 function ara(q: string) {
   return encodeURIComponent(q);
@@ -68,21 +61,19 @@ export default function Nabiz() {
     ];
     const toplamlar = DUYGULAR.map((d) => ({
       ...d,
-      adet: moods.filter((m) => d.desen.test(m.tur)).reduce((a, m) => a + m.adet, 0),
+      pay: moods.filter((m) => d.desen.test(m.tur)).reduce((a, m) => a + m.oran, 0),
       turler: moods
         .filter((m) => d.desen.test(m.tur))
-        .slice(0, 3)
+        .slice(0, 2)
         .map((m) => turAdi(dil, m.tur))
-        .join(", "),
+        .join(dil === "en" ? " and " : " ve "),
     }));
-    const genel = moods.reduce((a, m) => a + m.adet, 0);
-    const bas = toplamlar.sort((a, b) => b.adet - a.adet)[0];
-    if (!bas || !genel || bas.adet < 3) return null;
+    const bas = toplamlar.sort((a, b) => b.pay - a.pay)[0];
+    if (!bas || !bas.pay) return null;
     return {
       ad: dil === "en" ? bas.ad.en : bas.ad.tr,
       renk: bas.renk,
-      yuzde: Math.round((bas.adet / genel) * 100),
-      adet: bas.adet,
+      yuzde: Math.round(bas.pay * 100),
       turler: bas.turler,
     };
   })();
@@ -112,7 +103,6 @@ export default function Nabiz() {
 
   const top = data?.simultaneous?.find((s) => temizMetin(s.title) && (!s.artist || temizMetin(s.artist)));
   const maxSong = data?.todaySongs?.[0]?.adet ?? 1;
-  const maxArtist = data?.todayArtists?.[0]?.adet ?? 1;
 
   return (
     <div className="spread min-h-screen" style={{ ["--accent" as string]: "var(--glow)" }}>
@@ -146,12 +136,12 @@ export default function Nabiz() {
               {dil === "en" ? "TÜRKİYE, RIGHT NOW" : "TÜRKİYE ŞU AN"}
             </div>
             <div className="mt-2 text-5xl font-bold tracking-tight" style={{ color: "var(--fg)" }}>
-              %{duygu.yuzde} {duygu.ad}
+              {dil === "en" ? `${duygu.yuzde}%` : `%${duygu.yuzde}`} {duygu.ad}
             </div>
             <p className="epigraf mt-3 text-sm">
               {dil === "en"
-                ? `because ${duygu.adet} stations are playing ${duygu.turler} right now`
-                : `çünkü şu an ${duygu.adet} istasyonda ${duygu.turler} çalıyor`}
+                ? `because the radio is playing ${duygu.turler}`
+                : `çünkü radyolarda ${duygu.turler} çalıyor`}
             </p>
           </div>
         )}
@@ -184,13 +174,13 @@ export default function Nabiz() {
               {data.moods.map((m) => (
                 <div
                   key={m.tur}
-                  title={`${m.tur} · ${m.adet}`}
+                  title={turAdi(dil, m.tur)}
                   style={{ width: `${m.oran * 100}%`, background: TUR_RENK[m.tur] || "var(--accent)" }}
                 />
               ))}
             </div>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
-              {data.moods.map((m) => (
+              {data.moods.filter((m) => m.oran >= 0.01).map((m) => (
                 <span key={m.tur} className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: TUR_RENK[m.tur] || "var(--accent)" }} />
                   <span>{turAdi(dil, m.tur)}</span>
@@ -198,16 +188,6 @@ export default function Nabiz() {
                 </span>
               ))}
             </div>
-            <p className="epigraf mt-3 text-sm">
-              {dil === "en"
-                ? `${data.calanToplam ?? 0} stations are playing music right now`
-                : `${data.calanToplam ?? 0} istasyonda şu an müzik var`}
-              {data.moods[0]
-                ? dil === "en"
-                  ? ` — dominant sound: ${turAdi(dil, data.moods[0].tur)}.`
-                  : ` — en baskın ses: ${turAdi(dil, data.moods[0].tur)}.`
-                : "."}
-            </p>
           </section>
         )}
 
@@ -235,50 +215,6 @@ export default function Nabiz() {
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-
-        {/* En hareketli saat — son 7 gün, saate göre çalma yoğunluğu */}
-        {data && data.hourly && data.hourly.length > 0 && (
-          <section className="mb-10">
-            <h2 className="mono mb-3 text-[11px] uppercase tracking-[0.16em]" style={{ color: "var(--muted)" }}>
-              {t("nabiz.hareketliSaat")}
-            </h2>
-            {(() => {
-              const map = new Map(data.hourly!.map((h) => [h.saat, h.adet]));
-              const max = Math.max(1, ...data.hourly!.map((h) => h.adet));
-              const enCok = data.hourly!.reduce((a, b) => (b.adet > a.adet ? b : a));
-              return (
-                <>
-                  <div className="flex items-end gap-[3px]" style={{ height: 72 }}>
-                    {Array.from({ length: 24 }, (_, s) => {
-                      const v = map.get(s) ?? 0;
-                      return (
-                        <div key={s} className="flex flex-1 flex-col items-center justify-end" title={`${s}:00 · ${v}`}>
-                          <div
-                            className="w-full rounded-t"
-                            style={{
-                              height: `${Math.max(2, (v / max) * 72)}px`,
-                              background: s === enCok.saat ? "var(--accent)" : "color-mix(in srgb, var(--accent) 35%, transparent)",
-                            }}
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-1 flex justify-between text-[10px]" style={{ color: "var(--muted)" }}>
-                    <span>00</span>
-                    <span>06</span>
-                    <span>12</span>
-                    <span>18</span>
-                    <span>23</span>
-                  </div>
-                  <p className="epigraf mt-2 text-sm">
-                    en çok {String(enCok.saat).padStart(2, "0")}:00 civarı çalıyor.
-                  </p>
-                </>
-              );
-            })()}
           </section>
         )}
 
@@ -370,30 +306,6 @@ export default function Nabiz() {
                 );
               })}
             </ol>
-          </section>
-        )}
-
-        {/* En çok çalan sanatçılar */}
-        {data && data.todayArtists.length > 0 && (
-          <section className="mb-10">
-            <h2 className="mono mb-3 text-[11px] uppercase tracking-[0.16em]" style={{ color: "var(--muted)" }}>
-              {t("nabiz.sanatcilar")}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {data.todayArtists.map((a, i) => (
-                <span
-                  key={i}
-                  className="rounded-full border px-3 py-1 text-sm"
-                  style={{
-                    borderColor: "var(--line)",
-                    fontSize: `${Math.max(0.8, Math.min(1.4, 0.8 + (a.adet / maxArtist) * 0.6))}rem`,
-                  }}
-                >
-                  {a.artist}{" "}
-                  <span style={{ color: "var(--muted)" }}>{a.adet}</span>
-                </span>
-              ))}
-            </div>
           </section>
         )}
 

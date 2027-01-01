@@ -331,7 +331,7 @@ export default function Archive({ gunRadyolari = [], ingilizce = false }: { gunR
         );
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg)" }} lang={ingilizce ? "en" : undefined}>
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
         {ingilizce && (
           <header className="mb-8">

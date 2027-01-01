@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useDil } from "@/lib/i18n";
+import { useDil, yerelOku } from "@/lib/i18n";
 import { ANA_MENU, TUM_MENU, grupAdi, ogeAdi, ogeEtkin, ogeYolu } from "@/lib/menu";
 import { ceviri } from "@/lib/i18n";
 
@@ -96,6 +96,11 @@ export default function SiteUst() {
   const yol = usePathname();
   const yerel = useMenuDili();
   const [uygulamaIci, setUygulamaIci] = useState(false);
+
+  // Sayfalar arası geçişte <html lang> adresle birlikte değişsin (ilk açılışta layout'taki betik koyar).
+  useEffect(() => {
+    document.documentElement.lang = yol === "/en" || yol?.startsWith("/en/") ? "en" : yerelOku();
+  }, [yol]);
 
   // iPhone/Mac uygulaması bazı site sayfalarını kendi içinde açıyor (WKWebView). Orada
   // uygulamanın kendi menüsü var; site menüsü görünmesin. WKWebView'ın kimliğinde "Safari/" geçmez.

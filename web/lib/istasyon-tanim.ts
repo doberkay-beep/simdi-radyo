@@ -369,6 +369,28 @@ const TANIMLAR: Record<string, { tr: string; en?: string }> = {
   "epic-pur-epic": { tr: "Eski dünyanın sesi: ortaçağ, folk, metal. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "The sound of the old world: medieval, folk, metal. Music made with AI may also be played here." },
   "la-pegadera-digital": { tr: "Las Vegas'ta bir Küba radyosu: DJ'lerden reparto, cubatón, timba, salsa, merengue ve daha fazla Latin müziği.", en: "A Cuban radio station in Las Vegas: DJs with reparto, cubatón, timba, salsa, merengue and more Latin music." },
   "epic-pur-radio": { tr: "Her on yıldan şarkı, günün her saati. Burada yapay zekâyla yapılmış müzik de çalabilir.", en: "Songs from every decade, around the clock. Music made with AI may also be played here." },
+  // 1 Oca 2027: bilgiler radyoların kendi sitelerinden (Berkay onayladı).
+  "cjsw": { tr: "Calgary'de, üniversite öğrencileriyle şehirden gönüllülerin birlikte yaptığı radyo.", en: "A Calgary station made by university and community volunteers." },
+  "kalx": { tr: "Berkeley'nin üniversite radyosu. Kendi sözleriyle: sıradan insanlar, sıra dışı radyo.", en: "Berkeley's university radio. In its own words: “Ordinary people making extraordinary radio.”" },
+  "wrbb": { tr: "Boston'da bir öğrenci radyosu. 1962'de yalnız iki yurda yayın yaparak başladı.", en: "Student radio in Boston. In 1962 it began by reaching only two dormitories." },
+  "radyo-ilef": { tr: "Ankara Üniversitesi'nin radyosu. 40'tan fazla dilde şarkı çalar.", en: "Ankara University's radio, with songs in more than 40 languages." },
+  "radio-citta-fujiko": { tr: "Bologna'da elli yıldır yayında. Programlarını yüzden fazla kişi hazırlar.", en: "On air in Bologna for 50 years, made by more than a hundred voices." },
+  "violetaradio": { tr: "Mexico City'den feminist bir topluluk radyosu.", en: "Feminist community radio from Mexico City." },
+  "radio-akadera": { tr: "Białystok'un üniversite radyosu. Altmış yılı aşkın süredir rock, punk, metal ve hip-hop.", en: "Białystok's university radio: rock, punk, metal and hip-hop, and more than 60 years of history." },
+  "radio-naba": { tr: "Riga'dan alternatif rock, dünya müziği ve deneysel sesler. 2002'den beri yayında.", en: "Alternative rock, world music and experimental sounds from Riga, on air since 2002." },
+  "paranoise": { tr: "Selanik'te 2008'den beri elektronik ve deneysel müzik çalan topluluk radyosu.", en: "Community radio from Thessaloniki, playing electronic and experimental music since 2008." },
+  "plantland-radio": { tr: "Kopenhag'dan bitkilerin müziği: bitkilerden alınan sinyaller sese dönüşür.", en: "Plant music from Copenhagen: signals from plants, turned into sound." },
+  "moodhoney": { tr: "Québec'te bir müzik tutkununun 46 yılda biriktirdiği albümlerden az bilinen şarkılar.", en: "Deep cuts from Quebec, drawn from 46 years of album collecting." },
+  "retro-souvenirs": { tr: "Québec'ten 50'ler, 60'lar, 70'ler ve 80'lerin sevilen şarkıları.", en: "Hits of the '50s, '60s, '70s and '80s from Quebec." },
+  "elixir-fm": { tr: "Nairobi'den, şarkılarını türe göre değil bedende bıraktığı hisse göre seçen radyo.", en: "From Nairobi, a station that picks songs by how they feel in the body, not by genre." },
+  "urban-radio-enugu-ng": { tr: "Nijerya'nın Enugu kentinden müzik, sohbet ve spor.", en: "Music, talk and sports from Enugu, Nigeria." },
+  "sa-rock-radio": { tr: "Adelaide'den, 60'lardan 2000'lere rock çalan topluluk radyosu.", en: "Community radio from Adelaide, playing rock from the '60s to the 2000s." },
+  "radio-britannia": { tr: "Günün her saati İngiliz müziği: indie, rock, folk ve britpop.", en: "British music around the clock: indie, rock, folk and britpop." },
+  "funky-corner-radio-spain": { tr: "Torino'dan 70'lerin ve 80'lerin funk, soul ve disco şarkıları.", en: "Funk, soul and disco of the '70s and '80s, live from Torino." },
+  "christmas-fm-ie": { tr: "İrlanda'nın Noel radyosu. Dinleyicileriyle hayır kurumlarına bağış toplar.", en: "Ireland's Christmas station, raising money for charity with its listeners." },
+  "kiyi-muzik": { tr: "2012'den beri yayında olan bağımsız bir internet radyosu ve müzik dergisi.", en: "An independent internet radio and music magazine, on air since 2012." },
+  "kiyi-turkce": { tr: "Kıyı Müzik'in Türkçe kanalı: indie ve alternatif şarkılar.", en: "Kıyı Müzik's Turkish channel: indie and alternative songs." },
+  "kiyi-gece": { tr: "Kıyı Müzik'in gece kanalı: çağdaş klasik ve yavaş şarkılar.", en: "Kıyı Müzik's night channel: contemporary classical and slowcore." },
 };
 
 // Radyonun kendi gönderdiği tanıtım, kendi dilinde ve birebir; sayfada bizim cümlemizin altında durur.

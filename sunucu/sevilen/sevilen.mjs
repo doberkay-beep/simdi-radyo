@@ -147,12 +147,18 @@ async function izinliYukle() {
   if (stations?.length) {
     izinli = new Map(stations.map((s) => [s.slug, s.name])); izinliZaman = Date.now();
     // Uygulamanın "Hepsi" listesi önbelleği için izinli küme (sunucu/arsiv/liste-kapsam.sql); yalnız değişince yazar.
+    // 'izinli-tr': Türkiye'nin haftalık listesi (50 radyo) canlı hesapta 16-18 sn sürüyor, sitenin 8 sn sınırını aşıyordu (31 Ara 2026).
     const sluglar = [...izinli.keys()].sort();
-    if (sluglar.join(",") !== kapsamSon) {
+    const tr = stations.filter((s) => s.country === "tr").map((s) => s.slug).sort();
+    const son = `${sluglar.join(",")}|${tr.join(",")}`;
+    if (son !== kapsamSon) {
       try {
-        await db.query(`insert into liste_kapsam (ad, sluglar, guncel) values ('izinli', $1, now())
-                        on conflict (ad) do update set sluglar = excluded.sluglar, guncel = now()`, [sluglar]);
-        kapsamSon = sluglar.join(",");
+        for (const [ad, kume] of [["izinli", sluglar], ["izinli-tr", tr]]) {
+          if (!kume.length) continue;
+          await db.query(`insert into liste_kapsam (ad, sluglar, guncel) values ($1, $2, now())
+                          on conflict (ad) do update set sluglar = excluded.sluglar, guncel = now()`, [ad, kume]);
+        }
+        kapsamSon = son;
       } catch (e) { log("! kapsam:", e.message); }
     }
   }

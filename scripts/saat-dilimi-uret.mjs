@@ -15,7 +15,7 @@ const SEHIR = {
   us: {
     "los angeles": "America/Los_Angeles", "long beach": "America/Los_Angeles", "kaliforniya": "America/Los_Angeles",
     "california": "America/Los_Angeles", "san francisco": "America/Los_Angeles", "san mateo": "America/Los_Angeles",
-    "seattle": "America/Los_Angeles", "portland": "America/Los_Angeles", "las vegas": "America/Los_Angeles",
+    "beverly hills": "America/Los_Angeles", "seattle": "America/Los_Angeles", "portland": "America/Los_Angeles", "las vegas": "America/Los_Angeles",
     "dallas": "America/Chicago", "houston": "America/Chicago", "austin": "America/Chicago", "chicago": "America/Chicago",
     "nashville": "America/Chicago", "new orleans": "America/Chicago", "minneapolis": "America/Chicago",
     "denver": "America/Denver", "phoenix": "America/Phoenix", "honolulu": "Pacific/Honolulu", "anchorage": "America/Anchorage",
@@ -38,8 +38,17 @@ const SEHIR = {
   pt: { "azores": "Atlantic/Azores", "açores": "Atlantic/Azores", "madeira": "Atlantic/Madeira" },
 };
 
+// Şehri kayıtlı olmayan ya da tabloda bulunmayan radyolar.
+const ELLE = {
+  "sa-rock-radio": "Australia/Adelaide", // sarock.com.au iletişim sayfası: Adelaide S.A. (31 Ara 2026)
+  "kalx": "America/Los_Angeles", // UC Berkeley
+  "radio-paradise": "America/Los_Angeles",
+  "radio-paradise-rock": "America/Los_Angeles",
+};
+
 const map = {};
 for (const s of seed) {
+  if (ELLE[s.slug]) { map[s.slug] = ELLE[s.slug]; continue; }
   const tablo = SEHIR[s.country];
   if (!tablo || !s.city) continue;
   const tz = tablo[s.city.trim().toLowerCase()];

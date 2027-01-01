@@ -111,8 +111,8 @@ export default function Vitrin({ suAn, sabit }: { suAn: SuAnSatir[]; sabit?: "en
           <h1>{en ? "What is playing on the radio right now?" : "Radyoda şu\u00a0an ne\u00a0çalıyor?"}</h1>
           <p className="vt-giris">
             {en
-              ? "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Windows and Android; free, no ads, no account."
-              : "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch, Windows ve Android'de; ücretsiz, reklamsız, hesapsız."}
+              ? "See what stations are playing right now, and listen in the app with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Windows and Android; free, no ads, no account."
+              : "Radyolarda şu an ne çaldığını burada gör, uygulamada tek dokunuşla dinle. iPhone, iPad, Mac, Apple TV, Apple Watch, Windows ve Android'de; ücretsiz, reklamsız, hesapsız."}
           </p>
           <div className="vt-dugmeler">
             <a className="vt-dugme dolu" href={APP_STORE}>

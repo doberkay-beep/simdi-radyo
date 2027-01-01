@@ -310,12 +310,17 @@ const TUR_ADI: Record<string, string> = {
   rock: "rock",
   klasik: "classical",
   elektronik: "electronic",
-  "türkçe pop": "turkish pop",
+  "türkçe pop": "Turkish pop",
   pop: "pop",
   alternatif: "alternative",
-  tsm: "art music",
+  tsm: "Turkish art music",
   metal: "metal",
   latin: "latin",
+  enstrümantal: "instrumental",
+  akustik: "acoustic",
+  dans: "dance",
+  slow: "slow songs",
+  "türk sanat": "Turkish art music",
 };
 
 /** Tür adı ziyaretçinin yerel dilinde (sözlükte "tur.<tür>" varsa), yoksa tr/en. */

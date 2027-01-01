@@ -4,6 +4,8 @@ import {
   ULKELER, ulkeSlug, ulkeSlugEn, bayrakUrl, ulkeIstasyonSluglari, doluUlkeler,
   SAAT_DILIMI, type UlkeKodu,
 } from "@/lib/ulkeler";
+import { istasyonTanimi } from "@/lib/istasyon-tanim";
+import { turAdi } from "@/lib/i18n-core";
 import UlkeCanli from "@/components/UlkeCanli";
 import YerelSaat from "@/components/YerelSaat";
 import UlkeGomKodu from "@/components/UlkeGomKodu";
@@ -127,6 +129,8 @@ export default async function UlkeSayfasi({ kod, dil }: { kod: UlkeKodu; dil: "t
           <div className="flex flex-col">
             {stations.map((s) => {
               const c = s.accent_color || DEFAULT_ACCENT;
+              // Radyo sayfaları Türkçe; radyonun İngilizce cümlesi burada okunur.
+              const cumle = en ? istasyonTanimi(s.slug, "en") : null;
               return (
                 <Link prefetch={false}
                   key={s.slug}
@@ -143,8 +147,11 @@ export default async function UlkeSayfasi({ kod, dil }: { kod: UlkeKodu; dil: "t
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-semibold">{s.name}</span>
                     <span className="block truncate text-xs" style={{ color: "var(--muted)" }}>
-                      {[s.genre, s.city || s.frequency].filter(Boolean).join(" · ") || (en ? "live" : "canlı")}
+                      {[turAdi(dil, s.genre), s.city ? s.city.charAt(0).toLocaleUpperCase(dil) + s.city.slice(1) : s.frequency].filter(Boolean).join(" · ") || (en ? "live" : "canlı")}
                     </span>
+                    {cumle ? (
+                      <span className="mt-1 block text-[13px] italic leading-snug" style={{ color: "var(--muted)" }}>{cumle}</span>
+                    ) : null}
                   </span>
                   <span className="text-xs" style={{ color: "var(--muted)" }}>{en ? "listen →" : "dinle →"}</span>
                 </Link>

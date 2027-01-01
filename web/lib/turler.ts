@@ -17,7 +17,7 @@ export const TURLER: TurBilgi[] = [
     baslik: "Caz Radyoları",
     ozet: "Canlı caz radyoları — gece yarısına, kadehin dibine yakışan sesler. Şu an hangi caz istasyonunda ne çalıyor, tek ekranda.",
     govde:
-      "Caz, planlanmayan müziğin adıdır; her solo bir kez çalınır ve bir daha asla aynı olmaz. Bu yüzden caz ile radyo iyi anlaşır — ikisi de canlıdır, ikisi de 'şimdi'ye aittir. Aşağıdaki istasyonlarda şu an ne çaldığını görebilir, bir dokunuşla dinlemeye başlayabilirsin.",
+      "Caz, planlanmayan müziğin adıdır; her solo bir kez çalınır ve bir daha asla aynı olmaz. Bu yüzden caz ile radyo iyi anlaşır — ikisi de canlıdır, ikisi de 'şimdi'ye aittir. Aşağıdaki istasyonlarda şu an ne çaldığını görebilirsin.",
   },
   {
     slug: "rock",
@@ -113,7 +113,7 @@ export const TURLER: TurBilgi[] = [
     baslik: "Haber Radyoları",
     ozet: "Canlı haber ve talk radyoları — Türkçe ve yabancı. Gündemi anında dinle, İngilizce haberlerle kulağını geliştir.",
     govde:
-      "Bazıları müzik için açar radyoyu, bazıları dünyayı duymak için. Haber ve talk istasyonları gündemi olduğu an getirir; yabancı İngilizce yayınlar ise hem haber hem doğal bir dil pratiğidir. Türkçe ve dünyadan haber istasyonlarını buradan canlı dinleyebilirsin.",
+      "Bazıları müzik için açar radyoyu, bazıları dünyayı duymak için. Haber ve talk istasyonları gündemi olduğu an getirir; yabancı İngilizce yayınlar ise hem haber hem doğal bir dil pratiğidir. Türkçe ve dünyadan haber istasyonlarını burada bir arada bulabilirsin.",
   },
 ];
 

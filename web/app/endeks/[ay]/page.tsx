@@ -47,7 +47,7 @@ export default async function Sayfa({ params }: { params: Promise<{ ay: string }
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">{ayAdi(ay)}</h1>
       {o.devam && (
-        <p className="epigraf mt-2 text-sm">sayım sürüyor — ay kapanınca bu sayfa resmileşir.</p>
+        <p className="epigraf mt-2 text-sm">sayım sürüyor — ay bitince bu sayfa kesinleşir.</p>
       )}
       {ay < "2026-10" && (
         <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>

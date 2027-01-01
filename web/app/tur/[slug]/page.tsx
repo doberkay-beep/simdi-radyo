@@ -75,7 +75,7 @@ export default async function TurPage({ params }: { params: Promise<{ slug: stri
 
         <section className="mt-8">
           <h2 className="mb-3 text-xs uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-            {stations.length} istasyon
+            radyolar
           </h2>
           <div className="flex flex-col">
             {stations.map((s) => {

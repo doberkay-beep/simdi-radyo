@@ -1,3 +1,4 @@
+import { yayinNotu } from "@/lib/cop";
 import { ImageResponse } from "next/og";
 import { getSupabase } from "@/lib/supabase";
 import { TUR_EPIGRAF, gununDizesi } from "@/lib/sozler";
@@ -35,7 +36,7 @@ async function load(slug: string) {
       .eq("station_id", station.id)
       .maybeSingle();
     let track: string | null = null;
-    if (np) {
+    if (np && !yayinNotu(np as { artist: string | null; title: string | null }, station.name)) {
       const a = (np.artist as string | null)?.trim() || null;
       const t = parcaAdi(np.title as string | null) || null;
       track = a && t && a !== t ? `${a} — ${t}` : t || (np.raw_title as string | null) || null;

@@ -2,6 +2,7 @@ import { harfDuzelt } from "@/lib/harf";
 import { getSupabase } from "@/lib/supabase";
 import { probeIcy } from "@/lib/icy";
 import { json } from "@/lib/json";
+import { yayinNotu } from "@/lib/cop";
 import { uygulamaIstegi } from "@/lib/uygulama";
 
 // Ham soket + canlı yoklama → Node runtime, istek anında, cache yok.
@@ -27,9 +28,21 @@ const JUNK = new Set([
   "default", "default title",
 ]);
 
+// Free FM kanalları (1 Oca 2027): boşluk yerine "+", sanatçı iki kez yapışık: "QueenQueen+-+Under+Pressure" → "Queen - Under Pressure".
+// Yalnız hiç boşluk yokken ve "+-+" varken çalışır; gerçek adlardaki "+" ("Simon + Garfunkel") etkilenmez.
+function artiCoz(s: string): string {
+  if (/\s/.test(s) || !s.includes("+-+")) return s;
+  const i = s.indexOf("+-+");
+  const duz = (t: string) => t.replace(/\++/g, " ").trim();
+  let a = duz(s.slice(0, i));
+  const yari = a.length / 2;
+  if (a.length >= 4 && Number.isInteger(yari) && a.slice(0, yari) === a.slice(yari)) a = a.slice(0, yari);
+  return `${a} - ${duz(s.slice(i + 3))}`;
+}
+
 // Ham başlığı temizle (worker'daki normalizeTitle'ın özeti). Çöpse "" döner.
 function normalizeTitle(raw: string, stationName = ""): string {
-  let s = (raw || "").replace(/\s+/g, " ").trim();
+  let s = artiCoz((raw || "").replace(/\s+/g, " ").trim());
   if (!s) return "";
   s = s.replace(/^(now playing|şimdi çalıyor|çalan|nowplaying)\s*[:\-–]\s*/i, "").trim();
   if (!s) return "";
@@ -77,5 +90,6 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
   const clean = normalizeTitle(harfDuzelt(res.title, slug), data.name);
   if (!clean) return json({ live: null, reason: "junk" }, { headers });
   const p = parseTitle(clean);
+  if (yayinNotu(p, data.name)) return json({ live: null, reason: "anons" }, { headers });
   return json({ live: { artist: p.artist, title: p.title, rawTitle: clean } }, { headers });
 }

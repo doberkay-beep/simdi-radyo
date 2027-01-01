@@ -305,7 +305,7 @@ const TUR_ADI: Record<string, string> = {
   haber: "news",
   arabesk: "arabesque",
   caz: "jazz",
-  türkü: "folk",
+  türkü: "Turkish folk",
   nostalji: "nostalgia",
   rock: "rock",
   klasik: "classical",

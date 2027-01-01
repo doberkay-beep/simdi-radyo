@@ -203,3 +203,14 @@ check("30 Ara akşamı: izinli radyoların anonsları çöp, benzer adlı gerçe
   assert.equal(normalizeTitle("paranoiseradio - Jaap - Omerta", "Paranoise Radio"), "Jaap - Omerta");
   const p = parseFor("fresh-92-7", normalizeTitle("Eat Me Better (NEW) - nimino", "Fresh 92.7")); assert.equal(p.artist, "nimino"); assert.equal(p.title, "Eat Me Better");
 });
+
+check("Free FM: '+' ile yazılmış ve sanatçısı iki kez yapışmış başlık çözülür", () => {
+  const n = (r) => normalizeTitle(r, "Free FM 80 Tokyo");
+  assert.equal(n("QueenQueen+-+Under+Pressure"), "Queen - Under Pressure");
+  assert.equal(n("Laurent+VoulzyLaurent+Voulzy+-+Rockollection+(live)"), "Laurent Voulzy - Rockollection (live)");
+  assert.equal(n("A-haA-ha+-+Take+On+Me"), "A-ha - Take On Me");
+  for (const x of ["Free+FMRokola+I", "tikeo1conciertos", "2redes+sociales", "chocolate2+ingleschocolate"]) assert.equal(n(x), "", x);
+  assert.equal(normalizeTitle("Hallelujah", "X FM"), "Hallelujah");
+  assert.equal(normalizeTitle("Duran Duran - Rio", "X FM"), "Duran Duran - Rio");
+  assert.equal(normalizeTitle("Simon + Garfunkel - America", "X FM"), "Simon + Garfunkel - America");
+});

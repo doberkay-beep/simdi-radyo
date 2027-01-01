@@ -171,8 +171,20 @@ function dedupeDoubled(s) {
 }
 
 // Ham başlığı temizle. Çöpse "" döndür (worker bunu "yazma" diye yorumlar).
+// Free FM kanalları (1 Oca 2027): boşluk yerine "+", sanatçı iki kez yapışık: "QueenQueen+-+Under+Pressure" → "Queen - Under Pressure".
+// Yalnız hiç boşluk yokken ve "+-+" varken çalışır; gerçek adlardaki "+" ("Simon + Garfunkel") etkilenmez.
+export function artiCoz(s) {
+  if (/\s/.test(s) || !s.includes("+-+")) return s;
+  const i = s.indexOf("+-+");
+  const duz = (t) => t.replace(/\++/g, " ").trim();
+  let a = duz(s.slice(0, i));
+  const yari = a.length / 2;
+  if (a.length >= 4 && Number.isInteger(yari) && a.slice(0, yari) === a.slice(yari)) a = a.slice(0, yari);
+  return `${a} - ${duz(s.slice(i + 3))}`;
+}
+
 export function normalizeTitle(rawTitle, stationName = "") {
-  let s = (rawTitle || "").replace(/\s+/g, " ").trim();
+  let s = artiCoz((rawTitle || "").replace(/\s+/g, " ").trim());
   if (!s) return "";
 
   // Yaygın önekleri at: "Now Playing:", "Şimdi Çalıyor:", "Çalan:".
@@ -181,6 +193,8 @@ export function normalizeTitle(rawTitle, stationName = "") {
 
   // XML/HTML parçası gönderen yayınlar (ör. radio-comercial): içinden parçayı çıkar, yoksa çöp.
   if (/^<(\?xml|[a-z!])/i.test(s)) { s = xmldenBaslik(s); if (!s) return ""; }
+  // Free FM gerçek şarkıyı hep "sanatçı - başlık" diye gönderir; ayraçsız ad reklam dosyasıdır ("tikeo1conciertos").
+  if (/^(free fm|roca fm)\b/i.test(stationName) && !s.includes(" - ")) return "";
   // Boşluksuz "+" ile yapışık program adları (Free+FMRokola+I) ve yalnız alt çizgi → çöp.
   if (!/\s/.test(s) && /\+/.test(s)) return "";
   // \W Latin dışı harfleri de "harf değil" sayar: 23 Eki–30 Ara 2026 arası "米津玄師 - 感電", "Артур Пирожков - Деньги" gibi adlar hiç yazılmadı.

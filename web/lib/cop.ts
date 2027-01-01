@@ -84,7 +84,8 @@ const NOT_BUYUK = /\S\s+PROMO$/; // yalnız büyük harfle: "TOP200 PROMO"; "…
 // ("BRCR — VELIKI BANDI A", "tikeo1conciertos", "I.R"). Genel kurala sığmaz; yalnız o radyoda aranır, öteki
 // radyolarda aynı ad gerçek bir şarkı olabilir. Soldaki: radyonun adı. Sağdaki: "sanatçı | başlık".
 const NOT_RADYO: readonly (readonly [RegExp, RegExp])[] = [
-  [/^(Free FM|Roca Fm)\b/i, /\| (\d*[a-z]+\d*(tienda|conciertos|chocolate|anunciate)|\d*[a-z]*sportbeat)$/],
+  // Gerçek şarkıyı hep "sanatçı - başlık" diye gönderir; ayraçsız ad reklam dosyasıdır ("tikeo1conciertos", "2redes+sociales").
+  [/^(Free FM|Roca Fm)\b/i, /^(.*) \| \1$|^ \| /],
   [/^BadRock\b/i, /^(BRCR|BRR2?|BRGE|BRGR|BADROCK\b[^|]*|WWW\.[^|]*|ANTIBIOTIK RAZGRAD|Crystal Vision \d+[^|]*) \|/],
   [/^CLASSIC HITS RADIO\b/i, /^classic hits anni\b|classichits|\| CHR_IT\b/i],
   [/^FUNKY RADIO\b/i, /^FUNKY RADIO \||\| FunkyRadio \(/i],
@@ -104,6 +105,7 @@ const NOT_RADYO: readonly (readonly [RegExp, RegExp])[] = [
   [/^A Mississippi Blues$/i, /^Mississippi \| Blues$/i],
   [/^Paranoise\b/i, /paranoi[sz]e?[\s_-]?(sub)?spot/i],
   [/^Violeta Radio$/i, /^posicionamiento\b/i],
+  [/^DKFM\b/, /^ID\/PSA \||^DKFM \|/],
   [/^estakada99$/i, /^we'll be back\b/i],
 ];
 const sade = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^\p{L}\p{N}]/gu, "");

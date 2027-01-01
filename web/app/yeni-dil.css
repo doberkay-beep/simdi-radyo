@@ -297,11 +297,12 @@ main h1, h1.brand, h1.dial { font-weight: 400 !important; letter-spacing: -.02em
 .radyo-calan > div > div:first-child { justify-content: center; text-transform: none !important; letter-spacing: 0 !important; font-style: italic; font-size: 16px; }
 .radyo-calan .text-2xl { font-family: var(--font-baslik), Georgia, serif; font-weight: 400 !important; font-size: clamp(1.5rem,3vw,2.8rem) !important; line-height: 1.15; }
 .radyo-calan .text-2xl a { text-decoration: none !important; }
-.radyo-sahne > .mt-6 { margin-top: clamp(22px,4svh,44px) !important; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
-.radyo-sahne > .mt-6 .ml-auto { margin-left: 0 !important; }
+.radyo-sahne > [data-yer] > .mt-6 { margin-top: clamp(22px,4svh,44px) !important; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+.radyo-sahne > [data-yer] > .mt-6 > span { justify-content: center; }
+.radyo-sahne > [data-yer] > .mt-6 .ml-auto { margin-left: 0 !important; }
 .radyo-yanlis { position: absolute; left: 0; right: 0; bottom: clamp(16px,3.4svh,34px); font-size: 15px; }
 @media (max-width: 760px) {
-  .radyo-sahne > .mt-6 .press { flex: 0 0 100%; justify-content: center; }
+  .radyo-sahne > [data-yer] > .mt-6 .press { flex: 0 0 100%; justify-content: center; }
 }
 .sergi-kontrol { margin-bottom: clamp(8px,2vw,24px); }
 @media (min-width: 761px) {

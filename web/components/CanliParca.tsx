@@ -54,7 +54,11 @@ export default function CanliParca({
             const a = d.live?.artist?.trim() || null;
             setArtist(a && a !== d.live?.title?.trim() ? a : null);
           }
-          // live null → son bilinen değeri koru (DB/önceki), boşaltma.
+          // Anons, haber, reklam: şarkı yok. Öteki null'larda son bilinen değer korunur.
+          if (!t && d.reason === "anons") {
+            setTrack(null);
+            setArtist(null);
+          }
         })
         .catch(() => {});
     load();

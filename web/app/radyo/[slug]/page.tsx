@@ -1,4 +1,7 @@
-import { epostali, karneSuz } from "@/lib/cop";
+import KayitSaati from "@/components/KayitSaati";
+import { GIZLI } from "@/lib/ulke-kilidi";
+import { ULKELER, istasyonUlkesi } from "@/lib/ulkeler";
+import { epostali, karneSuz, yayinNotu } from "@/lib/cop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,12 +72,18 @@ async function getSimilar(slug: string, genre: string | null): Promise<Benzer[]>
   try {
     const { data } = await supa
       .from("stations")
-      .select("slug, name, city, frequency, accent_color, band")
+      .select("id, slug, name, city, frequency, accent_color, band, app_izinli")
       .eq("genre", genre)
       .eq("is_active", true)
-      .neq("slug", slug)
-      .limit(7);
-    return (data ?? []) as Benzer[];
+      .order("id", { ascending: true });
+    const hepsi = (data ?? []) as (Benzer & { id: number; app_izinli: boolean | null })[];
+    // 1 Oca 2027: önce aynı ülkenin radyoları, sonra uygulamada dinlenebilenler. Sıra radyonun kendi yerinden
+    // başlar; yoksa aynı türdeki bütün sayfalar hep aynı yedi radyoyu gösteriyordu.
+    const yer = Math.max(0, hepsi.findIndex((s) => s.slug === slug));
+    const sirali = [...hepsi.slice(yer), ...hepsi.slice(0, yer)].filter((s) => s.slug !== slug && !GIZLI[s.slug]);
+    const ulke = istasyonUlkesi(slug);
+    const puan = (s: (typeof hepsi)[number]) => (istasyonUlkesi(s.slug) === ulke ? 0 : 2) + (s.app_izinli ? 0 : 1);
+    return sirali.sort((a, b) => puan(a) - puan(b)).slice(0, 7);
   } catch {
     return [];
   }
@@ -125,7 +134,7 @@ type SonCalan = { title: string; artist: string | null; pslug: string; at: strin
 async function getRecentPlays(slug: string): Promise<SonCalan[]> {
   try {
     const supa = getSupabase();
-    const { data: st } = await supa.from("stations").select("id").eq("slug", slug).maybeSingle();
+    const { data: st } = await supa.from("stations").select("id, name").eq("slug", slug).maybeSingle();
     if (!st) return [];
     const { data } = await supa
       .from("plays")
@@ -134,7 +143,7 @@ async function getRecentPlays(slug: string): Promise<SonCalan[]> {
       .order("started_at", { ascending: false })
       .limit(60);
     const ham = ((data ?? []) as { artist: string | null; title: string | null; raw_title: string | null; started_at: string }[])
-      .filter((p) => !epostali(p.artist, p.title, p.raw_title));
+      .filter((p) => !epostali(p.artist, p.title, p.raw_title) && !yayinNotu(p, (st as { name: string }).name));
     // parca slug'a göre pencere içi sayım — 2+ ise /parca sayfası kesin var.
     const say = new Map<string, number>();
     for (const p of ham) {
@@ -168,14 +177,15 @@ async function getRecentPlays(slug: string): Promise<SonCalan[]> {
 async function getNowPlaying(slug: string) {
   try {
     const supa = getSupabase();
-    const { data: st } = await supa.from("stations").select("id").eq("slug", slug).maybeSingle();
+    const { data: st } = await supa.from("stations").select("id, name").eq("slug", slug).maybeSingle();
     if (!st) return null;
     const { data } = await supa
       .from("now_playing")
       .select("artist, title, raw_title")
       .eq("station_id", (st as { id: number }).id)
       .maybeSingle();
-    return (data as { artist: string | null; title: string | null; raw_title: string | null }) ?? null;
+    const np = (data as { artist: string | null; title: string | null; raw_title: string | null }) ?? null;
+    return np && yayinNotu(np, (st as { name: string }).name) ? null : np; // jenerik, haber, reklam: şarkı değil
   } catch {
     return null;
   }
@@ -274,10 +284,10 @@ export async function generateMetadata({
 // Sayfa dil çerezi okuduğu için dinamik (her ziyarette çalışır). Ağır sorgular
 // bu yüzden veri katmanında önbelleklenir (7 Eki 2026 Disk IO kesintisi).
 const getStationC = unstable_cache(getStation, ["radyo-istasyon-2"], { revalidate: 600 });
-const getNowPlayingC = unstable_cache(getNowPlaying, ["radyo-calan"], { revalidate: 30 });
-const getSimilarC = unstable_cache(getSimilar, ["radyo-benzer"], { revalidate: 21600 });
+const getNowPlayingC = unstable_cache(getNowPlaying, ["radyo-calan-2"], { revalidate: 30 });
+const getSimilarC = unstable_cache(getSimilar, ["radyo-benzer-2"], { revalidate: 21600 });
 const getTopArtistsC = unstable_cache(getTopArtists, ["radyo-sanatci"], { revalidate: 3600 });
-const getRecentPlaysC = unstable_cache(getRecentPlays, ["radyo-son"], { revalidate: 300 });
+const getRecentPlaysC = unstable_cache(getRecentPlays, ["radyo-son-2"], { revalidate: 300 });
 const getKarneC = unstable_cache(getKarne, ["radyo-karne-3"], { revalidate: 3600 });
 
 export default async function StationPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -457,7 +467,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                       </span>
                     )}
                     <span className="shrink-0 tabular-nums text-xs" style={{ color: "var(--muted)" }}>
-                      {saat(r.at)}
+                      {dil === "en" ? <KayitSaati iso={r.at} /> : saat(r.at)}
                     </span>
                   </li>
                 );
@@ -474,7 +484,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
         {topArtists.length > 0 && (
           <section className="mt-8">
             <h2 className="mb-3 text-xs uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-              {dil === "en" ? `${s.name}'s frequency` : `${s.name} en çok kimi çalıyor?`}
+              {dil === "en" ? `most played artists on ${s.name}` : `${s.name} en çok kimi çalıyor?`}
             </h2>
             <div className="flex flex-wrap gap-2">
               {topArtists.map((a) => (
@@ -495,7 +505,8 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
 
         {sarkili && <EmbedKopya slug={slug} name={s.name} />}
 
-        {s.genre && TUR_EPIGRAF[s.genre] && (
+        {/* Türkçe yazılmış dizeler: çevrilmez, İngilizce sayfada çıkmaz. */}
+        {dil !== "en" && s.genre && TUR_EPIGRAF[s.genre] && (
           <p className="epigraf mt-8 text-base">{TUR_EPIGRAF[s.genre]}</p>
         )}
 
@@ -524,7 +535,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                       <span className="block truncate text-xs" style={{ color: "var(--muted)" }}>
                         {o.ortak
                           ? dil === "en" ? `${o.ortak} songs in common this month` : `bu ay ${o.ortak} ortak şarkı`
-                          : [o.band === "int" ? o.city : o.frequency].filter(Boolean).join(" · ") || T("radyo.canli")}
+                          : (o.band === "int" ? o.city : o.frequency) || ULKELER[istasyonUlkesi(o.slug)][dil]}
                       </span>
                     </span>
                   </Link>

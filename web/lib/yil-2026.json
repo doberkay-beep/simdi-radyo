@@ -1,6 +1,6 @@
 {
- "son": "2026-12-28",
- "gunSayisi": 89,
+ "son": "2026-12-31",
+ "gunSayisi": 92,
  "turkiye": [
   {
    "sanatci": "Hadise",
@@ -35,12 +35,12 @@
    "sarki": "Dilerim Ki"
   },
   {
-   "sanatci": "Zeynep Bastık",
-   "sarki": "Lan"
-  },
-  {
    "sanatci": "BLOK3",
    "sarki": "Sebebi Yar"
+  },
+  {
+   "sanatci": "Zeynep Bastık",
+   "sarki": "Lan"
   }
  ],
  "dunya": [
@@ -77,19 +77,23 @@
    "sarki": "Ordinary"
   },
   {
-   "sanatci": "Olivia Dean",
-   "sarki": "So Easy (To Fall in Love)"
+   "sanatci": "Van Halen",
+   "sarki": "Jump"
   },
   {
-   "sanatci": "Taylor Swift",
-   "sarki": "Patient Zero"
+   "sanatci": "Bruce Springsteen",
+   "sarki": "Dancing in the Dark"
   }
  ],
- "birinciGun": 66,
+ "birinciGun": 69,
  "ulkeler": [
   {
    "sanatci": "Dire Straits",
    "sarki": "Walk of Life"
+  },
+  {
+   "sanatci": "U2",
+   "sarki": "I Still Haven't Found What I'm Looking For"
   },
   {
    "sanatci": "Dire Straits",
@@ -97,15 +101,11 @@
   },
   {
    "sanatci": "U2",
-   "sarki": "I Still Haven't Found What I'm Looking For"
+   "sarki": "With or Without You"
   },
   {
    "sanatci": "Toto",
    "sarki": "Africa"
-  },
-  {
-   "sanatci": "U2",
-   "sarki": "With or Without You"
   },
   {
    "sanatci": "Cyndi Lauper",

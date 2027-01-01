@@ -29,14 +29,6 @@ export const revalidate = 3600; // 1 saat — istasyon_ozet ağır (7 Eki, 21 Ek
 
 const DEFAULT_ACCENT = "#6b7280";
 
-function readableOn(hex: string): string {
-  const h = hex.replace("#", "");
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#0a0a0b" : "#ffffff";
-}
-
 type Station = {
   id: number;
   app_izinli?: boolean | null;
@@ -514,7 +506,6 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
             </h2>
             <div className="flex flex-col">
               {similar.map((o) => {
-                const c = o.accent_color || DEFAULT_ACCENT;
                 return (
                   <Link prefetch={false}
                     key={o.slug}
@@ -524,7 +515,7 @@ export default async function StationPage({ params }: { params: Promise<{ slug: 
                   >
                     <span
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold"
-                      style={{ background: `linear-gradient(135deg, ${c}, color-mix(in srgb, ${c} 50%, #000))`, color: readableOn(c) }}
+                      style={{ background: "var(--bg2)", color: "var(--fg)" }}
                     >
                       {o.name.trim().charAt(0).toLocaleUpperCase("tr")}
                     </span>

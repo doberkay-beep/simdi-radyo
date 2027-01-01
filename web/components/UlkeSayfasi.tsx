@@ -12,15 +12,6 @@ import UlkeGomKodu from "@/components/UlkeGomKodu";
 
 /* Ülke sayfası gövdesi — TR (/ulke/x) ve EN (/en/country/x) rotaları bunu kullanır. */
 
-const DEFAULT_ACCENT = "#6b7280";
-
-function readableOn(hex: string): string {
-  const h = (hex || DEFAULT_ACCENT).replace("#", "");
-  const r = parseInt(h.slice(0, 2), 16);
-  const g = parseInt(h.slice(2, 4), 16);
-  const b = parseInt(h.slice(4, 6), 16);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#050505" : "#ffffff";
-}
 
 /* Ablatif eki — büyük ünlü uyumu (son ünlüye göre -dan/-den). */
 function dan(ad: string): string {
@@ -128,7 +119,6 @@ export default async function UlkeSayfasi({ kod, dil }: { kod: UlkeKodu; dil: "t
           </h2>
           <div className="flex flex-col">
             {stations.map((s) => {
-              const c = s.accent_color || DEFAULT_ACCENT;
               // Radyo sayfaları Türkçe; radyonun İngilizce cümlesi burada okunur.
               const cumle = en ? istasyonTanimi(s.slug, "en") : null;
               return (
@@ -140,7 +130,7 @@ export default async function UlkeSayfasi({ kod, dil }: { kod: UlkeKodu; dil: "t
                 >
                   <span
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
-                    style={{ background: `linear-gradient(135deg, ${c}, color-mix(in srgb, ${c} 50%, #000))`, color: readableOn(c) }}
+                    style={{ background: "var(--bg2)", color: "var(--fg)" }}
                   >
                     {s.name.trim().charAt(0).toLocaleUpperCase("tr")}
                   </span>

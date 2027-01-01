@@ -1,6 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 import { json } from "@/lib/json";
-import { epostali } from "@/lib/cop";
+import { epostali, yayinNotu } from "@/lib/cop";
 import { izinliKume, uygulamaIstegi } from "@/lib/uygulama";
 import { parca } from "@/lib/gece-yarisi";
 import { dunyaSirala } from "@/lib/dunya-sira";
@@ -53,7 +53,7 @@ export async function GET(request: Request) {
   const izinli = uygulamaIstegi(request) ? (await izinliKume()).sluglar : null;
   const stations = ((data ?? []) as Row[]).flatMap((r) => {
     if (izinli && !izinli.has(r.slug)) return [];
-    if (epostali(r.artist, r.title, r.raw_title)) return [];
+    if (epostali(r.artist, r.title, r.raw_title) || yayinNotu(r, r.name)) return [];
     if (an - Date.parse(r.started_at) > ESKI_MS) return [];
     const p = parca(r, false); // reklam, saat anonsu, radyonun kendi adı → şarkı değil
     if (!p) return [];

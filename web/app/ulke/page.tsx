@@ -8,7 +8,7 @@ import { dilSunucu } from "@/lib/dil-sunucu";
 // Dünya Atlası — ülke ülke radyo gezgini.
 export const metadata: Metadata = {
   title: "Dünya Atlası — ülke ülke canlı radyo | nowby.",
-  description: "Türkiye'den Japonya'ya, Brezilya'dan İsveç'e: ülke ülke seçme radyolar, tek tıkla canlı yayın ve şu an çalan parçalar. World radio by country, live.",
+  description: "Türkiye'den Japonya'ya, Brezilya'dan İsveç'e: ülke ülke radyolar ve şu an çalan şarkılar. World radio by country, live.",
   alternates: {
     canonical: "/ulke",
     languages: { "tr": "/ulke", "en": "/en/countries", "x-default": "/ulke" },
@@ -73,7 +73,7 @@ export default async function AtlasPage() {
                 <span className="min-w-0">
                   <span className="block truncate text-[15px] font-semibold">{ULKELER[k][dil]}</span>
                   <span className="block text-xs" style={{ color: "var(--muted)" }}>
-                    {SAAT_DILIMI[k] && <YerelSaat tz={SAAT_DILIMI[k]!} />}
+                    {SAAT_DILIMI[k] && <YerelSaat tz={SAAT_DILIMI[k]!} dil={dil} />}
                   </span>
                 </span>
               </Link>

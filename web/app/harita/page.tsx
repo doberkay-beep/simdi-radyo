@@ -4,7 +4,7 @@ import SayfaSema from "@/components/SayfaSema";
 export const metadata = {
   title: "Canlı Harita — dünyada şu an çalan radyolar | nowby.",
   description:
-    "Dünya bir gece göğü, her istasyon bir ışık: 50+ ülkede radyolarda şu an ne çalıyor, şarkı değiştiği an haritada parlıyor. Tam ekran yap, arkaya bırak.",
+    "Dünya bir gece göğü, her radyo bir ışık: şu an ne çalıyorsa haritada, şarkı değiştiği an haritada parlıyor. Tam ekran yap, arkaya bırak.",
   alternates: { canonical: "/harita" },
 };
 

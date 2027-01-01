@@ -26,6 +26,9 @@ function readableOn(hex: string): string {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#0a0a0b" : "#ffffff";
 }
 
+// Aynı tür veride iki yazımla duruyor; Keşif'te tek düğme olsun.
+const tekTur = (g: string) => (g === "türk sanat" ? "tsm" : g);
+
 // Ruh hali → hangi türler. Kullanıcının dilediği "havaya göre" keşif.
 const RUHLAR: { key: string; ad: string; alt: string; turler: string[]; accent: string }[] = [
   { key: "sakin", ad: "sakin", alt: "yavaşla, derin bir nefes", turler: ["klasik", "caz", "tsm"], accent: "var(--glow)" },
@@ -40,6 +43,7 @@ function turBaslik(t: string): string {
 }
 
 function Tile({ s }: { s: Station }) {
+  const { dil } = useDil();
   return (
     <Link prefetch={false}
       href={`/radyo/${s.slug}`}
@@ -58,7 +62,7 @@ function Tile({ s }: { s: Station }) {
       <span className="min-w-0">
         <span className="block truncate text-[15px] font-semibold">{s.name}</span>
         <span className="block truncate text-xs" style={{ color: "var(--muted)" }}>
-          {[s.genre, s.band === "int" ? s.city : s.frequency].filter(Boolean).join(" · ") || "canlı"}
+          {[s.genre && turAdi(dil, s.genre), s.band === "int" ? s.city : s.frequency].filter(Boolean).join(" · ") || (dil === "en" ? "live" : "canlı")}
         </span>
       </span>
     </Link>
@@ -117,12 +121,12 @@ export default function Kesif() {
   // Türlere göre gruplar (kaç istasyon var).
   const turler = useMemo(() => {
     const m = new Map<string, number>();
-    for (const s of stations) if (s.genre) m.set(s.genre, (m.get(s.genre) || 0) + 1);
+    for (const s of stations) if (s.genre) m.set(tekTur(s.genre), (m.get(tekTur(s.genre)) || 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [stations]);
 
   const turList = useMemo(
-    () => (tur ? stations.filter((s) => s.genre === tur) : []),
+    () => (tur ? stations.filter((s) => s.genre && tekTur(s.genre) === tur) : []),
     [stations, tur],
   );
 
@@ -234,14 +238,14 @@ export default function Kesif() {
                 {t("kesif.tureGore")}
               </h2>
               <div className="mb-4 flex flex-wrap gap-2">
-                {turler.map(([t, n]) => (
+                {turler.map(([t]) => (
                   <button
                     key={t}
                     onClick={() => setTur(tur === t ? null : t)}
                     className="chip"
                     data-on={tur === t ? "1" : "0"}
                   >
-                    {turAdi(dil, t)} <span style={{ color: "var(--muted)" }}>{n}</span>
+                    {turAdi(dil, t)}
                   </button>
                 ))}
               </div>

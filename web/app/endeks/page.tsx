@@ -5,7 +5,7 @@ import { getSupabase } from "@/lib/supabase";
 import { endeksAylari, ayAdi, type EndeksOzet } from "@/lib/endeks";
 import SayfaSema from "@/components/SayfaSema";
 
-// TÜRKİYE RADYO ENDEKSİ — aylık resmi rapor dizini. Basının link vereceği adres.
+// TÜRKİYE RADYO ENDEKSİ — aylık rapor dizini. Basının link vereceği adres.
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
@@ -31,11 +31,11 @@ export default async function Sayfa() {
     <main className="mx-auto max-w-2xl px-5 py-10">
       <SayfaSema meta={metadata} tur="CollectionPage" />
       <p className="mono text-[11px] uppercase tracking-[0.22em]" style={{ color: "var(--muted)" }}>
-        <Link href="/" className="nav-link">nowby.</Link> · resmi aylık rapor
+        <Link href="/" className="nav-link">nowby.</Link> · aylık rapor
       </p>
       <h1 className="brand mt-2 text-4xl font-bold leading-tight">Türkiye Radyo Endeksi</h1>
       <p className="epigraf mt-3 text-base">
-        Listeler niyet sayar; endeks gerçeği. Radyoları 25 saniyede bir dinleyip
+        Listeler niyet sayar; endeks gerçeği. Radyoların yayın bilgisini 25 saniyede bir okuyup
         her parça değişimini arşivliyoruz — bu sayfa o arşivin aylık karnesi.
       </p>
 

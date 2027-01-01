@@ -89,10 +89,10 @@ export default function DunyaHaritasi({ dil = "tr" }: { dil?: "tr" | "en" }) {
               style={{ cursor: "pointer" }}
               role="link"
               tabIndex={0}
-              aria-label={`${dil === "en" ? ULKELER[k].en : ULKELER[k].tr} — ${n}`}
+              aria-label={`${dil === "en" ? ULKELER[k].en : ULKELER[k].tr}`}
               onKeyDown={(e) => { if (e.key === "Enter") router.push(dil === "en" ? `/en/country/${ulkeSlugEn(k)}` : `/ulke/${ulkeSlug(k)}`); }}
             >
-              <title>{`${bayrakEmoji(k)} ${dil === "en" ? ULKELER[k].en : ULKELER[k].tr} · ${n}`}</title>
+              <title>{`${bayrakEmoji(k)} ${dil === "en" ? ULKELER[k].en : ULKELER[k].tr}`}</title>
               <circle cx={x} cy={y} r={r + 6} fill="var(--glow)" opacity={0.09} />
               <circle cx={x} cy={y} r={r} fill="var(--glow)" opacity={0.9}>
                 <animate attributeName="opacity" values="0.9;0.5;0.9" dur="3s" repeatCount="indefinite" begin={`${(x / W) * 2}s`} />
